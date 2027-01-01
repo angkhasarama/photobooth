@@ -243,6 +243,8 @@
   .layers-wrap { position: relative; }
   .solo .camera-only { display: none !important; }
   .hidden { display: none !important; }
+  /* Photobooth bebas (1 kamera): sembunyikan tampilan kamera kedua */
+  .solo-cam #remote, .solo-cam .tag.r { display: none !important; }
   /* Kontrol bawah panel sesi: tombol utama, sekunder, status, lalu tombol pelengkap */
   .ctrl { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 26px; }
   .ctrl .pair { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; width: 100%; }
@@ -561,6 +563,18 @@
       <label>Tanpa teman</label>
       <div class="row center">
         <button class="ghost" id="btnSolo">Upload atau foto contoh</button>
+      </div>
+    </div>
+    <div style="margin-top:26px">
+      <label>Photobooth bebas (1 kamera di satu HP)</label>
+      <div class="row center">
+        <button class="primary" id="btnCamSolo">Mulai photobooth bebas</button>
+      </div>
+      <div id="camSoloBox" class="hidden" style="margin-top:12px">
+        <input type="text" id="soloName" maxlength="40" placeholder="Beri nama sesi, misal: Ulang Tahun Dinda" autocomplete="off">
+        <div class="row center">
+          <button class="primary" id="btnCamSoloGo">Lanjut</button>
+        </div>
       </div>
     </div>
   </section>
@@ -975,6 +989,27 @@ function T(s) {
   const $ = id => document.getElementById(id);
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const PREFIX = 'PB-';
+
+  // ---- Pengaturan jaringan (koneksi antar-HP) ----
+  // Isi bagian TURN dengan data dari penyedia TURN (misalnya Metered, Cloudflare Calls, Twilio).
+  // Kalau dikosongkan, aplikasi hanya memakai STUN gratis (cukup untuk WiFi rumah yang sama/berbeda tertentu).
+  // Default: Open Relay (Metered) - TURN publik gratis, tanpa daftar.
+  // Ganti dengan data akun sendiri kalau nanti sudah punya penyedia TURN berbayar/berkuota besar.
+  const TURN_SERVER = {
+    urls: [
+      'turn:openrelay.metered.ca:80',
+      'turn:openrelay.metered.ca:443',
+      'turns:openrelay.metered.ca:443'
+    ],
+    username: 'openrelayproject',
+    credential: 'openrelayproject'
+  };
+  const ICE_SERVERS = [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+    ...(TURN_SERVER.urls.length ? [TURN_SERVER] : [])
+  ];
+  const PEER_OPTS = () => ({ config: { iceServers: ICE_SERVERS } });
   const START_DELAY_MS = 2500;
   const CELL_W = 320, CELL_H = 240;
   const P = 22;          // jarak tepi
@@ -1029,6 +1064,8 @@ function T(s) {
   let peer = null, conn = null, localStream = null;
   let facing = 'user';   // 'user' = kamera depan, 'environment' = kamera belakang
   let isHost = false, roomCode = '', running = false, solo = false;
+  let soloCam = false, sessionName = '';   // photobooth bebas: 1 kamera di 1 HP
+  let joined = false, rejoinTimer = null, wakeLock = null;
   let shots = [];   // tiap shot: { imgs: [canvas, ...] }
 
   function makeCode() {
@@ -1038,6 +1075,14 @@ function T(s) {
     for (const n of buf) s += ALPHA[n % ALPHA.length];
     return s;
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || DEMO_MODE || (!peer && !soloCam)) return;
+    keepAwake(true);
+    onCameraLost();
+    if (isHost) restoreHost();
+    else if (joined && (!conn || !conn.open)) rejoin();
+  });
 
   function setStatus(text) { $('status').textContent = text; }
   function setSessionStatus(text) { $('sessionStatus').textContent = text; }
@@ -1060,10 +1105,92 @@ function T(s) {
         audio: true
       });
       $('local').srcObject = localStream;
+      watchTracks(localStream);
       return true;
     } catch (e) {
       alert(T('Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.'));
       return false;
+    }
+  }
+
+  // ---- Pemulihan kamera & mikrofon (misalnya setelah telepon / video call) ----
+  let activeCalls = [];
+  const VIDEO_CONSTRAINTS = () => ({ width: 640, height: 480, facingMode: { ideal: facing } });
+
+  function trackCall(call) {
+    activeCalls.push(call);
+    call.on('close', () => { activeCalls = activeCalls.filter(c => c !== call); });
+  }
+
+  function watchTracks(stream) {
+    if (!stream) return;
+    stream.getTracks().forEach(t => {
+      t.onended = () => onCameraLost();
+      t.onmute = () => setTimeout(() => { if (t.muted && t.readyState === 'live') onCameraLost(); }, 3000);
+    });
+  }
+
+  function showCamBtn(show) {
+    let b = $('btnCam');
+    if (!b) {
+      b = document.createElement('button');
+      b.id = 'btnCam';
+      b.className = 'primary';
+      b.textContent = T('Aktifkan kamera lagi');
+      b.addEventListener('click', () => onCameraLost(true));
+      $('sessionStatus').after(b);
+    }
+    b.classList.toggle('hidden', !show);
+  }
+
+  // Ambil video dan audio; kalau mikrofon sedang dipakai telepon, coba video saja
+  async function getMediaAny() {
+    try { return await navigator.mediaDevices.getUserMedia({ video: VIDEO_CONSTRAINTS(), audio: true }); } catch (e) {}
+    try { return await navigator.mediaDevices.getUserMedia({ video: VIDEO_CONSTRAINTS(), audio: false }); } catch (e) {}
+    try { return await navigator.mediaDevices.getUserMedia({ video: false, audio: true }); } catch (e) {}
+    return null;
+  }
+
+  // Ganti kamera/mikrofon yang terhenti, termasuk di panggilan yang sudah berjalan
+  async function refreshCamera() {
+    if (DEMO_MODE) return true;
+    const fresh = await getMediaAny();
+    if (!fresh) return false;
+    const old = localStream;
+    const liveOld = k => (old ? old.getTracks().filter(t => t.kind === k && t.readyState === 'live') : []);
+    const video = fresh.getVideoTracks()[0] || liveOld('video')[0] || null;
+    const audio = fresh.getAudioTracks()[0] || liveOld('audio')[0] || null;
+    const stream = new MediaStream([video, audio].filter(Boolean));
+    localStream = stream;
+    $('local').srcObject = stream;
+    for (const call of activeCalls) {
+      const pc = call.peerConnection;
+      if (!pc) continue;
+      for (const sender of pc.getSenders()) {
+        if (!sender.track) continue;
+        const next = sender.track.kind === 'video' ? video : audio;
+        if (next && next !== sender.track) { try { await sender.replaceTrack(next); } catch (e) {} }
+      }
+    }
+    if (old) old.getTracks().forEach(t => { if (!stream.getTracks().includes(t)) t.stop(); });
+    watchTracks(stream);
+    return true;
+  }
+
+  let recovering = false;
+  async function onCameraLost(manual) {
+    if (DEMO_MODE || recovering) return;
+    if (!manual && localStream && localStream.getTracks().every(t => t.readyState === 'live' && !t.muted)) return;
+    recovering = true;
+    setSessionStatus(T('Kamera atau mikrofon terhenti. Mencoba mengaktifkan lagi...'));
+    const ok = await refreshCamera();
+    recovering = false;
+    if (ok) {
+      showCamBtn(false);
+      setSessionStatus(T('Kamera dan mikrofon aktif kembali.'));
+    } else {
+      showCamBtn(true);
+      setSessionStatus(T('Kamera belum bisa dipakai. Jika sedang telepon atau video call, selesaikan dulu lalu tekan "Aktifkan kamera lagi".'));
     }
   }
 
@@ -1081,6 +1208,10 @@ function T(s) {
   function goHome() {
     if (peer && !DEMO_MODE) peer.destroy();
     peer = null; conn = null; isHost = false; running = false; solo = false; seqActive = false; activeIdx = -1;
+    joined = false; clearTimeout(rejoinTimer); keepAwake(false);
+    soloCam = false; sessionName = '';
+    $('sessionPanel').classList.remove('solo-cam');
+    $('camSoloBox').classList.add('hidden');
     shots = [];
     $('setup').classList.remove('hidden');
     $('roomPanel').classList.add('hidden');
@@ -1092,6 +1223,7 @@ function T(s) {
   }
 
   function handleIncomingCall(call) {
+    trackCall(call);
     call.on('stream', s => {
       $('remote').srcObject = s;
       $('remote').play().catch(() => {});
@@ -1101,6 +1233,8 @@ function T(s) {
   function setupConnection(c) {
     conn = c;
     c.on('open', () => {
+      joined = true;
+      clearTimeout(rejoinTimer);
       setStatus(T('Teman sudah bergabung.'));
       if (isHost && !DEMO_MODE) c.send({ type: 'layout', layout: state.layout });
       setSessionStatus(isHost ? T('Siap. Tekan "Mulai sesi foto" saat kalian siap.') : T('Terhubung. Tekan "Mulai sesi foto" saat kalian siap.'));
@@ -1137,7 +1271,31 @@ function T(s) {
     c.on('close', () => {
       setSessionStatus(T('Koneksi terputus.'));
       $('btnStart').disabled = true;
+      if (!isHost && joined && !DEMO_MODE) scheduleRejoin();
     });
+  }
+
+  // Layar tetap menyala selama sesi (jika browser mendukungnya)
+  async function keepAwake(on) {
+    try {
+      if (on && 'wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      } else if (!on && wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+      }
+    } catch (e) {}
+  }
+
+  // Host: buat ulang ruang dengan KODE YANG SAMA, supaya kode di WA tetap berlaku
+  function restoreHost() {
+    if (!isHost || DEMO_MODE || !roomCode) return;
+    if (peer && !peer.destroyed && !peer.disconnected) return;
+    if (peer) { try { peer.destroy(); } catch (e) {} }
+    setStatus(T('Menyambung ulang ruangan...'));
+    peer = new Peer(PREFIX + roomCode, PEER_OPTS());
+    bindHostPeer();
   }
 
   function bindHostPeer() {
@@ -1150,7 +1308,37 @@ function T(s) {
       call.answer(localStream);
       handleIncomingCall(call);
     });
-    peer.on('error', showError);
+    peer.on('disconnected', () => { if (peer && !peer.destroyed) peer.reconnect(); });
+    peer.on('error', err => {
+      // Kode masih terdaftar di server (sesi lama belum lepas): coba lagi sebentar lagi
+      if (err && err.type === 'unavailable-id') { setTimeout(restoreHost, 2000); return; }
+      showError(err);
+    });
+  }
+
+  // Peserta: coba sambung lagi ke host dengan kode yang sama
+  function scheduleRejoin() {
+    clearTimeout(rejoinTimer);
+    rejoinTimer = setTimeout(rejoin, 4000);
+  }
+
+  function rejoin() {
+    if (isHost || DEMO_MODE || !roomCode || !peer || peer.destroyed || !peer.open) return;
+    if (conn && conn.open) return;
+    const c = peer.connect(PREFIX + roomCode, { reliable: true });
+    setupConnection(c);
+    const call = peer.call(PREFIX + roomCode, localStream);
+    handleIncomingCall(call);
+  }
+
+  function guestError(err) {
+    if (err && err.type === 'peer-unavailable' && joined) {
+      const m = T('Host terputus. Menunggu host kembali...');
+      setStatus(m); setSessionStatus(m);
+      scheduleRejoin();
+      return;
+    }
+    showError(err);
   }
 
   $('btnHost').addEventListener('click', async () => {
@@ -1167,8 +1355,9 @@ function T(s) {
       return;
     }
     roomCode = makeCode();
-    peer = new Peer(PREFIX + roomCode);
+    peer = new Peer(PREFIX + roomCode, PEER_OPTS());
     bindHostPeer();
+    keepAwake(true);
     showSession(false);
     $('roomCode').textContent = roomCode;
   });
@@ -1188,14 +1377,12 @@ function T(s) {
       setSessionStatus(T('Mode tampilan. Menunggu host memulai sesi.'));
       return;
     }
-    peer = new Peer();
-    peer.on('open', () => {
-      const c = peer.connect(PREFIX + code, { reliable: true });
-      setupConnection(c);
-      const call = peer.call(PREFIX + code, localStream);
-      handleIncomingCall(call);
-    });
-    peer.on('error', showError);
+    joined = false;
+    peer = new Peer(undefined, PEER_OPTS());
+    peer.on('open', () => rejoin());
+    peer.on('disconnected', () => { if (peer && !peer.destroyed) peer.reconnect(); });
+    peer.on('error', guestError);
+    keepAwake(true);
     showSession(false);
     $('roomCode').textContent = code;
     $('btnCopy').classList.add('hidden');
@@ -1205,6 +1392,35 @@ function T(s) {
   $('btnSolo').addEventListener('click', () => {
     showSession(true);
     setSessionStatus(T('Upload foto atau pakai foto contoh.'));
+  });
+
+  $('btnCamSolo').addEventListener('click', () => {
+    $('camSoloBox').classList.remove('hidden');
+    $('soloName').focus();
+  });
+
+  $('btnCamSoloGo').addEventListener('click', async () => {
+    const name = $('soloName').value.trim();
+    if (!name) { alert(T('Beri nama sesi dulu.')); return; }
+    if (!(await startCamera())) return;
+    soloCam = true;
+    sessionName = name;
+    isHost = true;
+    roomCode = '';
+    applySides();
+    showSession(false);
+    $('roomPanel').classList.add('hidden');
+    $('sessionPanel').classList.add('solo-cam');
+    keepAwake(true);
+    setSessionStatus(T('Sesi') + ': ' + name + '. ' + T('Tekan "Mulai sesi foto" saat kamu siap.'));
+    updateTrigger();
+  });
+
+  // Nama sesi dipakai sebagai nama file unduhan
+  $('dl').addEventListener('click', () => {
+    if (!sessionName) return;
+    const base = sessionName.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'photostrip';
+    $('dl').download = base + '.png';
   });
 
   $('btnCopy').addEventListener('click', async () => {
@@ -1564,6 +1780,7 @@ function T(s) {
   }
   // Frame foto [kiri, kanan] dengan urutan yang sama di kedua HP
   function sideFrames() {
+    if (soloCam) return [grabFrame($('local'), facing === 'user')];
     const [l, r] = sidePair();
     return [
       grabFrame(l, l === $('local') && facing === 'user'),
@@ -1611,7 +1828,7 @@ function T(s) {
 
   // Tamu hanya bisa mengulang saat mode tampilan atau solo; foto lain dikendalikan host
   function canRetake() {
-    return solo || DEMO_MODE || !!(conn && conn.open);
+    return solo || soloCam || DEMO_MODE || !!(conn && conn.open);
   }
 
   function filledCount() {
@@ -1758,7 +1975,7 @@ function T(s) {
 
   // Status tombol utama dan tombol Selesai
   function updateTrigger() {
-    const linked = DEMO_MODE || !!(conn && conn.open);
+    const linked = DEMO_MODE || soloCam || !!(conn && conn.open);
     const btn = $('btnStart');
     if (!seqActive) {
       btn.textContent = T('Mulai sesi foto');
@@ -1823,8 +2040,15 @@ function T(s) {
           drawVideoCover(ctx, v, x0, 0, half, cv.height);
           ctx.restore();
         };
-        drawHalf(pl, 0, pl === $('local') && facing === 'user');
-        drawHalf(pr, half, pr === $('local') && facing === 'user');
+        if (soloCam) {
+          ctx.save();
+          if (facing === 'user') { ctx.translate(cv.width, 0); ctx.scale(-1, 1); }
+          drawVideoCover(ctx, $('local'), 0, 0, cv.width, cv.height);
+          ctx.restore();
+        } else {
+          drawHalf(pl, 0, pl === $('local') && facing === 'user');
+          drawHalf(pr, half, pr === $('local') && facing === 'user');
+        }
       }
     }
     requestAnimationFrame(liveLoop);
