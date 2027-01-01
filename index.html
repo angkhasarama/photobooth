@@ -6,7 +6,7 @@
 <title>Photobooth Jarak Jauh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root {
@@ -243,6 +243,30 @@
   .layers-wrap { position: relative; }
   .solo .camera-only { display: none !important; }
   .hidden { display: none !important; }
+
+  /* ---- Beranda: status, undangan, cara pakai, contoh, riwayat ---- */
+  .st-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
+  .st { font-size: 0.78rem; padding: 6px 12px; border-radius: 999px; background: var(--blush); color: var(--plum); }
+  .st.ok { background: #e3f6ea; color: #2e7d4f; }
+  .st.warn { background: #fff4dc; color: #8a5a00; }
+  .st.bad { background: #fde3e3; color: #b3261e; }
+  .invite { background: linear-gradient(135deg, var(--wrap-a), var(--wrap-b)); border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 18px; }
+  .invite p { margin: 0 0 10px; color: var(--plum); }
+  .home-extra { margin-top: 26px; border-top: 1px dashed var(--rose-soft); padding-top: 22px; }
+  .home-note { font-size: 0.82rem; color: var(--muted); text-align: center; margin: 8px 0 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .step { background: var(--blush); border-radius: 18px; padding: 14px 10px; text-align: center; font-size: 0.85rem; color: var(--plum); }
+  .step b { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; color: var(--rose); margin-bottom: 4px; }
+  .examples { display: flex; gap: 14px; justify-content: center; align-items: flex-end; margin-top: 10px; }
+  .examples svg { height: 150px; width: auto; filter: drop-shadow(0 8px 14px rgba(123, 62, 101, 0.18)); }
+  .examples svg:nth-child(2) { height: 170px; }
+  .hist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
+  .hist-item { margin: 0; background: var(--blush); border-radius: 14px; padding: 6px; text-align: center; }
+  .hist-item img { width: 100%; border-radius: 10px; display: block; }
+  .hist-item figcaption { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+  details.help summary { cursor: pointer; color: var(--plum); font-weight: 600; }
+  details.help p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
   /* Photobooth bebas (1 kamera): sembunyikan tampilan kamera kedua */
   .solo-cam #remote, .solo-cam .tag.r { display: none !important; }
   /* Kontrol bawah panel sesi: tombol utama, sekunder, status, lalu tombol pelengkap */
@@ -537,9 +561,162 @@
     display: block; width: 100%; height: 38px; border-radius: 12px;
     background: linear-gradient(135deg, var(--sw-a), var(--sw-b));
   }
+
+  /* ===== v75: tampilan baru mengikuti Halaman_Utama_Photobooth ===== */
+  @keyframes homeFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  body:not(:has(#sessionPanel:not(.hidden))) {
+    background: linear-gradient(180deg, #fff9fb 0%, #f8e9f0 55%, #f5e2ec 100%);
+  }
+  .panel { border-radius: 28px; box-shadow: 0 20px 50px -15px rgba(201,123,150,.14), 0 4px 16px rgba(62,31,45,.03); }
+  button.primary { background: #c97b96; color: #fff; box-shadow: 0 10px 24px -6px rgba(201,123,150,.55); }
+  button.primary:hover:not(:disabled) { background: #b86a85; }
+  button.ghost { background: #fff; color: #3e1f2d; border: 1.5px solid #f0dce3; font-weight: 500; }
+
+  #setup { background: transparent; box-shadow: none; padding: 0; margin: 0; }
+  #setup > * { animation: homeFade .4s cubic-bezier(.16,1,.3,1) both; }
+  #setup h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: 2.6rem; color: #3e1f2d; margin: 14px 0 6px; letter-spacing: -0.01em; }
+  @media (min-width: 640px) { #setup h1 { font-size: 3rem; } }
+  #setup .home-lead { color: #7d6972; font-size: 1rem; line-height: 1.5; margin: 0 0 18px; }
+  #setup .st-row { justify-content: flex-start; margin: 0 0 20px; gap: 10px; }
+  #setup .st { background: rgba(255,255,255,.9); border: 1px solid #f0dce3; color: #3e1f2d; font-size: .78rem; font-weight: 500; box-shadow: 0 4px 12px rgba(62,31,45,.04); padding: 7px 14px; }
+  #setup .st::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f5b942; margin-right: 8px; vertical-align: middle; }
+  #setup .st.ok::before { background: #10b981; }
+  #setup .st.bad::before { background: #e05a5a; }
+  #setup .st.warn::before { background: #f5b942; }
+
+  #setup .invite { background: #fff; border: 1.5px solid rgba(201,123,150,.35); border-radius: 28px; padding: 22px; box-shadow: 0 20px 50px -15px rgba(201,123,150,.14); text-align: left; margin-bottom: 20px; }
+  #setup .invite p { color: #7d6972; font-size: .95rem; }
+  #setup .invite p b { color: #3e1f2d; }
+
+  #setup .home-card { background: #fff; border-radius: 32px; padding: 28px; box-shadow: 0 20px 50px -15px rgba(201,123,150,.14), 0 4px 16px rgba(62,31,45,.03); }
+  @media (min-width: 640px) { #setup .home-card { padding: 36px; } }
+  #setup .card-block { display: flex; flex-direction: column; gap: 12px; }
+  #setup .card-block h2 { font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-weight: 600; margin: 0; color: #3e1f2d; }
+  #setup .divider { border-top: 1px solid rgba(240,220,227,.6); margin: 24px 0; }
+  #setup .muted-text { color: #7d6972; font-size: .9rem; margin: 0; }
+  #setup .solo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  #setup .pill { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: #fdf7f9; color: #c97b96; border: 1px solid #f0dce3; font-weight: 600; white-space: nowrap; }
+  #setup .wide { width: 100%; }
+  #setup label { margin: 0; }
+  #setup input[type="text"] { text-transform: uppercase; letter-spacing: .35em; font-size: .95rem; padding: 14px 20px; background: #fdf7f9; border: 1.5px solid #f0dce3; }
+  #setup input[type="text"].plain { text-transform: none; letter-spacing: normal; text-align: left; font-size: .9rem; }
+  #setup input[type="text"]:focus-visible { border-color: #c97b96; }
+  #setup #camSoloBox { display: flex; flex-direction: column; gap: 12px; margin-top: 0; }
+
+  #setup .home-extra { border-top: none; padding-top: 0; margin-top: 30px; }
+  #setup .section-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 600; color: #3e1f2d; margin: 0 0 14px 4px; }
+  #setup .steps { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0; }
+  #setup .step { background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 20px 50px -15px rgba(201,123,150,.14); border: 1px solid #fff; color: #7d6972; font-size: .85rem; line-height: 1.5; display: flex; flex-direction: column; gap: 8px; }
+  #setup .step b { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #fdf7f9; border: 1px solid #f0dce3; color: #c97b96; font-family: "Playfair Display", Georgia, serif; font-size: .9rem; margin: 0; }
+  #setup .step { }
+  @media (max-width: 480px) { #setup .steps { grid-template-columns: 1fr; } }
+
+  #setup .examples { gap: 16px; }
+  #setup .examples svg { filter: drop-shadow(0 18px 40px -14px rgba(62,31,45,.14)); border-radius: 12px; }
+  #setup .home-note { color: #7d6972; font-size: .8rem; text-align: center; margin: 10px 0 0; }
+
+  #setup #histBox { background: #fff; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px -15px rgba(201,123,150,.14), 0 4px 16px rgba(62,31,45,.03); margin-top: 30px; border-top: none; }
+  #setup #histBox .section-title { margin-bottom: 4px; }
+  #setup .hist-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (min-width: 640px) { #setup .hist-grid { grid-template-columns: repeat(4, 1fr); } }
+  #setup .hist-grid > * { border-radius: 16px; overflow: hidden; border: 1px solid #f0dce3; background: #fdf7f9; }
+  #setup .hist-grid img { width: 100%; height: auto; display: block; }
+
+  #setup details.help { margin-top: 28px; text-align: center; }
+  #setup details.help summary { color: #7d6972; font-weight: 600; font-size: .9rem; }
+  #setup details.help p { text-align: left; background: #fff; border-radius: 20px; padding: 16px 18px; margin-top: 10px; }
+
+  /* ===== v76 ===== */
+  #setup #btnCamSolo { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  #setup .cam-ico { width: 16px; height: 16px; color: #c97b96; flex-shrink: 0; }
+  #setup .step { align-items: flex-start; }
+  #setup .step b { margin-bottom: 2px; }
+  #setup .step h3 { font-size: .95rem; color: #3e1f2d; font-weight: 600; margin: 2px 0 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  #setup .step p { margin: 0; font-size: .82rem; line-height: 1.5; color: #7d6972; }
+  #setup .ex-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-bottom: 0; }
+  #setup .ex-head .section-title { margin-bottom: 14px; }
+  #setup .ex-hint { font-size: .78rem; color: #7d6972; margin: 0 4px 16px 0; }
+  #setup .examples-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (min-width: 640px) { #setup .examples-grid { gap: 20px; } }
+  #setup .examples-grid button { background: none; box-shadow: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #7d6972; font-size: .78rem; font-weight: 500; }
+  #setup .examples-grid button:hover:not(:disabled) { transform: none; box-shadow: none; color: #3e1f2d; }
+  #setup .ex-img { width: 100%; border-radius: 18px; overflow: hidden; border: 1px solid #fff; box-shadow: 0 18px 40px -14px rgba(62,31,45,.14), 0 4px 14px rgba(201,123,150,.12); transition: transform .3s ease; }
+  #setup .examples-grid button:hover .ex-img { transform: translateY(-4px); }
+  #setup .ex-img img { width: 100%; height: auto; display: block; }
+
+  #setup .home-foot { text-align: center; margin-top: 32px; padding-bottom: 8px; }
+  #setup .foot-links { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: .9rem; font-weight: 500; color: #7d6972; }
+  #setup .foot-links button { background: none; box-shadow: none; padding: 0; color: #7d6972; font-weight: 500; font-size: .9rem; text-decoration: none; }
+  #setup .foot-links button:hover:not(:disabled) { color: #3e1f2d; text-decoration: underline; transform: none; box-shadow: none; }
+  #setup .foot-links span { color: #f0dce3; }
+  #setup .home-foot p { font-size: .75rem; color: rgba(125,105,114,.75); margin: 12px 0 0; }
+
+  .modal-bg { position: fixed; inset: 0; z-index: 50; background: rgba(74,37,69,.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal { background: #fff; border-radius: 30px; width: 100%; max-width: 420px; padding: 24px; box-shadow: 0 20px 50px -15px rgba(201,123,150,.14), 0 4px 16px rgba(62,31,45,.03); display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 640px) { .modal { padding: 28px; } }
+  .modal-sm { max-width: 340px; text-align: center; }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .modal-head h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.5rem; font-weight: 600; color: #3e1f2d; margin: 0; }
+  .modal-title-sm { font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; font-weight: 600; color: #3e1f2d; }
+  .modal-x { width: 36px; height: 36px; border-radius: 50%; background: #fdf7f9; color: #3e1f2d; padding: 0; display: flex; align-items: center; justify-content: center; font-size: .85rem; box-shadow: none; flex-shrink: 0; }
+  .modal-body { display: flex; flex-direction: column; gap: 12px; font-size: .9rem; color: #7d6972; line-height: 1.6; }
+  .modal-body strong { color: #3e1f2d; }
+  .modal-body p { margin: 0; }
+  .modal-btn { width: 100%; padding: 13px; }
+  .faq { background: #fdf7f9; border-radius: 18px; padding: 14px 16px; }
+  .faq-q { font-weight: 600; color: #3e1f2d; margin: 0; font-size: .9rem; }
+  .faq-a { font-size: .8rem; color: #7d6972; margin: 4px 0 0; line-height: 1.5; }
+  .lightbox-img { width: 100%; border-radius: 20px; box-shadow: 0 18px 40px -14px rgba(62,31,45,.14); }
+
+  /* ===== v77: riwayat sesuai referensi ===== */
+  #setup .hist-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  #setup .hist-head .section-title { margin-bottom: 2px; }
+  #setup .hist-sub { font-size: .78rem; color: #7d6972; margin: 0; }
+  #setup .hist-clear { padding: 8px 16px; font-size: .78rem; font-weight: 500; }
+  #setup .hist-grid { margin-top: 18px; }
+  #setup .hist-grid > .hist-item { position: relative; margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid #f0dce3; background: #fdf7f9; }
+  #setup .hist-item img { width: 100%; height: 9rem; object-fit: cover; object-position: top; display: block; }
+  #setup .hist-item figcaption { background: #fff; color: #3e1f2d; font-size: .7rem; font-weight: 500; padding: 7px 8px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #setup .hist-del { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.9); color: #3e1f2d; box-shadow: 0 2px 6px rgba(62,31,45,.1); display: flex; align-items: center; justify-content: center; border: 0; cursor: pointer; }
+  #setup .hist-del:hover:not(:disabled) { background: #c97b96; color: #fff; transform: none; box-shadow: 0 2px 6px rgba(62,31,45,.1); }
+
+  /* ===== v78: toast ===== */
+  .toast { position: fixed; top: 24px; left: 50%; transform: translate(-50%, -12px); opacity: 0; pointer-events: none; z-index: 70; background: #3e1f2d; color: #fff; font-size: .85rem; font-weight: 600; padding: 10px 20px; border-radius: 999px; box-shadow: 0 10px 30px rgba(62,31,45,.25); display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: opacity .3s ease, transform .3s ease; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== v79: pop-up ruangan siap ===== */
+  .modal-center { text-align: center; align-items: center; }
+  .room-ico { width: 52px; height: 52px; border-radius: 50%; background: #fdf7f9; color: #c97b96; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto; }
+  .room-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 600; color: #3e1f2d; margin: 0; }
+  .room-sub { font-size: .9rem; color: #7d6972; margin: 4px 0 0; }
+  .room-code-box { width: 100%; padding: 18px 24px; border-radius: 22px; background: #fdf7f9; border: 1.5px solid #f0dce3; }
+  .room-code-big { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 700; letter-spacing: .2em; color: #3e1f2d; }
+  .room-actions { display: flex; gap: 12px; width: 100%; flex-direction: column; }
+  @media (min-width: 400px) { .room-actions { flex-direction: row; } }
+  .room-actions button { flex: 1; padding: 12px 16px; }
+
+  /* ===== v81: kotak undangan ===== */
+  #setup .invite { position: relative; padding-right: 52px; }
+  #setup .invite-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; padding: 0; background: #fdf7f9; color: #7d6972; font-size: .8rem; display: flex; align-items: center; justify-content: center; box-shadow: none; }
+  #setup .invite-x:hover:not(:disabled) { background: #f0dce3; color: #3e1f2d; transform: none; box-shadow: none; }
+  #setup .invite-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  #setup .invite-actions button { flex: 1; min-width: 140px; padding: 12px 16px; }
+
+  /* ===== v82: tombol cek ulang kamera ===== */
+  #setup .st-recheck { background: #fff; border: 1px solid #f0dce3; color: #7d6972; padding: 6px 12px; font-size: .75rem; font-weight: 600; border-radius: 999px; box-shadow: none; }
+  #setup .st-recheck:hover:not(:disabled) { background: #fdf7f9; color: #3e1f2d; transform: none; box-shadow: none; }
+
+  /* ===== v83: kualitas foto ===== */
+  #settingsPanel .set-hint { font-size: .8rem; margin: 8px 0 0; color: #7d6972; }
+
+  /* ===== v84: mode hemat data ===== */
+  #settingsPanel .set-name-sm { font-size: .95rem; font-weight: 600; color: #3e1f2d; margin: 0; }
+  #settingsPanel .set-row > div { flex: 1; }
 </style>
 </head>
 <body>
+<div id="toast" class="toast" aria-live="polite"><span id="toastIcon"></span><span id="toastMessage"></span></div>
 <main>
   <header>
     <button class="gear-btn" id="btnSettings" type="button" aria-label="Pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -548,36 +725,139 @@
   <p class="lead">Foto bareng teman walau kalian ada di rumah masing-masing.</p>
 
   <section class="panel" id="setup">
-    <p class="section-title">Mulai sesi baru</p>
-    <div class="row center">
-      <button class="primary" id="btnHost">Buat ruangan baru</button>
+    <h1>Photobooth</h1>
+    <p class="home-lead">Foto bareng teman walau kalian ada di rumah masing-masing.</p>
+    <div class="st-row" aria-live="polite">
+      <span class="st" id="stNet">Internet…</span>
+      <span class="st" id="stCam">Kamera…</span>
+      <button class="st-recheck" id="recheckCameraBtn" type="button">Cek ulang</button>
     </div>
-    <div style="margin-top:26px">
-      <label for="codeInput">Sudah punya kode dari temanmu?</label>
-      <input type="text" id="codeInput" maxlength="6" placeholder="KODE" autocomplete="off">
-      <div class="row center">
-        <button class="ghost" id="btnJoin">Gabung ruangan</button>
+    <div class="invite hidden" id="inviteBox">
+      <button class="invite-x" id="closeInviteBtn" type="button" aria-label="Tutup undangan">✕</button>
+      <p>Kamu diundang ke ruangan <b id="inviteCode"></b></p>
+      <div class="invite-actions">
+        <button class="primary" id="btnInviteGo" type="button">Gabung sekarang</button>
+        <button class="ghost" id="dismissInviteBtn" type="button">Nanti saja</button>
       </div>
     </div>
-    <div style="margin-top:26px">
-      <label>Tanpa teman</label>
-      <div class="row center">
-        <button class="ghost" id="btnSolo">Upload atau foto contoh</button>
+
+    <div class="home-card">
+      <div class="card-block">
+        <h2>Mulai sesi baru</h2>
+        <button class="primary wide" id="btnHost" type="button">Buat ruangan baru</button>
       </div>
-    </div>
-    <div style="margin-top:26px">
-      <label>Photobooth bebas (1 kamera di satu HP)</label>
-      <div class="row center">
-        <button class="primary" id="btnCamSolo">Mulai photobooth bebas</button>
+      <div class="divider"></div>
+      <div class="card-block">
+        <p class="muted-text">Sudah punya kode dari temanmu?</p>
+        <input type="text" id="codeInput" maxlength="8" placeholder="K O D E" autocomplete="off">
+        <button class="ghost wide" id="btnJoin" type="button">Gabung ruangan</button>
       </div>
-      <div id="camSoloBox" class="hidden" style="margin-top:12px">
-        <input type="text" id="soloName" maxlength="40" placeholder="Beri nama sesi, misal: Ulang Tahun Dinda" autocomplete="off">
-        <div class="row center">
-          <button class="primary" id="btnCamSoloGo">Lanjut</button>
+      <div class="divider"></div>
+      <div class="card-block">
+        <div class="solo-head">
+          <p class="muted-text">Photobooth bebas (1 kamera di satu HP)</p>
+          <span class="pill">Mode Solo</span>
+        </div>
+        <button class="ghost wide" id="btnCamSolo" type="button"><svg class="cam-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Mulai photobooth bebas</button>
+        <div id="camSoloBox" class="hidden">
+          <input type="text" class="plain" id="soloName" maxlength="40" placeholder="Nama sesi (opsional), misal: Ulang Tahun Dinda" autocomplete="off">
+          <button class="primary wide" id="btnCamSoloGo" type="button">Lanjut</button>
         </div>
       </div>
     </div>
-  </section>
+
+    <div class="home-extra">
+      <p class="section-title">Cara pakai</p>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Mulai Sesi</h3><p>Buat ruangan baru, gabung dengan kode teman, atau pilih photobooth bebas.</p></div>
+        <div class="step"><b>02</b><h3>Pose 4 Foto</h3><p>Siapkan pose terbaikmu dan ambil 4 foto berurutan dengan hitungan mundur.</p></div>
+        <div class="step"><b>03</b><h3>Unduh Photostrip</h3><p>Simpan hasil strip 4-layer berkualitas tinggi langsung ke galeri HP kamu.</p></div>
+      </div>
+    </div>
+
+    <div class="home-extra">
+      <div class="ex-head">
+        <p class="section-title">Contoh hasil photostrip</p>
+        <span class="ex-hint">Ketuk untuk memperbesar</span>
+      </div>
+      <div id="examplesGrid" class="examples-grid"></div>
+    </div>
+
+    <div class="home-extra hidden" id="histBox">
+      <div class="hist-head">
+        <div>
+          <p class="section-title">Riwayat di HP ini</p>
+          <p class="hist-sub">Menyimpan hingga 12 foto terakhir secara lokal (<span id="histCount">0/12</span>).</p>
+        </div>
+        <button class="ghost hist-clear" id="btnHistClear" type="button">Hapus Semua</button>
+      </div>
+      <div class="hist-grid" id="histGrid"></div>
+    </div>
+
+    <footer class="home-foot">
+      <div class="foot-links">
+        <button id="openPrivacyBtn" type="button">Privasi</button>
+        <span>•</span>
+        <button id="openHelpBtn" type="button">Bantuan &amp; FAQ</button>
+      </div>
+      <p>Photobooth Minimalis • Dibuat lembut untuk kenangan bersama.</p>
+    </footer>
+</section>
+
+  <div id="lightboxModal" class="modal-bg hidden" data-backdrop>
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <span id="lightboxTitle" class="modal-title-sm">Pratinjau Strip</span>
+        <button data-close="lightboxModal" type="button" class="modal-x" aria-label="Tutup">✕</button>
+      </div>
+      <img id="lightboxImage" src="" alt="Pratinjau photostrip" class="lightbox-img">
+      <a id="lightboxDownload" class="btn primary" href="#" download="photostrip.jpg" style="display:flex;justify-content:center;margin-top:16px;text-decoration:none;">Unduh Foto</a>
+    </div>
+  </div>
+
+  <div id="privacyModal" class="modal-bg hidden" data-backdrop>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Privasi</h3>
+        <button data-close="privacyModal" type="button" class="modal-x" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Foto yang kamu ambil diproses langsung di perangkatmu. Foto hanya dikirim antar-HP peserta, dan <strong>tidak disimpan di server kami</strong>.</p>
+        <p>Riwayat 12 foto terakhir disimpan di penyimpanan lokal browser (localStorage) HP kamu, sehingga hanya kamu yang bisa melihat dan menghapusnya kapan saja.</p>
+      </div>
+      <button data-close="privacyModal" type="button" class="modal-btn">Mengerti</button>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal-bg hidden" data-backdrop>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Bantuan &amp; FAQ</h3>
+        <button data-close="helpModal" type="button" class="modal-x" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="faq"><p class="faq-q">Kamera tidak muncul?</p><p class="faq-a">Pastikan izin kamera di browser sudah diizinkan, lalu muat ulang halaman ini.</p></div>
+        <div class="faq"><p class="faq-q">Bagaimana cara foto bareng teman?</p><p class="faq-a">Klik "Buat ruangan baru", lalu kirim kode yang muncul kepada temanmu untuk dimasukkan di kolom KODE.</p></div>
+        <div class="faq"><p class="faq-q">Apakah bisa foto sendirian?</p><p class="faq-a">Bisa! Gunakan fitur "Photobooth bebas (1 kamera)" dan isi nama sesi sesuai keinginanmu.</p></div>
+      </div>
+      <button data-close="helpModal" type="button" class="modal-btn">Tutup</button>
+    </div>
+  </div>
+
+  <div id="roomModal" class="modal-bg hidden" data-backdrop>
+    <div class="modal modal-center">
+      <div class="room-ico">🎀</div>
+      <div>
+        <h3 class="room-title">Ruangan Siap!</h3>
+        <p class="room-sub">Bagikan kode ini ke temanmu untuk foto bareng.</p>
+      </div>
+      <div class="room-code-box"><span id="roomModalCode" class="room-code-big"></span></div>
+      <div class="room-actions">
+        <button id="copyRoomCodeBtn" type="button" class="primary">Salin Kode</button>
+        <button data-close="roomModal" type="button" class="ghost">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <section class="panel hidden" id="roomPanel">
     <label style="text-align:center">Kode ruangan kamu</label>
@@ -610,11 +890,11 @@
 
       <div class="cam-top">
         <div class="cam-top-row">
-          <button class="cam-timer camera-only" id="btnTimer" type="button" aria-expanded="false">
-            Hitung mundur <span id="timerLabel">3 dtk</span> ▾
+          <button class="cam-timer camera-only" id="btnTimer" type="button" aria-expanded="false" aria-label="Hitung mundur">
+            <span id="timerLabel">3 dtk</span> ▾
           </button>
           <button class="cam-timer" id="btnLayout" type="button" aria-expanded="false">
-            Layout <span id="layoutLabel">3 layer</span> ▾
+            Layout ▾
           </button>
         </div>
         <div class="chips cam-timer-chips camera-only hidden" id="timerChips" data-group="countdown"></div>
@@ -670,7 +950,7 @@
     <p class="set-label">Info aplikasi</p>
     <div class="set-info">
       <p class="set-name">Photobooth Jarak Jauh</p>
-      <p class="set-ver">Versi 56</p>
+      <p class="set-ver">Versi 88</p>
       <p class="set-desc">Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.</p>
     </div>
 
@@ -678,6 +958,30 @@
     <div class="set-row">
       <span>Suara</span>
       <button class="switch on" id="tglSound" type="button" role="switch" aria-checked="true" aria-label="Suara"><span class="knob"></span></button>
+    </div>
+
+    <p class="set-label">Kualitas foto</p>
+    <div class="set-opts" id="qualityOpts">
+      <button class="opt" type="button" data-q="high" aria-pressed="true">HD</button>
+      <button class="opt" type="button" data-q="medium" aria-pressed="false">Seimbang</button>
+      <button class="opt" type="button" data-q="eco" aria-pressed="false">Ringan</button>
+    </div>
+    <p class="set-desc set-hint">HD: ukuran penuh. Seimbang: 75%. Ringan: 50%. Berlaku untuk photostrip berikutnya.</p>
+
+    <div class="set-row" style="margin-top:22px">
+      <div>
+        <p class="set-name-sm">Mode Hemat Data</p>
+        <p class="set-hint">Kompresi ekstra saat foto bareng. Berlaku saat ruangan baru dibuat atau gabung.</p>
+      </div>
+      <button class="switch" id="tglDataSaver" type="button" role="switch" aria-checked="false" aria-label="Mode Hemat Data"><span class="knob"></span></button>
+    </div>
+
+    <div class="set-row" style="margin-top:22px">
+      <div>
+        <p class="set-name-sm">Lihat Kotak Undangan</p>
+        <p class="set-hint">Simulasi tampilan link ?room=LOVE4U26</p>
+      </div>
+      <button class="switch" id="tglInvitePreview" type="button" role="switch" aria-checked="false" aria-label="Lihat Kotak Undangan"><span class="knob"></span></button>
     </div>
 
     <p class="set-label">Bahasa</p>
@@ -777,7 +1081,7 @@ const I18N = {
   "Pengaturan": "Settings",
   "Kembali": "Back",
   "Info aplikasi": "App info",
-  "Versi 56": "Version 56",
+  "Versi 88": "Version 88",
   "Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.": "Create a room, share the code with your friend, then take photos together and arrange them into a photostrip.",
   "Bahasa": "Language",
   "Tema": "Theme",
@@ -790,7 +1094,58 @@ const I18N = {
   "English": "English",
   "Bahasa Jawa": "Javanese",
   " dtk": " s",
-  "Bahasa Jepang": "Japanese"
+  "Bahasa Jepang": "Japanese",
+  "Cek ulang": "Recheck",
+  "Tutup undangan": "Close invitation",
+  "Kamu diundang ke ruangan": "You're invited to room",
+  "Gabung sekarang": "Join now",
+  "Nanti saja": "Maybe later",
+  "Photobooth bebas (1 kamera di satu HP)": "Free photobooth (1 camera on one phone)",
+  "Mode Solo": "Solo Mode",
+  "Mulai photobooth bebas": "Start free photobooth",
+  "Nama sesi (opsional), misal: Ulang Tahun Dinda": "Session name (optional), e.g.: Dinda's Birthday",
+  "Lanjut": "Continue",
+  "Cara pakai": "How to use",
+  "Mulai Sesi": "Start Session",
+  "Buat ruangan baru, gabung dengan kode teman, atau pilih photobooth bebas.": "Create a new room, join with your friend's code, or choose the free photobooth.",
+  "Pose 4 Foto": "Pose 4 Photos",
+  "Siapkan pose terbaikmu dan ambil 4 foto berurutan dengan hitungan mundur.": "Get your best pose ready and take 4 photos in a row with a countdown.",
+  "Unduh Photostrip": "Download Photostrip",
+  "Simpan hasil strip 4-layer berkualitas tinggi langsung ke galeri HP kamu.": "Save the high-quality 4-layer strip straight to your phone's gallery.",
+  "Contoh hasil photostrip": "Photostrip examples",
+  "Ketuk untuk memperbesar": "Tap to enlarge",
+  "Riwayat di HP ini": "History on this phone",
+  "Menyimpan hingga 12 foto terakhir secara lokal (": "Stores up to the last 12 photos locally (",
+  ").": ").",
+  "Hapus Semua": "Clear All",
+  "Privasi": "Privacy",
+  "Bantuan & FAQ": "Help & FAQ",
+  "Photobooth Minimalis • Dibuat lembut untuk kenangan bersama.": "Minimalist Photobooth • Made softly for shared memories.",
+  "Pratinjau Strip": "Strip Preview",
+  "Tutup": "Close",
+  "Pratinjau photostrip": "Photostrip preview",
+  "Unduh Foto": "Download Photo",
+  "Foto yang kamu ambil diproses langsung di perangkatmu. Foto hanya dikirim antar-HP peserta, dan": "Photos you take are processed directly on your device. Photos are only sent between participants' phones, and",
+  "tidak disimpan di server kami": "are not stored on our servers",
+  "Riwayat 12 foto terakhir disimpan di penyimpanan lokal browser (localStorage) HP kamu, sehingga hanya kamu yang bisa melihat dan menghapusnya kapan saja.": "The last 12 photos are stored in your phone's browser local storage (localStorage), so only you can view them and delete them anytime.",
+  "Mengerti": "Got it",
+  "Kamera tidak muncul?": "Camera not showing?",
+  "Pastikan izin kamera di browser sudah diizinkan, lalu muat ulang halaman ini.": "Make sure camera permission is allowed in your browser, then reload this page.",
+  "Bagaimana cara foto bareng teman?": "How do I take photos with a friend?",
+  "Klik \"Buat ruangan baru\", lalu kirim kode yang muncul kepada temanmu untuk dimasukkan di kolom KODE.": "Tap \"Create a new room\", then send the code that appears to your friend to enter in the CODE field.",
+  "Apakah bisa foto sendirian?": "Can I take photos alone?",
+  "Bisa! Gunakan fitur \"Photobooth bebas (1 kamera)\" dan isi nama sesi sesuai keinginanmu.": "Yes! Use the \"Free photobooth (1 camera)\" feature and enter any session name you like.",
+  "Ruangan Siap!": "Room Ready!",
+  "Bagikan kode ini ke temanmu untuk foto bareng.": "Share this code with your friend to take photos together.",
+  "Salin Kode": "Copy Code",
+  "Kualitas foto": "Photo quality",
+  "Seimbang": "Balanced",
+  "Ringan": "Light",
+  "HD: ukuran penuh. Seimbang: 75%. Ringan: 50%. Berlaku untuk photostrip berikutnya.": "HD: full size. Balanced: 75%. Light: 50%. Applies to the next photostrip.",
+  "Mode Hemat Data": "Data Saver Mode",
+  "Kompresi ekstra saat foto bareng. Berlaku saat ruangan baru dibuat atau gabung.": "Extra compression when taking photos together. Applies when a new room is created or joined.",
+  "Lihat Kotak Undangan": "View Invitation Box",
+  "Simulasi tampilan link ?room=LOVE4U26": "Preview of link ?room=LOVE4U26",
 };
 const I18N_JV = {
   "Foto bareng teman walau kalian ada di rumah masing-masing.": "Foto bareng kanca sanajan kowe lan kancamu ana ing omah dhewe-dhewe.",
@@ -870,7 +1225,7 @@ const I18N_JV = {
   "Pengaturan": "Pengaturan",
   "Kembali": "Bali",
   "Info aplikasi": "Info aplikasi",
-  "Versi 56": "Versi 56",
+  "Versi 88": "Versi 88",
   "Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.": "Gawe ruangan, bagikna kodene menyang kancamu, banjur njupuk foto bareng lan disusun dadi photostrip.",
   "Bahasa": "Basa",
   "Tema": "Tema",
@@ -882,7 +1237,58 @@ const I18N_JV = {
   "Bahasa Indonesia": "Basa Indonesia",
   "English": "English",
   "Bahasa Jawa": "Basa Jawa",
-  "Bahasa Jepang": "Basa Jepang"
+  "Bahasa Jepang": "Basa Jepang",
+  "Cek ulang": "Cek maneh",
+  "Tutup undangan": "Tutup undangan",
+  "Kamu diundang ke ruangan": "Kowe diundang menyang ruangan",
+  "Gabung sekarang": "Gabung saiki",
+  "Nanti saja": "Mengko wae",
+  "Photobooth bebas (1 kamera di satu HP)": "Photobooth bebas (1 kamera ing siji HP)",
+  "Mode Solo": "Mode Solo",
+  "Mulai photobooth bebas": "Miwiti photobooth bebas",
+  "Nama sesi (opsional), misal: Ulang Tahun Dinda": "Jeneng sesi (opsional), contone: Ulang Tahune Dinda",
+  "Lanjut": "Terusaken",
+  "Cara pakai": "Cara nggunakake",
+  "Mulai Sesi": "Miwiti Sesi",
+  "Buat ruangan baru, gabung dengan kode teman, atau pilih photobooth bebas.": "Gawe ruangan anyar, gabung nganggo kode kancamu, utawa pilih photobooth bebas.",
+  "Pose 4 Foto": "Pose 4 Foto",
+  "Siapkan pose terbaikmu dan ambil 4 foto berurutan dengan hitungan mundur.": "Siapna pose paling apikmu lan jupukan 4 foto bebarengan kanthi hitungan mundur.",
+  "Unduh Photostrip": "Unduh Photostrip",
+  "Simpan hasil strip 4-layer berkualitas tinggi langsung ke galeri HP kamu.": "Simpen asil strip 4 lapis kualitas dhuwur langsung menyang galeri HP-mu.",
+  "Contoh hasil photostrip": "Conto asil photostrip",
+  "Ketuk untuk memperbesar": "Ketuk kanggo nggedhekake",
+  "Riwayat di HP ini": "Riwayat ing HP iki",
+  "Menyimpan hingga 12 foto terakhir secara lokal (": "Nyimpen nganti 12 foto pungkasan sacara lokal (",
+  ").": ").",
+  "Hapus Semua": "Busak kabeh",
+  "Privasi": "Privasi",
+  "Bantuan & FAQ": "Bantuan & FAQ",
+  "Photobooth Minimalis • Dibuat lembut untuk kenangan bersama.": "Photobooth Minimalis • Digawe alus kanggo kenangan bareng.",
+  "Pratinjau Strip": "Pratinjau Strip",
+  "Tutup": "Tutup",
+  "Pratinjau photostrip": "Pratinjau photostrip",
+  "Unduh Foto": "Unduh Foto",
+  "Foto yang kamu ambil diproses langsung di perangkatmu. Foto hanya dikirim antar-HP peserta, dan": "Foto sing kowe jupuk diproses langsung ing piranti-mu. Foto mung dikirim antar-HP peserta, lan",
+  "tidak disimpan di server kami": "ora disimpen ing server kami",
+  "Riwayat 12 foto terakhir disimpan di penyimpanan lokal browser (localStorage) HP kamu, sehingga hanya kamu yang bisa melihat dan menghapusnya kapan saja.": "12 foto pungkasan disimpen ing penyimpanan lokal browser (localStorage) HP-mu, mula mung kowe sing bisa ndeleng lan mbusak kapan wae.",
+  "Mengerti": "Ngerti",
+  "Kamera tidak muncul?": "Kamera ora metu?",
+  "Pastikan izin kamera di browser sudah diizinkan, lalu muat ulang halaman ini.": "Pastikna izin kamera ing browser wis diidini, banjur muat ulang kaca iki.",
+  "Bagaimana cara foto bareng teman?": "Kepiye carane foto bareng kanca?",
+  "Klik \"Buat ruangan baru\", lalu kirim kode yang muncul kepada temanmu untuk dimasukkan di kolom KODE.": "Klik \"Gawe ruangan anyar\", banjur kirimna kode sing metu marang kancamu kanggo dilebokake ing kolom KODE.",
+  "Apakah bisa foto sendirian?": "Apa bisa foto dhewekan?",
+  "Bisa! Gunakan fitur \"Photobooth bebas (1 kamera)\" dan isi nama sesi sesuai keinginanmu.": "Bisa! Gunakna fitur \"Photobooth bebas (1 kamera)\" lan isi jeneng sesi sesuai karepmu.",
+  "Ruangan Siap!": "Ruangan Siap!",
+  "Bagikan kode ini ke temanmu untuk foto bareng.": "Bagikna kode iki marang kancamu kanggo foto bareng.",
+  "Salin Kode": "Salin Kode",
+  "Kualitas foto": "Kualitas foto",
+  "Seimbang": "Seimbang",
+  "Ringan": "Entheng",
+  "HD: ukuran penuh. Seimbang: 75%. Ringan: 50%. Berlaku untuk photostrip berikutnya.": "HD: ukuran penuh. Seimbang: 75%. Entheng: 50%. Berlaku kanggo photostrip sabanjure.",
+  "Mode Hemat Data": "Mode Hemat Data",
+  "Kompresi ekstra saat foto bareng. Berlaku saat ruangan baru dibuat atau gabung.": "Kompresi tambahan nalika foto bareng. Berlaku nalika ruangan anyar digawe utawa digabung.",
+  "Lihat Kotak Undangan": "Delengen Kotak Undangan",
+  "Simulasi tampilan link ?room=LOVE4U26": "Simulasi tampilan link ?room=LOVE4U26",
 };
 const I18N_JA = {
   "Foto bareng teman walau kalian ada di rumah masing-masing.": "Tomodachi to issho ni satsuei dekimasu, tatoe hanarete ite mo.",
@@ -962,7 +1368,7 @@ const I18N_JA = {
   "Pengaturan": "Settei",
   "Kembali": "Modoru",
   "Info aplikasi": "Appurikēshon jōhō",
-  "Versi 56": "Bājon 56",
+  "Versi 88": "Bājon 88",
   "Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.": "Heya o tsukuri, kōdo o tomodachi ni tsutaete, issho ni shashin o totte photostrip ni shimasu.",
   "Bahasa": "Gengo",
   "Tema": "Tēma",
@@ -974,7 +1380,58 @@ const I18N_JA = {
   "Bahasa Indonesia": "Indonesia-go",
   "English": "Eigo",
   "Bahasa Jawa": "Jawa-go",
-  "Bahasa Jepang": "Nihongo"
+  "Bahasa Jepang": "Nihongo",
+  "Cek ulang": "再確認",
+  "Tutup undangan": "招待を閉じる",
+  "Kamu diundang ke ruangan": "ルームに招待されています",
+  "Gabung sekarang": "今すぐ参加",
+  "Nanti saja": "あとで",
+  "Photobooth bebas (1 kamera di satu HP)": "フリーフォトブース（1台のスマホ・1カメラ）",
+  "Mode Solo": "ソロモード",
+  "Mulai photobooth bebas": "フリーフォトブースを開始",
+  "Nama sesi (opsional), misal: Ulang Tahun Dinda": "セッション名（任意）例：ディンダの誕生日",
+  "Lanjut": "次へ",
+  "Cara pakai": "使い方",
+  "Mulai Sesi": "セッション開始",
+  "Buat ruangan baru, gabung dengan kode teman, atau pilih photobooth bebas.": "新しいルームを作る、友だちのコードで参加する、またはフリーフォトブースを選びます。",
+  "Pose 4 Foto": "4枚撮影",
+  "Siapkan pose terbaikmu dan ambil 4 foto berurutan dengan hitungan mundur.": "一番のポーズを決めて、カウントダウンつきで4枚続けて撮影します。",
+  "Unduh Photostrip": "フォトストリップを保存",
+  "Simpan hasil strip 4-layer berkualitas tinggi langsung ke galeri HP kamu.": "高画質の4段ストリップをスマホのギャラリーに直接保存します。",
+  "Contoh hasil photostrip": "フォトストリップの例",
+  "Ketuk untuk memperbesar": "タップして拡大",
+  "Riwayat di HP ini": "このスマホの履歴",
+  "Menyimpan hingga 12 foto terakhir secara lokal (": "直近12枚まで端末内に保存します（",
+  ").": "）。",
+  "Hapus Semua": "すべて削除",
+  "Privasi": "プライバシー",
+  "Bantuan & FAQ": "ヘルプ & FAQ",
+  "Photobooth Minimalis • Dibuat lembut untuk kenangan bersama.": "ミニマルなフォトブース • 思い出を共にするためにやさしく作りました。",
+  "Pratinjau Strip": "ストリッププレビュー",
+  "Tutup": "閉じる",
+  "Pratinjau photostrip": "フォトストリッププレビュー",
+  "Unduh Foto": "写真を保存",
+  "Foto yang kamu ambil diproses langsung di perangkatmu. Foto hanya dikirim antar-HP peserta, dan": "撮影した写真は端末内で直接処理されます。写真は参加者のスマホ同士でのみ送信され、",
+  "tidak disimpan di server kami": "当社のサーバーには保存されません",
+  "Riwayat 12 foto terakhir disimpan di penyimpanan lokal browser (localStorage) HP kamu, sehingga hanya kamu yang bisa melihat dan menghapusnya kapan saja.": "直近12枚の写真はスマホのブラウザ内（localStorage）に保存されるため、あなたしか見ることができず、いつでも削除できます。",
+  "Mengerti": "わかりました",
+  "Kamera tidak muncul?": "カメラが表示されない？",
+  "Pastikan izin kamera di browser sudah diizinkan, lalu muat ulang halaman ini.": "ブラウザでカメラの許可を有効にしてから、このページを再読み込みしてください。",
+  "Bagaimana cara foto bareng teman?": "友だちと一緒に撮るには？",
+  "Klik \"Buat ruangan baru\", lalu kirim kode yang muncul kepada temanmu untuk dimasukkan di kolom KODE.": "「新しいルームを作る」をタップし、表示されたコードを友だちに送って「コード」欄に入力してもらいます。",
+  "Apakah bisa foto sendirian?": "一人でも撮れますか？",
+  "Bisa! Gunakan fitur \"Photobooth bebas (1 kamera)\" dan isi nama sesi sesuai keinginanmu.": "はい！「フリーフォトブース（1カメラ）」を使い、好きなセッション名を入力してください。",
+  "Ruangan Siap!": "ルーム準備完了！",
+  "Bagikan kode ini ke temanmu untuk foto bareng.": "このコードを友だちに共有して一緒に撮影しましょう。",
+  "Salin Kode": "コードをコピー",
+  "Kualitas foto": "写真の画質",
+  "Seimbang": "バランス",
+  "Ringan": "軽量",
+  "HD: ukuran penuh. Seimbang: 75%. Ringan: 50%. Berlaku untuk photostrip berikutnya.": "HD：フルサイズ。バランス：75%。軽量：50%。次のフォトストリップから適用されます。",
+  "Mode Hemat Data": "データセーバーモード",
+  "Kompresi ekstra saat foto bareng. Berlaku saat ruangan baru dibuat atau gabung.": "一緒に撮影するときに追加で圧縮します。新しいルームを作成または参加したときに適用されます。",
+  "Lihat Kotak Undangan": "招待ボックスを表示",
+  "Simulasi tampilan link ?room=LOVE4U26": "リンク ?room=LOVE4U26 の表示シミュレーション",
 };
 const DICTS = { en: I18N, jv: I18N_JV, ja: I18N_JA };
 const SETTINGS_KEY = 'photobooth-settings';
@@ -1069,7 +1526,7 @@ function T(s) {
   let shots = [];   // tiap shot: { imgs: [canvas, ...] }
 
   function makeCode() {
-    const buf = new Uint32Array(6);
+    const buf = new Uint32Array(8);
     crypto.getRandomValues(buf);
     let s = '';
     for (const n of buf) s += ALPHA[n % ALPHA.length];
@@ -1101,7 +1558,7 @@ function T(s) {
     if (DEMO_MODE) return true;
     try {
       localStream = await navigator.mediaDevices.getUserMedia({
-        video: { width: 640, height: 480, facingMode: { ideal: facing } },
+        video: VIDEO_CONSTRAINTS(),
         audio: true
       });
       $('local').srcObject = localStream;
@@ -1115,9 +1572,23 @@ function T(s) {
 
   // ---- Pemulihan kamera & mikrofon (misalnya setelah telepon / video call) ----
   let activeCalls = [];
-  const VIDEO_CONSTRAINTS = () => ({ width: 640, height: 480, facingMode: { ideal: facing } });
+  const VIDEO_CONSTRAINTS = () => dataSaver
+    ? { width: 320, height: 240, frameRate: { max: 15 }, facingMode: { ideal: facing } }
+    : { width: 640, height: 480, facingMode: { ideal: facing } };
+
+  function capBitrate(call) {
+    if (!dataSaver || !call || !call.peerConnection) return;
+    call.peerConnection.getSenders().forEach(s => {
+      if (!s.track || s.track.kind !== 'video') return;
+      const p = s.getParameters();
+      if (!p.encodings || !p.encodings.length) p.encodings = [{}];
+      p.encodings[0].maxBitrate = 300000;
+      s.setParameters(p).catch(() => {});
+    });
+  }
 
   function trackCall(call) {
+    setTimeout(() => capBitrate(call), 1500);
     activeCalls.push(call);
     call.on('close', () => { activeCalls = activeCalls.filter(c => c !== call); });
   }
@@ -1346,9 +1817,10 @@ function T(s) {
     isHost = true;
     applySides();
     if (DEMO_MODE) {
-      roomCode = 'DEMO12';
+      roomCode = 'DEMO1234';
       showSession(false);
       $('roomCode').textContent = roomCode;
+      openRoomModal(roomCode);
       setStatus(T('Mode tampilan: koneksi dimatikan sementara.'));
       setSessionStatus(T('Mode tampilan. Tekan "Mulai sesi foto" untuk melihat alurnya.'));
       $('btnStart').disabled = false;
@@ -1360,6 +1832,7 @@ function T(s) {
     keepAwake(true);
     showSession(false);
     $('roomCode').textContent = roomCode;
+    openRoomModal(roomCode);
   });
 
   $('btnJoin').addEventListener('click', async () => {
@@ -1387,11 +1860,6 @@ function T(s) {
     $('roomCode').textContent = code;
     $('btnCopy').classList.add('hidden');
     setStatus(T('Menghubungkan ke ruangan...'));
-  });
-
-  $('btnSolo').addEventListener('click', () => {
-    showSession(true);
-    setSessionStatus(T('Upload foto atau pakai foto contoh.'));
   });
 
   $('btnCamSolo').addEventListener('click', () => {
@@ -1428,8 +1896,23 @@ function T(s) {
     try {
       await navigator.clipboard.writeText(link);
       $('btnCopy').textContent = T('Link tersalin');
+      showToast('Link undangan tersalin', '📋');
     } catch {
       setStatus(T('Salin link ini: ') + link);
+    }
+  });
+
+  function openRoomModal(code) {
+    $('roomModalCode').textContent = code;
+    $('roomModal').classList.remove('hidden');
+  }
+  $('copyRoomCodeBtn').addEventListener('click', async () => {
+    const code = $('roomModalCode').textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast('Kode ' + code + ' berhasil disalin!', '📋');
+    } catch {
+      showToast('Salin kode secara manual: ' + code, '💡');
     }
   });
 
@@ -1476,7 +1959,7 @@ function T(s) {
   }
 
   function updateLayoutLabel() {
-    $('layoutLabel').textContent = T(LAYOUTS[state.layout].label);
+    // Label layout disederhanakan: jumlah layer terlihat dari pilihan saat menu dibuka
   }
 
   function closeOpts() {
@@ -1974,17 +2457,31 @@ function T(s) {
   }
 
   // Status tombol utama dan tombol Selesai
+  function setTriggerText(btn, text) {
+    if (btn.dataset.mode !== 'text' || btn.textContent !== text) {
+      btn.textContent = text;
+      btn.dataset.mode = 'text';
+    }
+    btn.removeAttribute('aria-label');
+    btn.removeAttribute('title');
+  }
+
   function updateTrigger() {
     const linked = DEMO_MODE || soloCam || !!(conn && conn.open);
     const btn = $('btnStart');
+    const CAM_ICON = '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
     if (!seqActive) {
-      btn.textContent = T('Mulai sesi foto');
+      setTriggerText(btn, T('Mulai sesi foto'));
       btn.disabled = busy || solo || !linked;
     } else if (activeIdx >= 0) {
-      btn.textContent = T(T('Foto layer ')) + (activeIdx + 1);
+      // Saat layer aktif, tombol menampilkan ikon kamera
+      const label = T(T('Foto layer ')) + (activeIdx + 1);
+      if (btn.dataset.mode !== 'cam') { btn.innerHTML = CAM_ICON; btn.dataset.mode = 'cam'; }
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
       btn.disabled = busy || !linked;
     } else {
-      btn.textContent = T('Semua layer sudah terisi');
+      setTriggerText(btn, T('Semua layer sudah terisi'));
       btn.disabled = true;
     }
     updateResultBtn();
@@ -2139,6 +2636,7 @@ function T(s) {
   function finishSession() {
     running = false;
     if (!renderStrip()) return;
+    saveHistory($('resultImg').src);
     $('sessionPanel').classList.add('hidden');
     $('resultPanel').classList.remove('hidden');
     buildChips();
@@ -2424,7 +2922,7 @@ function T(s) {
     });
     x.globalCompositeOperation = 'source-over';
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = `photostrip-tiket-${N}layer.png`;
@@ -2575,7 +3073,7 @@ function T(s) {
     // Cap pos
     drawPostmark(x, 116, 1346);
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = `photostrip-pos-${N}layer.png`;
@@ -2754,7 +3252,7 @@ function T(s) {
     x.font = '600 24px "Nunito", sans-serif';
     x.fillText('#PhotoDay', 280, 1570);
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = 'photostrip-denim.png';
@@ -3023,7 +3521,7 @@ function T(s) {
       x.beginPath(); x.arc(px, py, 4, 0, Math.PI * 2); x.fill();
     });
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = 'photostrip-denim.png';
@@ -3119,7 +3617,7 @@ function T(s) {
     x.textBaseline = 'middle';
     x.fillText('#PhotoDay', 135, 1614);
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = 'photostrip-denim.png';
@@ -3295,7 +3793,7 @@ function T(s) {
     x.textBaseline = 'middle';
     x.fillText('#PhotoDay', 280, 1570);
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = 'photostrip-denim.png';
@@ -3512,7 +4010,7 @@ function T(s) {
     x.fillText('#PhotoDay', 280, 1570);
     x.restore();
 
-    const url = c.toDataURL('image/png');
+    const url = scaledUrl(c);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = `photostrip-denim-${N}layer.png`;
@@ -3571,7 +4069,7 @@ function T(s) {
       }
     }
 
-    const url = out.toDataURL('image/png');
+    const url = scaledUrl(out);
     $('resultImg').src = url;
     $('dl').href = url;
     $('dl').download = `photostrip-${state.layout}-${frame}.png`;
@@ -3600,15 +4098,190 @@ function T(s) {
   requestAnimationFrame(liveLoop);
 
   const roomParam = new URLSearchParams(location.search).get('room');
-  if (roomParam) $('codeInput').value = roomParam.toUpperCase();
+  if (roomParam) {
+    $('codeInput').value = roomParam.toUpperCase();
+    $('inviteCode').textContent = roomParam.toUpperCase();
+    $('inviteBox').classList.remove('hidden');
+  }
+  let invitePreview = false;
+  function applyInvitePreview() {
+    const sw = $('tglInvitePreview');
+    sw.setAttribute('aria-checked', String(invitePreview));
+    sw.classList.toggle('on', invitePreview);
+  }
+  function hideInvite() {
+    $('inviteBox').classList.add('hidden');
+    if (invitePreview) { invitePreview = false; applyInvitePreview(); }
+  }
+  $('btnInviteGo').addEventListener('click', () => {
+    hideInvite();
+    $('btnJoin').click();
+  });
+  $('closeInviteBtn').addEventListener('click', hideInvite);
+  $('dismissInviteBtn').addEventListener('click', hideInvite);
+  $('tglInvitePreview').addEventListener('click', () => {
+    if (invitePreview) { hideInvite(); return; }
+    invitePreview = true;
+    $('inviteCode').textContent = 'LOVE4U26';
+    $('codeInput').value = 'LOVE4U26';
+    $('inviteBox').classList.remove('hidden');
+    applyInvitePreview();
+    closeSettings();
+  });
+  renderHistory();
+  updateStatus();
+
+  // ----- Beranda: status, riwayat -----
+  const HIST_KEY = 'pb_history';
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) { return []; }
+  }
+  function saveHistory(src) {
+    if (!src) return;
+    const img = new Image();
+    img.onload = () => {
+      const w = 220, h = Math.round(img.height * (w / img.width));
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const fw = 640, fh = Math.round(img.height * (fw / img.width));
+      const fc = document.createElement('canvas');
+      fc.width = fw; fc.height = fh;
+      fc.getContext('2d').drawImage(img, 0, 0, fw, fh);
+      const entry = { t: Date.now(), name: sessionName || '', thumb: c.toDataURL('image/jpeg', 0.75), full: fc.toDataURL('image/jpeg', 0.9) };
+      const list = [entry, ...loadHistory()].slice(0, 12);
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch (e) {}
+      renderHistory();
+    };
+    img.src = src;
+  }
+  let toastTimer = null;
+  function showToast(msg, icon = '✨') {
+    const el = $('toast');
+    $('toastMessage').textContent = msg;
+    $('toastIcon').textContent = icon;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function renderHistory() {
+    const list = loadHistory();
+    $('histBox').classList.toggle('hidden', !list.length);
+    const cnt = $('histCount'); if (cnt) cnt.textContent = list.length + '/12';
+    const grid = $('histGrid');
+    grid.innerHTML = '';
+    list.forEach((item, i) => {
+      const fig = document.createElement('figure');
+      fig.className = 'hist-item';
+      const im = document.createElement('img');
+      im.src = item.thumb;
+      im.alt = item.name || 'Photostrip';
+      const cap = document.createElement('figcaption');
+      cap.textContent = (item.name || 'Photostrip') + ' · ' + new Date(item.t).toLocaleDateString('id-ID');
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'hist-del';
+      del.title = 'Hapus foto';
+      del.setAttribute('aria-label', 'Hapus foto');
+      del.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+      del.addEventListener('click', () => {
+        const updated = loadHistory();
+        updated.splice(i, 1);
+        try { localStorage.setItem(HIST_KEY, JSON.stringify(updated)); } catch (e) {}
+        showToast('Foto dihapus dari riwayat', '🗑️');
+        renderHistory();
+      });
+      im.style.cursor = 'zoom-in';
+      im.addEventListener('click', () => {
+        $('lightboxTitle').textContent = item.name || 'Photostrip';
+        $('lightboxImage').src = item.full || item.thumb;
+        const dl = $('lightboxDownload');
+        dl.href = item.full || item.thumb;
+        dl.download = (item.name ? item.name.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') : 'photostrip') + '-' + new Date(item.t).toISOString().slice(0, 10) + '.jpg';
+        $('lightboxModal').classList.remove('hidden');
+      });
+      fig.append(del, im, cap);
+      grid.appendChild(fig);
+    });
+  }
+  $('btnHistClear').addEventListener('click', () => {
+    try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+    showToast('Riwayat dihapus', '🧹');
+    renderHistory();
+  });
+  renderHistory();
+
+  async function updateStatus() {
+    const net = $('stNet'), cam = $('stCam');
+    const online = navigator.onLine;
+    net.textContent = online ? 'Internet tersambung' : 'Internet terputus';
+    net.className = 'st ' + (online ? 'ok' : 'bad');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      cam.textContent = 'Browser ini tidak mendukung kamera';
+      cam.className = 'st bad';
+      return;
+    }
+    let state = 'prompt';
+    try { state = (await navigator.permissions.query({ name: 'camera' })).state; } catch (e) {}
+    const map = {
+      granted: ['ok', 'Kamera sudah diizinkan'],
+      prompt:  ['warn', 'Kamera akan diminta saat mulai'],
+      denied:  ['bad', 'Kamera diblokir, ubah di pengaturan browser']
+    };
+    const [cls, txt] = map[state] || map.prompt;
+    cam.textContent = txt;
+    cam.className = 'st ' + cls;
+  }
+  window.addEventListener('online', updateStatus);
+  $('recheckCameraBtn').addEventListener('click', async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      await updateStatus();
+      showToast('Perangkat ini tidak mendukung kamera browser', '⚠️');
+      return;
+    }
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true });
+      s.getTracks().forEach(t => t.stop());
+      await updateStatus();
+      showToast('Akses kamera siap digunakan!', '📸');
+    } catch (e) {
+      await updateStatus();
+      showToast('Izin kamera belum diberikan', '💡');
+    }
+  });
+  window.addEventListener('offline', updateStatus);
 
   // ----- Pengaturan (info, suara, bahasa, tema) -----
   const SND_ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>';
   const SND_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
   let settingsReturn = ['setup'];
 
+  const QUALITY_SCALE = { high: 1, medium: 0.75, eco: 0.5 };
+  let dataSaver = false;
+  let photoQuality = 'high';
+  function scaledUrl(canvas) {
+    const f = QUALITY_SCALE[photoQuality] || 1;
+    if (f === 1) return canvas.toDataURL('image/png');
+    const c = document.createElement('canvas');
+    c.width = Math.round(canvas.width * f);
+    c.height = Math.round(canvas.height * f);
+    const x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(canvas, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+  function applyDataSaverUI() {
+    const sw = $('tglDataSaver');
+    sw.setAttribute('aria-checked', String(dataSaver));
+    sw.classList.toggle('on', dataSaver);
+  }
+  function markQuality() {
+    document.querySelectorAll('#qualityOpts .opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === photoQuality)));
+  }
+
   function saveSettings() {
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ lang: lang, theme: currentTheme, sound: soundOn })); } catch (e) {}
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ lang: lang, theme: currentTheme, sound: soundOn, quality: photoQuality, dataSaver: dataSaver })); } catch (e) {}
   }
   function loadSettings() {
     try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) { return {}; }
@@ -3693,6 +4366,10 @@ function T(s) {
     document.documentElement.setAttribute('data-theme', currentTheme);
     document.documentElement.lang = lang;
     soundOn = saved.sound !== false;
+    photoQuality = QUALITY_SCALE[saved.quality] ? saved.quality : 'high';
+    markQuality();
+    dataSaver = saved.dataSaver === true;
+    applyDataSaverUI();
     buildChips();
     updateTimerLabel();
     updateLayoutLabel();
@@ -3704,9 +4381,55 @@ function T(s) {
     $('tglSound').addEventListener('click', () => setSound(!soundOn));
     $('btnSettings').addEventListener('click', openSettings);
     $('btnSetBack').addEventListener('click', closeSettings);
+    $('tglDataSaver').addEventListener('click', () => {
+      dataSaver = !dataSaver;
+      applyDataSaverUI();
+      saveSettings();
+    });
+    document.querySelectorAll('#qualityOpts .opt').forEach(b => b.addEventListener('click', () => {
+      photoQuality = b.dataset.q;
+      markQuality();
+      saveSettings();
+    }));
     document.querySelectorAll('#langOpts .opt').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
     document.querySelectorAll('#themeOpts .theme-btn').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
   })();
+})();
+</script>
+<script>
+(function () {
+  function strip(o) {
+    const slots = [0,1,2,3].map(i => {
+      const y = 76 + i * 112, em = o.emojis[i] || '✨';
+      return `<rect x="24" y="${y}" width="172" height="98" rx="14" fill="#ffffff" fill-opacity="0.88" stroke="${o.borderColor}" stroke-width="2"/><text x="110" y="${y+58}" font-size="34" text-anchor="middle" font-family="sans-serif">${em}</text>`;
+    }).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="585" viewBox="0 0 220 585"><rect width="220" height="585" rx="22" fill="${o.frameBg}"/><text x="110" y="48" font-size="18" font-weight="600" text-anchor="middle" fill="${o.textColor}" font-family="Georgia, serif">${o.title}</text>${slots}<text x="110" y="542" font-size="13" font-style="italic" text-anchor="middle" fill="${o.textColor}" font-family="Georgia, serif">${o.subtitle}</text><text x="110" y="562" font-size="9" letter-spacing="2" text-anchor="middle" fill="${o.accent}" font-family="sans-serif">02 / 01 / 2027</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  const EXAMPLES = [
+    { title: 'Pastel Pink', src: strip({ frameBg:'#f9e6ee', borderColor:'#e9ccd9', textColor:'#3e1f2d', accent:'#9f7b8a', title:'Photobooth', subtitle:'sweet memories', emojis:['🌸','💗','🎀','✨'] }) },
+    { title: 'Krem Hangat', src: strip({ frameBg:'#fdf6ee', borderColor:'#ebdcd0', textColor:'#4a352c', accent:'#997d6e', title:'Photobooth', subtitle:'cozy afternoon', emojis:['🧸','☕','🌼','🤍'] }) },
+    { title: 'Monokrom Lembut', src: strip({ frameBg:'#f3f1f2', borderColor:'#dedadd', textColor:'#2d292a', accent:'#7d7779', title:'Photobooth', subtitle:'classic frame', emojis:['📷','🕊️','🌙','🖤'] }) }
+  ];
+  const grid = document.getElementById('examplesGrid');
+  EXAMPLES.forEach(ex => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<div class="ex-img"><img src="${ex.src}" alt="Contoh ${ex.title}"></div><span>${ex.title}</span>`;
+    b.addEventListener('click', () => {
+      document.getElementById('lightboxTitle').textContent = ex.title;
+      document.getElementById('lightboxImage').src = ex.src;
+      openModal('lightboxModal');
+    });
+    grid.appendChild(b);
+  });
+
+  function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+  document.querySelectorAll('[data-backdrop]').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
+  document.getElementById('openPrivacyBtn').addEventListener('click', () => openModal('privacyModal'));
+  document.getElementById('openHelpBtn').addEventListener('click', () => openModal('helpModal'));
 })();
 </script>
 </body>
