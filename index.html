@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photobooth Jarak Jauh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  :root {
+    --ink: #17130f;
+    --panel: #241d17;
+    --cream: #f3e9d7;
+    --muted: #a89a86;
+    --accent: #ff5a36;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: "DM Sans", system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  main { width: 100%; max-width: 680px; }
+  h1 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin: 8px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .panel {
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  label { display: block; color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #3a3129;
+    background: var(--ink);
+    color: var(--cream);
+    font: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 1.1rem;
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  button, .btn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--cream);
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-block;
+  }
+  button.primary { background: var(--accent); color: #fff; }
+  button.ghost { background: transparent; color: var(--cream); border: 1px solid #3a3129; }
+  button.opt { background: transparent; color: var(--cream); border: 2px solid #3a3129; padding: 10px 14px; }
+  button.opt[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button:focus-visible, .btn:focus-visible, input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .code {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin: 4px 0 0;
+  }
+  .status { color: var(--muted); font-size: 0.95rem; min-height: 1.4em; }
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stage video {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #000;
+    border-radius: 12px;
+  }
+  #local { transform: scaleX(-1); }
+  .tag {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    font-size: 0.75rem;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .tag.r { left: auto; right: 10px; }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 6rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+  }
+  .result img {
+    width: 100%;
+    max-width: 360px;
+    display: block;
+    margin: 12px auto 0;
+    border-radius: 8px;
+  }
+  .result .row { justify-content: center; }
+  .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Photobooth Jarak Jauh</h1>
+  <p class="lead">Foto bareng teman walau kalian ada di rumah masing-masing.</p>
+
+  <section class="panel" id="setup">
+    <div class="row">
+      <button class="primary" id="btnHost">Buat ruangan baru</button>
+    </div>
+    <div style="margin-top:18px">
+      <label for="codeInput">Sudah punya kode dari temanmu? Masukkan di sini</label>
+      <input type="text" id="codeInput" maxlength="6" placeholder="KODE" autocomplete="off">
+      <div class="row">
+        <button class="ghost" id="btnJoin">Gabung ruangan</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="roomPanel">
+    <label>Kode ruangan kamu</label>
+    <p class="code" id="roomCode"></p>
+    <div class="row">
+      <button class="ghost" id="btnCopy">Salin link undangan</button>
+    </div>
+    <p class="status" id="status" style="margin-top:14px">Menunggu teman bergabung...</p>
+  </section>
+
+  <section class="panel hidden" id="sessionPanel">
+    <div class="stage" id="stage">
+      <video id="local" autoplay playsinline muted></video>
+      <video id="remote" autoplay playsinline></video>
+      <span class="tag">Kamu</span>
+      <span class="tag r">Teman</span>
+      <div class="overlay" id="overlay"></div>
+    </div>
+
+    <div style="margin-top:18px">
+      <label>Pilih frame</label>
+      <div class="row frame-picker" data-picker="session"></div>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="btnStart" disabled>Mulai sesi foto</button>
+    </div>
+    <p class="status" id="sessionStatus" style="margin-top:10px">Menunggu koneksi...</p>
+  </section>
+
+  <section class="panel result hidden" id="resultPanel">
+    <label>Hasil photostrip kamu</label>
+    <img id="resultImg" alt="Hasil photostrip">
+    <div style="margin-top:16px">
+      <label>Ganti frame</label>
+      <div class="row frame-picker" data-picker="result"></div>
+    </div>
+    <div class="row">
+      <a class="btn" id="dl" download="photostrip.png">Unduh photostrip</a>
+      <button class="ghost" id="btnAgain">Sesi baru</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const PREFIX = 'PB-';
+  const SHOTS = 3;
+  const GAP_BETWEEN_SHOTS = 5000;
+  const COUNTDOWN_MS = 3000;
+  const START_DELAY_MS = 2500;
+  const CELL_W = 320, CELL_H = 240;
+  const P = 22;          // jarak antar elemen
+  const HDR = 78;        // tinggi header
+  const FTR = 64;        // tinggi footer
+
+  // Gaya frame. Semua dekorasi dibuat dari bentuk dasar, bukan karakter pihak lain.
+  const STYLES = {
+    hati:  { label: 'Hati',  bg: '#3a3d36', text: '#ffd6e0', title: 'PHOTOBOOTH', stroke: '#ff9fb8', radius: 0 },
+    bunga: { label: 'Bunga', bg: '#f7dc7a', text: '#5a3e12', title: 'PHOTO BOOTH', stroke: '#ffffff', radius: 0 },
+    biru:  { label: 'Biru',  bg: '#b9e3ee', text: '#1f4e5c', title: 'PLAY PHOTO', stroke: '#5aa9bd', radius: 0 },
+    struk: { label: 'Struk', bg: '#ededed', text: '#111111', title: 'RECEIPT', stroke: '#111111', radius: 14 }
+  };
+
+  let peer = null, conn = null, localStream = null;
+  let isHost = false, roomCode = '', running = false, shots = [];
+  let selectedStyle = 'hati';
+
+  function makeCode() {
+    const buf = new Uint32Array(6);
+    crypto.getRandomValues(buf);
+    let s = '';
+    for (const n of buf) s += ALPHA[n % ALPHA.length];
+    return s;
+  }
+
+  function setStatus(text) { $('status').textContent = text; }
+  function setSessionStatus(text) { $('sessionStatus').textContent = text; }
+
+  function showError(err) {
+    const type = err && err.type;
+    let msg = 'Terjadi kesalahan. Coba muat ulang halaman.';
+    if (type === 'peer-unavailable') msg = 'Kode ruangan tidak ditemukan. Periksa kembali kodenya.';
+    if (type === 'unavailable-id') msg = 'Kode ruangan ini sudah dipakai. Buat ruangan baru.';
+    if (type === 'network') msg = 'Gagal terhubung ke server. Periksa koneksi internetmu.';
+    setStatus(msg);
+    setSessionStatus(msg);
+  }
+
+  async function startCamera() {
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({
+        video: { width: 640, height: 480, facingMode: 'user' },
+        audio: true
+      });
+      $('local').srcObject = localStream;
+      return true;
+    } catch (e) {
+      alert('Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.');
+      return false;
+    }
+  }
+
+  function showPanels() {
+    $('setup').classList.add('hidden');
+    $('roomPanel').classList.remove('hidden');
+    $('sessionPanel').classList.remove('hidden');
+  }
+
+  function handleIncomingCall(call) {
+    call.on('stream', s => {
+      $('remote').srcObject = s;
+      $('remote').play().catch(() => {});
+    });
+  }
+
+  function setupConnection(c) {
+    conn = c;
+    c.on('open', () => {
+      setStatus('Teman sudah bergabung.');
+      setSessionStatus(isHost ? 'Siap. Tekan "Mulai sesi foto" saat kalian siap.' : 'Terhubung. Menunggu host memulai sesi.');
+      $('btnStart').disabled = !isHost || running;
+    });
+    c.on('data', msg => {
+      if (msg && msg.type === 'start') runSession(Date.now() + msg.delay);
+    });
+    c.on('close', () => {
+      setSessionStatus('Koneksi terputus.');
+      $('btnStart').disabled = true;
+    });
+  }
+
+  function bindHostPeer() {
+    peer.on('open', () => {
+      $('roomCode').textContent = roomCode;
+      setStatus('Bagikan kode atau link ke temanmu. Menunggu dia bergabung...');
+    });
+    peer.on('connection', c => setupConnection(c));
+    peer.on('call', call => {
+      call.answer(localStream);
+      handleIncomingCall(call);
+    });
+    peer.on('error', showError);
+  }
+
+  $('btnHost').addEventListener('click', async () => {
+    if (!(await startCamera())) return;
+    isHost = true;
+    roomCode = makeCode();
+    peer = new Peer(PREFIX + roomCode);
+    bindHostPeer();
+    showPanels();
+    $('roomCode').textContent = roomCode;
+  });
+
+  $('btnJoin').addEventListener('click', async () => {
+    const code = $('codeInput').value.trim().toUpperCase();
+    if (!code) { alert('Masukkan kode ruangan dulu.'); return; }
+    if (!(await startCamera())) return;
+    isHost = false;
+    roomCode = code;
+    peer = new Peer();
+    peer.on('open', () => {
+      const c = peer.connect(PREFIX + code, { reliable: true });
+      setupConnection(c);
+      const call = peer.call(PREFIX + code, localStream);
+      handleIncomingCall(call);
+    });
+    peer.on('error', showError);
+    showPanels();
+    $('roomCode').textContent = code;
+    $('btnCopy').classList.add('hidden');
+    setStatus('Menghubungkan ke ruangan...');
+  });
+
+  $('btnCopy').addEventListener('click', async () => {
+    const link = `${location.origin}${location.pathname}?room=${roomCode}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      $('btnCopy').textContent = 'Link tersalin';
+    } catch {
+      setStatus('Salin link ini: ' + link);
+    }
+  });
+
+  // Pilihan frame: dibuat di dua tempat (sebelum sesi dan di hasil)
+  function buildFramePickers() {
+    document.querySelectorAll('.frame-picker').forEach(box => {
+      box.innerHTML = '';
+      Object.entries(STYLES).forEach(([key, st]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.textContent = st.label;
+        b.dataset.style = key;
+        b.setAttribute('aria-pressed', String(key === selectedStyle));
+        b.addEventListener('click', () => chooseStyle(key));
+        box.appendChild(b);
+      });
+    });
+  }
+
+  function chooseStyle(key) {
+    selectedStyle = key;
+    document.querySelectorAll('.frame-picker button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.style === key));
+    });
+    if (!$('resultPanel').classList.contains('hidden') && shots.length === SHOTS) {
+      renderStrip();
+    }
+  }
+
+  $('btnStart').addEventListener('click', () => {
+    if (!conn || !conn.open) return;
+    conn.send({ type: 'start', delay: START_DELAY_MS });
+    runSession(Date.now() + START_DELAY_MS);
+  });
+
+  function runSession(t0) {
+    if (running) return;
+    running = true;
+    shots = [];
+    $('btnStart').disabled = true;
+    setSessionStatus('Sesi dimulai. Bersiap...');
+    for (let i = 0; i < SHOTS; i++) {
+      const cdStart = t0 + i * GAP_BETWEEN_SHOTS;
+      const shotAt = cdStart + COUNTDOWN_MS;
+      setTimeout(() => runCountdown(shotAt, i), Math.max(0, cdStart - Date.now()));
+    }
+  }
+
+  function runCountdown(shotAt, index) {
+    const ov = $('overlay');
+    ov.style.display = 'flex';
+    setSessionStatus(`Foto ${index + 1} dari ${SHOTS}`);
+    const tick = setInterval(() => {
+      const left = shotAt - Date.now();
+      if (left <= 0) {
+        clearInterval(tick);
+        ov.textContent = '📸';
+        captureShot();
+        setTimeout(() => {
+          ov.style.display = 'none';
+          if (index === SHOTS - 1) finishSession();
+        }, 700);
+      } else {
+        ov.textContent = Math.ceil(left / 1000);
+      }
+    }, 50);
+  }
+
+  function grabFrame(video, flip) {
+    const c = document.createElement('canvas');
+    c.width = CELL_W;
+    c.height = CELL_H;
+    const x = c.getContext('2d');
+    if (video.readyState >= 2) {
+      x.save();
+      if (flip) { x.translate(CELL_W, 0); x.scale(-1, 1); }
+      x.drawImage(video, 0, 0, CELL_W, CELL_H);
+      x.restore();
+    } else {
+      x.fillStyle = '#555';
+      x.fillRect(0, 0, CELL_W, CELL_H);
+    }
+    return c;
+  }
+
+  function captureShot() {
+    shots.push({
+      mine: grabFrame($('local'), true),
+      theirs: grabFrame($('remote'), false)
+    });
+  }
+
+  function finishSession() {
+    running = false;
+    renderStrip();
+    $('sessionPanel').classList.add('hidden');
+    $('resultPanel').classList.remove('hidden');
+    buildFramePickers();
+  }
+
+  // ----- Gambar dekorasi -----
+  function heart(x, cx, cy, s, color) {
+    x.fillStyle = color;
+    x.beginPath();
+    x.arc(cx - s * 0.25, cy - s * 0.1, s * 0.3, 0, Math.PI * 2);
+    x.arc(cx + s * 0.25, cy - s * 0.1, s * 0.3, 0, Math.PI * 2);
+    x.moveTo(cx - s * 0.52, cy - s * 0.05);
+    x.lineTo(cx, cy + s * 0.5);
+    x.lineTo(cx + s * 0.52, cy - s * 0.05);
+    x.fill();
+  }
+
+  function flower(x, cx, cy, r, petal, center) {
+    x.fillStyle = petal;
+    for (let k = 0; k < 5; k++) {
+      const a = (Math.PI * 2 * k) / 5;
+      x.beginPath();
+      x.arc(cx + Math.cos(a) * r * 0.6, cy + Math.sin(a) * r * 0.6, r * 0.45, 0, Math.PI * 2);
+      x.fill();
+    }
+    x.fillStyle = center;
+    x.beginPath();
+    x.arc(cx, cy, r * 0.35, 0, Math.PI * 2);
+    x.fill();
+  }
+
+  function sparkle(x, cx, cy, s, color) {
+    x.fillStyle = color;
+    x.beginPath();
+    x.moveTo(cx, cy - s);
+    x.quadraticCurveTo(cx, cy, cx + s, cy);
+    x.quadraticCurveTo(cx, cy, cx, cy + s);
+    x.quadraticCurveTo(cx, cy, cx - s, cy);
+    x.quadraticCurveTo(cx, cy, cx, cy - s);
+    x.fill();
+  }
+
+  function drawBackdrop(x, W, H, key) {
+    const st = STYLES[key];
+    x.fillStyle = st.bg;
+    x.fillRect(0, 0, W, H);
+
+    if (key === 'hati') {
+      const pinks = ['#ff9fb8', '#ff6f9c', '#ffc2d4'];
+      [[P * 0.5, HDR + 30], [W - P * 0.5, HDR + 140], [P * 0.5, HDR + 320], [W - P * 0.5, HDR + 440]]
+        .forEach(([cx, cy], i) => heart(x, cx, cy, 16, pinks[i % 3]));
+      [[40, H - 30], [W - 40, H - 30]].forEach(([cx, cy]) => sparkle(x, cx, cy, 8, '#fff3b0'));
+      heart(x, W / 2, H - 28, 18, '#ff9fb8');
+    }
+
+    if (key === 'bunga') {
+      [[P * 0.6, HDR - 10], [W - P * 0.6, HDR - 10], [P * 0.6, H - FTR + 16], [W - P * 0.6, H - FTR + 16]]
+        .forEach(([cx, cy]) => flower(x, cx, cy, 12, '#ffffff', '#ff8fb1'));
+      [[W / 2, H - 22]].forEach(([cx, cy]) => flower(x, cx, cy, 10, '#ffc2d4', '#ffffff'));
+      // Tepi bergelombang di atas dan bawah
+      x.fillStyle = '#ffffff';
+      for (let i = 0; i < W; i += 26) {
+        x.beginPath(); x.arc(i + 13, HDR - 2, 8, 0, Math.PI * 2); x.fill();
+      }
+    }
+
+    if (key === 'biru') {
+      // Pola berlian tipis
+      x.strokeStyle = 'rgba(255,255,255,0.45)';
+      x.lineWidth = 2;
+      for (let d = -H; d < W + H; d += 28) {
+        x.beginPath();
+        x.moveTo(d, 0);
+        x.lineTo(d + H, H);
+        x.stroke();
+        x.beginPath();
+        x.moveTo(d, H);
+        x.lineTo(d + H, 0);
+        x.stroke();
+      }
+      [[P * 0.6, HDR - 14], [W - P * 0.6, HDR - 14], [W / 2, H - 24]]
+        .forEach(([cx, cy]) => sparkle(x, cx, cy, 10, '#ffffff'));
+    }
+
+    if (key === 'struk') {
+      x.setLineDash([6, 5]);
+      x.strokeStyle = '#777';
+      x.lineWidth = 1.5;
+      x.beginPath();
+      x.moveTo(P, HDR - 14); x.lineTo(W - P, HDR - 14);
+      x.moveTo(P, H - FTR + 6); x.lineTo(W - P, H - FTR + 6);
+      x.stroke();
+      x.setLineDash([]);
+    }
+  }
+
+  function drawHeader(x, W, key) {
+    const st = STYLES[key];
+    x.fillStyle = st.text;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    if (key === 'struk') {
+      x.font = '700 30px "Bricolage Grotesque", serif';
+      x.fillText('♥  ' + st.title + '  ♥', W / 2, HDR / 2 - 6);
+    } else {
+      x.font = '700 28px "Bricolage Grotesque", sans-serif';
+      x.fillText(st.title, W / 2, HDR / 2);
+    }
+  }
+
+  function drawFooter(x, W, H, key) {
+    const st = STYLES[key];
+    const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    x.fillStyle = st.text;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+
+    if (key === 'struk') {
+      x.font = '600 16px "DM Sans", sans-serif';
+      x.fillText('THANK YOU ♡', W / 2, H - FTR + 26);
+      x.font = '14px "DM Sans", sans-serif';
+      x.fillText(date, W / 2, H - FTR + 46);
+      // Barcode sederhana di pojok kiri bawah
+      let bx = P;
+      const by = H - 20;
+      for (let i = 0; i < 36; i++) {
+        const w = (i * 7) % 3 + 1;
+        if (i % 2 === 0) x.fillRect(bx, by - 14, w, 14);
+        bx += w + ((i * 5) % 3) + 1;
+      }
+      return;
+    }
+
+    x.font = '16px "DM Sans", sans-serif';
+    x.fillText(date, W / 2, H - FTR / 2);
+  }
+
+  function drawPhoto(x, img, px, py, key) {
+    const st = STYLES[key];
+    x.save();
+    x.beginPath();
+    if (st.radius && x.roundRect) {
+      x.roundRect(px, py, CELL_W, CELL_H, st.radius);
+    } else {
+      x.rect(px, py, CELL_W, CELL_H);
+    }
+    x.clip();
+    x.drawImage(img, px, py, CELL_W, CELL_H);
+    x.restore();
+
+    x.strokeStyle = st.stroke;
+    x.lineWidth = key === 'struk' ? 3 : 5;
+    x.beginPath();
+    if (st.radius && x.roundRect) {
+      x.roundRect(px, py, CELL_W, CELL_H, st.radius);
+    } else {
+      x.rect(px, py, CELL_W, CELL_H);
+    }
+    x.stroke();
+  }
+
+  function renderStrip() {
+    const W = CELL_W * 2 + P * 3;
+    const H = HDR + SHOTS * (CELL_H + P) + FTR;
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const x = c.getContext('2d');
+
+    drawBackdrop(x, W, H, selectedStyle);
+    drawHeader(x, W, selectedStyle);
+
+    shots.forEach((s, i) => {
+      const y = HDR + i * (CELL_H + P);
+      drawPhoto(x, s.mine, P, y, selectedStyle);
+      drawPhoto(x, s.theirs, P * 2 + CELL_W, y, selectedStyle);
+    });
+
+    drawFooter(x, W, H, selectedStyle);
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = `photostrip-${selectedStyle}.png`;
+  }
+
+  $('btnAgain').addEventListener('click', () => {
+    $('resultPanel').classList.add('hidden');
+    $('sessionPanel').classList.remove('hidden');
+    setSessionStatus(isHost ? 'Siap untuk sesi berikutnya.' : 'Menunggu host memulai sesi.');
+    $('btnStart').disabled = !isHost || !conn || !conn.open;
+  });
+
+  buildFramePickers();
+
+  // Isi kode otomatis jika dibuka dari link undangan
+  const roomParam = new URLSearchParams(location.search).get('room');
+  if (roomParam) $('codeInput').value = roomParam.toUpperCase();
+})();
+</script>
+</body>
+</html>
