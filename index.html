@@ -20,8 +20,15 @@
     --lavender: #b9a4ee;
     --shadow: 0 14px 40px -12px rgba(123, 62, 101, 0.18);
     --shadow-sm: 0 6px 18px -8px rgba(123, 62, 101, 0.18);
+    --rose-2: #d98aa9;
+    --wrap-a: #e9dcfb;
+    --wrap-b: #fbd9e6;
   }
   * { box-sizing: border-box; }
+  /* Hilangkan kilatan biru saat ketuk di HP, dan blok seleksi teks biru saat ditekan lama */
+  * { -webkit-tap-highlight-color: transparent; }
+  body { -webkit-user-select: none; user-select: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
   html, body { min-height: 100%; }
   body {
     margin: 0;
@@ -35,17 +42,19 @@
     padding: 28px 16px 56px;
   }
   main { width: 100%; max-width: 560px; }
-  .dots {
-    width: 38px; height: 38px;
-    border-radius: 50%;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    display: grid;
-    place-items: center;
-    color: var(--rose);
-    font-size: 1rem;
-    letter-spacing: 2px;
+  main > header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 40px;
   }
+  .gear-btn, .set-back {
+    width: 40px; height: 40px; padding: 0; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    background: var(--surface); color: var(--plum);
+    border: 1.5px solid var(--rose-soft); box-shadow: var(--shadow-sm);
+  }
+  .gear-btn svg, .set-back svg { width: 20px; height: 20px; }
   h1 {
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 500;
@@ -104,7 +113,7 @@
   }
   button:hover:not(:disabled), .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
   button.primary, .btn.primary {
-    background: linear-gradient(135deg, #d98aa9, var(--rose));
+    background: linear-gradient(135deg, var(--rose-2), var(--rose));
     color: #fff;
     box-shadow: 0 10px 24px -10px rgba(207, 127, 157, 0.7);
   }
@@ -181,7 +190,7 @@
     pointer-events: none;
   }
   .result-wrap {
-    background: linear-gradient(160deg, #e9dcfb 0%, #fbd9e6 100%);
+    background: linear-gradient(160deg, var(--wrap-a) 0%, var(--wrap-b) 100%);
     border-radius: 24px;
     padding: 18px;
   }
@@ -200,7 +209,7 @@
     max-width: 560px;
     margin: 22px auto 0;
     padding: 14px;
-    background: linear-gradient(160deg, #e9dcfb 0%, #fbd9e6 100%);
+    background: linear-gradient(160deg, var(--wrap-a) 0%, var(--wrap-b) 100%);
     border-radius: 22px;
   }
   .slot {
@@ -414,7 +423,7 @@
   /* Area layer yang bisa di-scroll dibuat melengkung seperti sudut bingkai putih */
   #sessionPanel > .layers-wrap {
     border-radius: 26px;
-    background: linear-gradient(160deg, #e9dcfb 0%, #fbd9e6 100%);
+    background: linear-gradient(160deg, var(--wrap-a) 0%, var(--wrap-b) 100%);
     padding: 14px;
     margin: 0;
   }
@@ -427,12 +436,14 @@
   /* Bilah kamera bawah: tombol utama di tengah, upload di kiri, ganti kamera di kanan */
   #sessionPanel .ctrl { margin-top: 10px; gap: 10px; width: 100%; }
   .cam-top { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+  .cam-top-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
   .cam-timer {
-    background: transparent;
-    box-shadow: none;
-    color: var(--muted);
-    font-size: 0.9rem;
-    padding: 6px 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--rose-soft);
+    box-shadow: var(--shadow-sm);
+    color: var(--plum);
+    font-size: 0.85rem;
+    padding: 7px 14px;
   }
   .cam-timer:hover:not(:disabled) { transform: none; box-shadow: none; color: var(--plum); }
   .cam-timer-chips { justify-content: center; }
@@ -470,7 +481,7 @@
     border-radius: 50%;
     font-size: 0.7rem;
     line-height: 1.15;
-    background: linear-gradient(135deg, #d98aa9, var(--rose));
+    background: linear-gradient(135deg, var(--rose-2), var(--rose));
     color: #fff;
     box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--rose-soft), 0 12px 26px -10px rgba(207, 127, 157, 0.8);
   }
@@ -487,12 +498,47 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+  /* ----- Pengaturan & tema ----- */
+  :root[data-theme="lavender"] { --blush: #f6f2fd; --blush-2: #e7defa; --plum: #3a2a5e; --muted: #857299; --rose: #8d6fd6; --rose-soft: #e3d9f8; --lavender: #b9a4ee; --rose-2: #a98be6; --wrap-a: #e9e0fb; --wrap-b: #d8cbf5; }
+  :root[data-theme="mint"] { --blush: #f1faf6; --blush-2: #d8f0e4; --plum: #23493c; --muted: #6b8f80; --rose: #4fa888; --rose-soft: #cdeee0; --lavender: #9fd8c0; --rose-2: #74c2a4; --wrap-a: #dff5ea; --wrap-b: #c3e9d6; }
+  :root[data-theme="peach"] { --blush: #fff5ef; --blush-2: #ffe2d2; --plum: #5c2f20; --muted: #a37460; --rose: #e08a62; --rose-soft: #fbd9c8; --lavender: #f2b8a0; --rose-2: #f0a684; --wrap-a: #ffe6d9; --wrap-b: #ffd0bb; }
+  :root[data-theme="sky"] { --blush: #eff7fd; --blush-2: #d6ebfa; --plum: #1f3d5c; --muted: #6a8aa6; --rose: #5b9bd5; --rose-soft: #d3e7f8; --lavender: #a8cdef; --rose-2: #83b6e6; --wrap-a: #dcecfb; --wrap-b: #bcdcf5; }
+  .set-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .set-head .section-title { margin: 0; }
+  .set-label { color: var(--muted); font-size: 0.92rem; margin: 22px 0 10px; }
+  .set-info .set-name { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; margin: 0 0 4px; }
+  .set-info .set-ver { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
+  .set-info .set-desc { margin: 0; line-height: 1.5; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .set-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .switch {
+    position: relative; width: 52px; height: 30px; padding: 0; flex-shrink: 0;
+    border-radius: 999px; background: var(--rose-soft); border: 1.5px solid var(--rose-soft);
+    transition: background 0.2s ease;
+  }
+  .switch .knob {
+    position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+    background: #fff; box-shadow: var(--shadow-sm); transition: transform 0.2s ease;
+  }
+  .switch.on { background: var(--rose); }
+  .switch.on .knob { transform: translateX(22px); }
+  .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+  .theme-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 8px;
+    background: var(--surface); color: var(--plum); border: 1.5px solid var(--rose-soft);
+    border-radius: 18px; font-size: 0.9rem;
+  }
+  .theme-btn[aria-pressed="true"] { border-color: var(--rose); box-shadow: var(--shadow-sm); }
+  .theme-sw {
+    display: block; width: 100%; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--sw-a), var(--sw-b));
+  }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <span class="dots" aria-hidden="true">⁞</span>
+    <button class="gear-btn" id="btnSettings" type="button" aria-label="Pengaturan" title="Pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </header>
   <h1>Photobooth</h1>
   <p class="lead">Foto bareng teman walau kalian ada di rumah masing-masing.</p>
@@ -546,11 +592,17 @@
     <div class="ctrl">
       <p class="status hint" id="sessionStatus">Menunggu koneksi...</p>
 
-      <div class="cam-top camera-only">
-        <button class="cam-timer" id="btnTimer" type="button" aria-expanded="false">
-          Hitung mundur <span id="timerLabel">3 dtk</span> ▾
-        </button>
-        <div class="chips cam-timer-chips hidden" id="timerChips" data-group="countdown"></div>
+      <div class="cam-top">
+        <div class="cam-top-row">
+          <button class="cam-timer camera-only" id="btnTimer" type="button" aria-expanded="false">
+            Hitung mundur <span id="timerLabel">3 dtk</span> ▾
+          </button>
+          <button class="cam-timer" id="btnLayout" type="button" aria-expanded="false">
+            Layout <span id="layoutLabel">3 layer</span> ▾
+          </button>
+        </div>
+        <div class="chips cam-timer-chips camera-only hidden" id="timerChips" data-group="countdown"></div>
+        <div class="chips cam-timer-chips hidden" id="layoutChips" data-group="layout"></div>
       </div>
 
       <div class="cam-bar">
@@ -593,9 +645,330 @@
       <button class="ghost" id="btnAgain">Sesi baru</button>
     </div>
   </section>
+  <section class="panel hidden" id="settingsPanel">
+    <div class="set-head">
+      <button class="set-back" id="btnSetBack" type="button" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+      <p class="section-title">Pengaturan</p>
+    </div>
+
+    <p class="set-label">Info aplikasi</p>
+    <div class="set-info">
+      <p class="set-name">Photobooth Jarak Jauh</p>
+      <p class="set-ver">Versi 56</p>
+      <p class="set-desc">Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.</p>
+    </div>
+
+    <p class="set-label">Suara</p>
+    <div class="set-row">
+      <span>Suara</span>
+      <button class="switch on" id="tglSound" type="button" role="switch" aria-checked="true" aria-label="Suara"><span class="knob"></span></button>
+    </div>
+
+    <p class="set-label">Bahasa</p>
+    <div class="set-opts" id="langOpts">
+      <button class="opt" type="button" data-lang="id" aria-pressed="true">Bahasa Indonesia</button>
+      <button class="opt" type="button" data-lang="en" aria-pressed="false">English</button>
+      <button class="opt" type="button" data-lang="jv" aria-pressed="false">Bahasa Jawa</button>
+      <button class="opt" type="button" data-lang="ja" aria-pressed="false">Bahasa Jepang</button>
+    </div>
+
+    <p class="set-label">Tema</p>
+    <div class="theme-grid" id="themeOpts">
+      <button class="theme-btn" type="button" data-theme="blush" aria-pressed="true" style="--sw-a:#fdf0f3;--sw-b:#cf7f9d"><span class="theme-sw"></span>Blush</button>
+      <button class="theme-btn" type="button" data-theme="lavender" aria-pressed="false" style="--sw-a:#efe8fc;--sw-b:#8d6fd6"><span class="theme-sw"></span>Lavender</button>
+      <button class="theme-btn" type="button" data-theme="mint" aria-pressed="false" style="--sw-a:#e6f6ee;--sw-b:#4fa888"><span class="theme-sw"></span>Mint</button>
+      <button class="theme-btn" type="button" data-theme="peach" aria-pressed="false" style="--sw-a:#fff0e6;--sw-b:#e08a62"><span class="theme-sw"></span>Persik</button>
+      <button class="theme-btn" type="button" data-theme="sky" aria-pressed="false" style="--sw-a:#e6f3fc;--sw-b:#5b9bd5"><span class="theme-sw"></span>Langit</button>
+    </div>
+  </section>
 </main>
 
 <script>
+const I18N = {
+  "Foto bareng teman walau kalian ada di rumah masing-masing.": "Take photos together with friends, even when you're each at home.",
+  "Mulai sesi baru": "Start a new session",
+  "Buat ruangan baru": "Create a new room",
+  "Sudah punya kode dari temanmu?": "Have a code from your friend?",
+  "Gabung ruangan": "Join a room",
+  "Tanpa teman": "Without friends",
+  "Upload atau foto contoh": "Upload or sample photos",
+  "KODE": "CODE",
+  "Kode ruangan kamu": "Your room code",
+  "Salin link undangan": "Copy invite link",
+  "Link tersalin": "Link copied",
+  "Salin link ini: ": "Copy this link: ",
+  "Menunggu teman bergabung...": "Waiting for a friend to join...",
+  "Menunggu koneksi...": "Waiting for connection...",
+  "Kamu": "You",
+  "Teman": "Friend",
+  "Hitung mundur": "Countdown",
+  "3 dtk": "3 s",
+  "5 dtk": "5 s",
+  "10 dtk": "10 s",
+  "2 layer": "2 layers",
+  "3 layer": "3 layers",
+  "4 layer": "4 layers",
+  "Layout": "Layout",
+  "Upload foto": "Upload photo",
+  "Mulai sesi foto": "Start photo session",
+  "Ganti kamera": "Switch camera",
+  "Ganti kamera depan atau belakang": "Switch front or back camera",
+  "Pakai foto contoh": "Use sample photos",
+  "Selesai": "Done",
+  "Photostrip kamu": "Your photostrip",
+  "Hasil photostrip": "Photostrip result",
+  "Filter": "Filter",
+  "Frame": "Frame",
+  "Tampilkan tanggal": "Show date",
+  "Unduh photostrip": "Download photostrip",
+  "Sesi baru": "New session",
+  "Suara": "Sound",
+  "Suara nyala": "Sound on",
+  "Suara mati": "Sound off",
+  "Akhiri sesi dan kembali ke halaman utama": "End session and return to the home page",
+  "Akhiri sesi": "End session",
+  "Natal": "Christmas",
+  "Tiket": "Ticket",
+  "Kartu Pos": "Postcard",
+  "Foto layer ": "Photo layer ",
+  "Terjadi kesalahan. Coba muat ulang halaman.": "Something went wrong. Try reloading the page.",
+  "Kode ruangan tidak ditemukan. Periksa kembali kodenya.": "Room code not found. Please check the code.",
+  "Kode ruangan ini sudah dipakai. Buat ruangan baru.": "This room code is already in use. Create a new room.",
+  "Gagal terhubung ke server. Periksa koneksi internetmu.": "Failed to connect to the server. Check your internet connection.",
+  "Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.": "The camera or microphone can't be accessed. Make sure permission is granted and the page is opened over HTTPS.",
+  "Masukkan kode ruangan dulu.": "Enter the room code first.",
+  "Teman sudah bergabung.": "Your friend has joined.",
+  "Siap. Tekan \"Mulai sesi foto\" saat kalian siap.": "Ready. Press \"Start photo session\" when you're both ready.",
+  "Terhubung. Tekan \"Mulai sesi foto\" saat kalian siap.": "Connected. Press \"Start photo session\" when you're both ready.",
+  "Layer 1 siap. Tekan tombol hitung mundur untuk mengambil foto.": "Layer 1 is ready. Press the countdown button to take a photo.",
+  "Layer 1 siap. Tekan \"Foto layer 1\" untuk mengambil foto.": "Layer 1 is ready. Press \"Photo layer 1\" to take a photo.",
+  "Koneksi terputus.": "Connection lost.",
+  "Bagikan kode atau link ke temanmu. Menunggu dia bergabung...": "Share the code or link with your friend. Waiting for them to join...",
+  "Mode tampilan: koneksi dimatikan sementara.": "Preview mode: connection temporarily turned off.",
+  "Mode tampilan. Tekan \"Mulai sesi foto\" untuk melihat alurnya.": "Preview mode. Press \"Start photo session\" to see the flow.",
+  "Mode tampilan. Menunggu host memulai sesi.": "Preview mode. Waiting for the host to start the session.",
+  "Menghubungkan ke ruangan...": "Connecting to the room...",
+  "Upload foto atau pakai foto contoh.": "Upload photos or use sample photos.",
+  "Kamera depan dipilih.": "Front camera selected.",
+  "Kamera belakang dipilih.": "Back camera selected.",
+  "Ada foto yang tidak bisa dibuka. Coba pilih file lain.": "Some photos couldn't be opened. Try choosing other files.",
+  "Semua layer sudah terisi": "All layers are filled",
+  "Semua layer terisi. Tekan Selesai untuk melihat hasil.": "All layers are filled. Press Done to see the result.",
+  "Belum ada foto": "No photo yet",
+  "Sesi dimulai. Bersiap...": "Session started. Get ready...",
+  "Siap untuk sesi berikutnya.": "Ready for the next session.",
+  "Menunggu host memulai sesi.": "Waiting for the host to start the session.",
+  "Pengaturan": "Settings",
+  "Kembali": "Back",
+  "Info aplikasi": "App info",
+  "Versi 56": "Version 56",
+  "Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.": "Create a room, share the code with your friend, then take photos together and arrange them into a photostrip.",
+  "Bahasa": "Language",
+  "Tema": "Theme",
+  "Blush": "Blush",
+  "Lavender": "Lavender",
+  "Mint": "Mint",
+  "Persik": "Peach",
+  "Langit": "Sky",
+  "Bahasa Indonesia": "Bahasa Indonesia",
+  "English": "English",
+  "Bahasa Jawa": "Javanese",
+  " dtk": " s",
+  "Bahasa Jepang": "Japanese"
+};
+const I18N_JV = {
+  "Foto bareng teman walau kalian ada di rumah masing-masing.": "Foto bareng kanca sanajan kowe lan kancamu ana ing omah dhewe-dhewe.",
+  "Mulai sesi baru": "Wiwiti sesi anyar",
+  "Buat ruangan baru": "Gawe ruangan anyar",
+  "Sudah punya kode dari temanmu?": "Wis duwe kode saka kancamu?",
+  "Gabung ruangan": "Gabung ruangan",
+  "Tanpa teman": "Tanpa kanca",
+  "Upload atau foto contoh": "Unggah utawa foto conto",
+  "KODE": "KODE",
+  "Kode ruangan kamu": "Kode ruanganmu",
+  "Salin link undangan": "Salin link undangan",
+  "Link tersalin": "Link wis disalin",
+  "Salin link ini: ": "Salin link iki: ",
+  "Menunggu teman bergabung...": "Ngenteni kanca gabung...",
+  "Menunggu koneksi...": "Ngenteni sambungan...",
+  "Kamu": "Kowe",
+  "Teman": "Kanca",
+  "Hitung mundur": "Itungan mundur",
+  "3 dtk": "3 detik",
+  "5 dtk": "5 detik",
+  "10 dtk": "10 detik",
+  " dtk": " detik",
+  "2 layer": "2 lapisan",
+  "3 layer": "3 lapisan",
+  "4 layer": "4 lapisan",
+  "Layout": "Tata letak",
+  "Upload foto": "Unggah foto",
+  "Mulai sesi foto": "Wiwiti sesi foto",
+  "Ganti kamera": "Ganti kamera",
+  "Ganti kamera depan atau belakang": "Ganti kamera ngarep utawa mburi",
+  "Pakai foto contoh": "Nganggo foto conto",
+  "Selesai": "Rampung",
+  "Photostrip kamu": "Photostrip-mu",
+  "Hasil photostrip": "Asil photostrip",
+  "Filter": "Filter",
+  "Frame": "Pigura",
+  "Tampilkan tanggal": "Tampilake tanggal",
+  "Unduh photostrip": "Undhuh photostrip",
+  "Sesi baru": "Sesi anyar",
+  "Suara": "Swara",
+  "Suara nyala": "Swara urip",
+  "Suara mati": "Swara mati",
+  "Akhiri sesi dan kembali ke halaman utama": "Rampungake sesi lan bali menyang kaca utama",
+  "Akhiri sesi": "Rampungake sesi",
+  "Natal": "Natal",
+  "Tiket": "Tiket",
+  "Kartu Pos": "Kartu Pos",
+  "Foto layer ": "Foto lapisan ",
+  "Terjadi kesalahan. Coba muat ulang halaman.": "Ana kesalahan. Coba muat ulang kaca.",
+  "Kode ruangan tidak ditemukan. Periksa kembali kodenya.": "Kode ruangan ora ketemu. Priksa manèh kodene.",
+  "Kode ruangan ini sudah dipakai. Buat ruangan baru.": "Kode ruangan iki wis dienggo. Gawe ruangan anyar.",
+  "Gagal terhubung ke server. Periksa koneksi internetmu.": "Gagal nyambung menyang server. Priksa sambungan internetmu.",
+  "Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.": "Kamera utawa mikrofon ora bisa diakses. Pastikna idin wis diwènèhake lan kaca dibukak lewat HTTPS.",
+  "Masukkan kode ruangan dulu.": "Lebokna kode ruangan dhisik.",
+  "Teman sudah bergabung.": "Kanca wis gabung.",
+  "Siap. Tekan \"Mulai sesi foto\" saat kalian siap.": "Siap. Pencet \"Wiwiti sesi foto\" nalika kowe loro wis siap.",
+  "Terhubung. Tekan \"Mulai sesi foto\" saat kalian siap.": "Nyambung. Pencet \"Wiwiti sesi foto\" nalika kowe loro wis siap.",
+  "Layer 1 siap. Tekan tombol hitung mundur untuk mengambil foto.": "Lapisan 1 siap. Pencet tombol itungan mundur kanggo njupuk foto.",
+  "Layer 1 siap. Tekan \"Foto layer 1\" untuk mengambil foto.": "Lapisan 1 siap. Pencet \"Foto lapisan 1\" kanggo njupuk foto.",
+  "Koneksi terputus.": "Sambungan putus.",
+  "Bagikan kode atau link ke temanmu. Menunggu dia bergabung...": "Bagikna kode utawa link menyang kancamu. Ngenteni dheweke gabung...",
+  "Mode tampilan: koneksi dimatikan sementara.": "Mode tampilan: sambungan sementara dipateni.",
+  "Mode tampilan. Tekan \"Mulai sesi foto\" untuk melihat alurnya.": "Mode tampilan. Pencet \"Wiwiti sesi foto\" kanggo ndeleng alure.",
+  "Mode tampilan. Menunggu host memulai sesi.": "Mode tampilan. Ngenteni host miwiti sesi.",
+  "Menghubungkan ke ruangan...": "Nyambungake menyang ruangan...",
+  "Upload foto atau pakai foto contoh.": "Unggah foto utawa nganggo foto conto.",
+  "Kamera depan dipilih.": "Kamera ngarep dipilih.",
+  "Kamera belakang dipilih.": "Kamera mburi dipilih.",
+  "Ada foto yang tidak bisa dibuka. Coba pilih file lain.": "Ana foto sing ora bisa dibukak. Coba pilih berkas liyane.",
+  "Semua layer sudah terisi": "Kabeh lapisan wis kebak",
+  "Semua layer terisi. Tekan Selesai untuk melihat hasil.": "Kabeh lapisan wis keisi. Pencet Rampung kanggo ndeleng asil.",
+  "Belum ada foto": "Durung ana foto",
+  "Sesi dimulai. Bersiap...": "Sesi diwiwiti. Siap-siap...",
+  "Siap untuk sesi berikutnya.": "Siap kanggo sesi sabanjure.",
+  "Menunggu host memulai sesi.": "Ngenteni host miwiti sesi.",
+  "Pengaturan": "Pengaturan",
+  "Kembali": "Bali",
+  "Info aplikasi": "Info aplikasi",
+  "Versi 56": "Versi 56",
+  "Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.": "Gawe ruangan, bagikna kodene menyang kancamu, banjur njupuk foto bareng lan disusun dadi photostrip.",
+  "Bahasa": "Basa",
+  "Tema": "Tema",
+  "Blush": "Blush",
+  "Lavender": "Lavender",
+  "Mint": "Mint",
+  "Persik": "Persik",
+  "Langit": "Langit",
+  "Bahasa Indonesia": "Basa Indonesia",
+  "English": "English",
+  "Bahasa Jawa": "Basa Jawa",
+  "Bahasa Jepang": "Basa Jepang"
+};
+const I18N_JA = {
+  "Foto bareng teman walau kalian ada di rumah masing-masing.": "Tomodachi to issho ni satsuei dekimasu, tatoe hanarete ite mo.",
+  "Mulai sesi baru": "Atarashii sesshon o hajimeru",
+  "Buat ruangan baru": "Atarashii heya o tsukuru",
+  "Sudah punya kode dari temanmu?": "Tomodachi kara no kōdo wa arimasu ka?",
+  "Gabung ruangan": "Heya ni sanka",
+  "Tanpa teman": "Hitori de",
+  "Upload atau foto contoh": "Appurōdo ka rei no shashin",
+  "KODE": "KŌDO",
+  "Kode ruangan kamu": "Heya no kōdo",
+  "Salin link undangan": "Shōtai rinku o kopī",
+  "Link tersalin": "Rinku o kopī shimashita",
+  "Salin link ini: ": "Kono rinku o kopī: ",
+  "Menunggu teman bergabung...": "Tomodachi no sanka o matte imasu...",
+  "Menunggu koneksi...": "Setsuzoku o matte imasu...",
+  "Kamu": "Jibun",
+  "Teman": "Tomodachi",
+  "Hitung mundur": "Kauntodaun",
+  "3 dtk": "3 byō",
+  "5 dtk": "5 byō",
+  "10 dtk": "10 byō",
+  " dtk": " byō",
+  "2 layer": "2 reiyā",
+  "3 layer": "3 reiyā",
+  "4 layer": "4 reiyā",
+  "Layout": "Reiauto",
+  "Upload foto": "Appurōdo",
+  "Mulai sesi foto": "Satsuei o hajimeru",
+  "Ganti kamera": "Kamera o kaeru",
+  "Ganti kamera depan atau belakang": "Mae ya ushiro no kamera o kirikaeru",
+  "Pakai foto contoh": "Rei no shashin o tsukau",
+  "Selesai": "Kanryō",
+  "Photostrip kamu": "Anata no fotosutorippu",
+  "Hasil photostrip": "Fotosutorippu no kekka",
+  "Filter": "Firutā",
+  "Frame": "Fureemu",
+  "Tampilkan tanggal": "Hizuke o hyōji",
+  "Unduh photostrip": "Fotosutorippu o daunrōdo",
+  "Sesi baru": "Tsugi no sesshon",
+  "Suara": "Oto",
+  "Suara nyala": "Oto: on",
+  "Suara mati": "Oto: off",
+  "Akhiri sesi dan kembali ke halaman utama": "Sesshon o owatte shuyō no gamen e modoru",
+  "Akhiri sesi": "Owaru",
+  "Natal": "Kurisumasu",
+  "Tiket": "Chiketto",
+  "Kartu Pos": "Hagaki",
+  "Foto layer ": "Satsuei reiyā ",
+  "Terjadi kesalahan. Coba muat ulang halaman.": "Erā ga okimashita. Pēji o saido yomikonde kudasai.",
+  "Kode ruangan tidak ditemukan. Periksa kembali kodenya.": "Heya ga mitsukarimasen. Kōdo o tashikamete kudasai.",
+  "Kode ruangan ini sudah dipakai. Buat ruangan baru.": "Kono kōdo wa tsukawarete imasu. Atarashii heya o tsukutte kudasai.",
+  "Gagal terhubung ke server. Periksa koneksi internetmu.": "Sābā ni setsuzoku dekimasen. Intānetto o tashikamete kudasai.",
+  "Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.": "Kamera mata wa maikurofon o tsukaemasen. Kyoka o kakunin shite, HTTPS de hiraite kudasai.",
+  "Masukkan kode ruangan dulu.": "Mazu heya no kōdo o irete kudasai.",
+  "Teman sudah bergabung.": "Tomodachi ga sanka shimashita.",
+  "Siap. Tekan \"Mulai sesi foto\" saat kalian siap.": "Junbi ōkē. Junbi ga dekitara \"Satsuei o hajimeru\" o oshite kudasai.",
+  "Terhubung. Tekan \"Mulai sesi foto\" saat kalian siap.": "Setsuzoku shimashita. Junbi ga dekitara \"Satsuei o hajimeru\" o oshite kudasai.",
+  "Layer 1 siap. Tekan tombol hitung mundur untuk mengambil foto.": "Reiyā 1 no junbi ōkē. Kauntodaun botan de satsuei shimasu.",
+  "Layer 1 siap. Tekan \"Foto layer 1\" untuk mengambil foto.": "Reiyā 1 no junbi ōkē. \"Satsuei reiyā 1\" o oshite kudasai.",
+  "Koneksi terputus.": "Setsuzoku ga kiremashita.",
+  "Bagikan kode atau link ke temanmu. Menunggu dia bergabung...": "Kōdo ka rinku o tomodachi ni tsutaete kudasai. Matte imasu...",
+  "Mode tampilan: koneksi dimatikan sementara.": "Purebyū mōdo: setsuzoku wa ichiji teishi.",
+  "Mode tampilan. Tekan \"Mulai sesi foto\" untuk melihat alurnya.": "Purebyū mōdo. \"Satsuei o hajimeru\" o oshite nagare o mite kudasai.",
+  "Mode tampilan. Menunggu host memulai sesi.": "Purebyū mōdo. Hosuto no kaishi o matte imasu.",
+  "Menghubungkan ke ruangan...": "Heya ni setsuzoku chū...",
+  "Upload foto atau pakai foto contoh.": "Shashin o appurōdo ka rei no shashin o tsukatte kudasai.",
+  "Kamera depan dipilih.": "Mae no kamera o sentaku shimashita.",
+  "Kamera belakang dipilih.": "Ushiro no kamera o sentaku shimashita.",
+  "Ada foto yang tidak bisa dibuka. Coba pilih file lain.": "Hiraku koto ga dekinai shashin ga arimasu. Betsu no fairu o erande kudasai.",
+  "Semua layer sudah terisi": "Subete no reiyā ga mantan desu",
+  "Semua layer terisi. Tekan Selesai untuk melihat hasil.": "Subete no reiyā ga mantan desu. \"Kanryō\" o oshite kekka o miru.",
+  "Belum ada foto": "Shashin wa mada arimasen",
+  "Sesi dimulai. Bersiap...": "Satsuei o hajimemasu. Junbi shite kudasai...",
+  "Siap untuk sesi berikutnya.": "Tsugi no satsuei no junbi ga dekimashita.",
+  "Menunggu host memulai sesi.": "Hosuto no kaishi o matte imasu.",
+  "Pengaturan": "Settei",
+  "Kembali": "Modoru",
+  "Info aplikasi": "Appurikēshon jōhō",
+  "Versi 56": "Bājon 56",
+  "Buat ruangan, bagikan kodenya ke temanmu, lalu ambil foto bersama dan susun jadi photostrip.": "Heya o tsukuri, kōdo o tomodachi ni tsutaete, issho ni shashin o totte photostrip ni shimasu.",
+  "Bahasa": "Gengo",
+  "Tema": "Tēma",
+  "Blush": "Blush",
+  "Lavender": "Lavender",
+  "Mint": "Mint",
+  "Persik": "Persik",
+  "Langit": "Langit",
+  "Bahasa Indonesia": "Indonesia-go",
+  "English": "Eigo",
+  "Bahasa Jawa": "Jawa-go",
+  "Bahasa Jepang": "Nihongo"
+};
+const DICTS = { en: I18N, jv: I18N_JV, ja: I18N_JA };
+const SETTINGS_KEY = 'photobooth-settings';
+const THEMES = ['blush', 'lavender', 'mint', 'peach', 'sky'];
+let lang = 'id';
+let currentTheme = 'blush';
+function T(s) {
+  const d = DICTS[lang];
+  return (d && Object.prototype.hasOwnProperty.call(d, s)) ? d[s] : s;
+}
 (() => {
   const $ = id => document.getElementById(id);
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -611,11 +984,11 @@
   // false = mode asli: kamera dan koneksi WebRTC (PeerJS) aktif
   const DEMO_MODE = false;
 
+  // Layout = jumlah layer (foto) yang dipakai dalam satu sesi
   const LAYOUTS = {
-    strip4: { label: 'Strip 4 foto', shots: 4, kind: 'strip' },
-    strip3: { label: 'Strip 3 foto', shots: 3, kind: 'strip' },
-    grid:   { label: 'Grid 2×2',     shots: 4, kind: 'grid' },
-    cetak:  { label: 'Cetak 4×6',    shots: 4, kind: 'print' }
+    l2: { label: '2 layer', shots: 2 },
+    l3: { label: '3 layer', shots: 3 },
+    l4: { label: '4 layer', shots: 4 }
   };
 
   const FILTERS = {
@@ -649,7 +1022,7 @@
 
   const GROUPS = { layout: LAYOUTS, filter: FILTERS, frame: STYLES, countdown: COUNTDOWNS };
 
-  const state = { layout: 'strip3', filter: 'original', frame: 'tiket', countdown: 3, showDate: true };
+  const state = { layout: 'l3', filter: 'original', frame: 'tiket', countdown: 3, showDate: true };
 
   let peer = null, conn = null, localStream = null;
   let facing = 'user';   // 'user' = kamera depan, 'environment' = kamera belakang
@@ -669,10 +1042,10 @@
 
   function showError(err) {
     const type = err && err.type;
-    let msg = 'Terjadi kesalahan. Coba muat ulang halaman.';
-    if (type === 'peer-unavailable') msg = 'Kode ruangan tidak ditemukan. Periksa kembali kodenya.';
-    if (type === 'unavailable-id') msg = 'Kode ruangan ini sudah dipakai. Buat ruangan baru.';
-    if (type === 'network') msg = 'Gagal terhubung ke server. Periksa koneksi internetmu.';
+    let msg = T('Terjadi kesalahan. Coba muat ulang halaman.');
+    if (type === 'peer-unavailable') msg = T('Kode ruangan tidak ditemukan. Periksa kembali kodenya.');
+    if (type === 'unavailable-id') msg = T('Kode ruangan ini sudah dipakai. Buat ruangan baru.');
+    if (type === 'network') msg = T('Gagal terhubung ke server. Periksa koneksi internetmu.');
     setStatus(msg);
     setSessionStatus(msg);
   }
@@ -687,7 +1060,7 @@
       $('local').srcObject = localStream;
       return true;
     } catch (e) {
-      alert('Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.');
+      alert(T('Kamera atau mikrofon tidak bisa diakses. Pastikan izinnya sudah diberikan dan halaman dibuka lewat HTTPS.'));
       return false;
     }
   }
@@ -712,7 +1085,7 @@
     $('sessionPanel').classList.add('hidden');
     $('resultPanel').classList.add('hidden');
     $('btnCopy').classList.remove('hidden');
-    $('btnCopy').textContent = 'Salin link undangan';
+    $('btnCopy').textContent = T('Salin link undangan');
     $('btnStart').disabled = true;
   }
 
@@ -726,8 +1099,9 @@
   function setupConnection(c) {
     conn = c;
     c.on('open', () => {
-      setStatus('Teman sudah bergabung.');
-      setSessionStatus(isHost ? 'Siap. Tekan "Mulai sesi foto" saat kalian siap.' : 'Terhubung. Tekan "Mulai sesi foto" saat kalian siap.');
+      setStatus(T('Teman sudah bergabung.'));
+      if (isHost && !DEMO_MODE) c.send({ type: 'layout', layout: state.layout });
+      setSessionStatus(isHost ? T('Siap. Tekan "Mulai sesi foto" saat kalian siap.') : T('Terhubung. Tekan "Mulai sesi foto" saat kalian siap.'));
       updateTrigger();
       buildChips();
     });
@@ -744,16 +1118,22 @@
           activeIdx = 0;
           shots = [];
           paintAll();
-          setSessionStatus('Layer 1 siap. Tekan tombol hitung mundur untuk mengambil foto.');
+          setSessionStatus(T('Layer 1 siap. Tekan tombol hitung mundur untuk mengambil foto.'));
           updateTrigger();
           break;
         case 'clear':
           clearSlot(msg.index);
           break;
+        case 'layout':
+          state.layout = msg.layout;
+          updateLayoutLabel();
+          buildChips();
+          resetShots();
+          break;
       }
     });
     c.on('close', () => {
-      setSessionStatus('Koneksi terputus.');
+      setSessionStatus(T('Koneksi terputus.'));
       $('btnStart').disabled = true;
     });
   }
@@ -761,7 +1141,7 @@
   function bindHostPeer() {
     peer.on('open', () => {
       $('roomCode').textContent = roomCode;
-      setStatus('Bagikan kode atau link ke temanmu. Menunggu dia bergabung...');
+      setStatus(T('Bagikan kode atau link ke temanmu. Menunggu dia bergabung...'));
     });
     peer.on('connection', c => setupConnection(c));
     peer.on('call', call => {
@@ -778,8 +1158,8 @@
       roomCode = 'DEMO12';
       showSession(false);
       $('roomCode').textContent = roomCode;
-      setStatus('Mode tampilan: koneksi dimatikan sementara.');
-      setSessionStatus('Mode tampilan. Tekan "Mulai sesi foto" untuk melihat alurnya.');
+      setStatus(T('Mode tampilan: koneksi dimatikan sementara.'));
+      setSessionStatus(T('Mode tampilan. Tekan "Mulai sesi foto" untuk melihat alurnya.'));
       $('btnStart').disabled = false;
       return;
     }
@@ -792,7 +1172,7 @@
 
   $('btnJoin').addEventListener('click', async () => {
     const code = $('codeInput').value.trim().toUpperCase();
-    if (!code) { alert('Masukkan kode ruangan dulu.'); return; }
+    if (!code) { alert(T('Masukkan kode ruangan dulu.')); return; }
     if (!(await startCamera())) return;
     isHost = false;
     roomCode = code;
@@ -800,8 +1180,8 @@
       showSession(false);
       $('roomCode').textContent = code;
       $('btnCopy').classList.add('hidden');
-      setStatus('Mode tampilan: koneksi dimatikan sementara.');
-      setSessionStatus('Mode tampilan. Menunggu host memulai sesi.');
+      setStatus(T('Mode tampilan: koneksi dimatikan sementara.'));
+      setSessionStatus(T('Mode tampilan. Menunggu host memulai sesi.'));
       return;
     }
     peer = new Peer();
@@ -815,40 +1195,36 @@
     showSession(false);
     $('roomCode').textContent = code;
     $('btnCopy').classList.add('hidden');
-    setStatus('Menghubungkan ke ruangan...');
+    setStatus(T('Menghubungkan ke ruangan...'));
   });
 
   $('btnSolo').addEventListener('click', () => {
     showSession(true);
-    setSessionStatus('Upload foto atau pakai foto contoh.');
+    setSessionStatus(T('Upload foto atau pakai foto contoh.'));
   });
 
   $('btnCopy').addEventListener('click', async () => {
     const link = `${location.origin}${location.pathname}?room=${roomCode}`;
     try {
       await navigator.clipboard.writeText(link);
-      $('btnCopy').textContent = 'Link tersalin';
+      $('btnCopy').textContent = T('Link tersalin');
     } catch {
-      setStatus('Salin link ini: ' + link);
+      setStatus(T('Salin link ini: ') + link);
     }
   });
 
   $('btnBack').addEventListener('click', goHome);
 
-  // Buka/tutup pilihan hitung mundur di atas tombol utama
-  $('btnTimer').addEventListener('click', () => {
-    const box = $('timerChips');
-    const open = box.classList.contains('hidden');
-    box.classList.toggle('hidden', !open);
-    $('btnTimer').setAttribute('aria-expanded', String(open));
-  });
+  // Buka/tutup pilihan hitung mundur dan layout di atas tombol utama
+  $('btnTimer').addEventListener('click', () => toggleOpt('timerChips', 'btnTimer'));
+  $('btnLayout').addEventListener('click', () => toggleOpt('layoutChips', 'btnLayout'));
 
   // Ganti kamera depan/belakang. Di mode tampilan hanya mengubah pilihan
   $('btnFlip').addEventListener('click', async () => {
     if (busy) return;
     facing = facing === 'user' ? 'environment' : 'user';
     $('local').classList.toggle('back', facing === 'environment');
-    const label = facing === 'user' ? 'Kamera depan dipilih.' : 'Kamera belakang dipilih.';
+    const label = facing === 'user' ? T('Kamera depan dipilih.') : T('Kamera belakang dipilih.');
     if (DEMO_MODE) { setSessionStatus(label); return; }
     if (localStream) localStream.getTracks().forEach(t => t.stop());
     localStream = null;
@@ -860,12 +1236,13 @@
     document.querySelectorAll('.chips').forEach(box => {
       const group = box.dataset.group;
       box.innerHTML = '';
-      const lockedByHost = false;
+      // Tamu mengikuti layout yang dipilih host
+    const lockedByHost = group === 'layout' && !DEMO_MODE && !solo && !isHost;
       Object.entries(GROUPS[group]).forEach(([key, def]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'opt';
-        b.textContent = def.label;
+        b.textContent = T(def.label);
         b.setAttribute('aria-pressed', String(String(state[group]) === key));
         b.disabled = lockedByHost;
         b.addEventListener('click', () => pickChip(group, key));
@@ -875,16 +1252,47 @@
   }
 
   function updateTimerLabel() {
-    $('timerLabel').textContent = state.countdown + ' dtk';
+    $('timerLabel').textContent = state.countdown + T(' dtk');
+  }
+
+  function updateLayoutLabel() {
+    $('layoutLabel').textContent = T(LAYOUTS[state.layout].label);
+  }
+
+  function closeOpts() {
+    $('timerChips').classList.add('hidden');
+    $('layoutChips').classList.add('hidden');
+    $('btnTimer').setAttribute('aria-expanded', 'false');
+    $('btnLayout').setAttribute('aria-expanded', 'false');
+  }
+
+  // Satu pilihan terbuka dalam satu waktu (hitung mundur atau layout)
+  function toggleOpt(boxId, btnId) {
+    const open = $(boxId).classList.contains('hidden');
+    closeOpts();
+    if (open) {
+      $(boxId).classList.remove('hidden');
+      $(btnId).setAttribute('aria-expanded', 'true');
+    }
   }
 
   function pickChip(group, key) {
+    if (group === 'layout') {
+      if (busy) return;
+      state.layout = key;
+      updateLayoutLabel();
+      closeOpts();
+      if (!DEMO_MODE && isHost && conn && conn.open) conn.send({ type: 'layout', layout: key });
+      resetShots();
+      buildChips();
+      setSessionStatus(`Layout ${slotCount()} layer dipilih. Tekan "Mulai sesi foto" untuk mulai.`);
+      return;
+    }
     state[group] = group === 'countdown' ? Number(key) : key;
     if (group === 'countdown') {
       // Setelah memilih waktu, daftar pilihan ditutup lagi
       updateTimerLabel();
-      $('timerChips').classList.add('hidden');
-      $('btnTimer').setAttribute('aria-expanded', 'false');
+      closeOpts();
     }
     buildChips();
     paintAll();
@@ -1048,7 +1456,7 @@
       return;
     }
     const btn = t.closest('button, a.btn');
-    if (!btn || btn.id === 'btnSound') return;
+    if (!btn || btn.id === 'btnSound' || btn.id === 'tglSound') return;
     buttonSound(btn);
   }, true);
 
@@ -1065,13 +1473,6 @@
     mo.observe(el, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
   });
 
-  $('btnSound').addEventListener('click', () => {
-    soundOn = !soundOn;
-    $('btnSound').innerHTML = soundOn ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
-    $('btnSound').setAttribute('aria-label', soundOn ? 'Suara nyala' : 'Suara mati');
-    $('btnSound').setAttribute('aria-pressed', String(soundOn));
-    if (soundOn) getAudio();
-  });
 
   // ----- Sesi kamera -----
   // Tombol pertama: mulai sesi (kamera aktif di layer 1). Tekan lagi: hitung mundur di layer aktif
@@ -1083,7 +1484,7 @@
       shots = [];
       paintAll();
       if (!DEMO_MODE && conn && conn.open) conn.send({ type: 'reset' });
-      setSessionStatus('Layer 1 siap. Tekan "Foto layer 1" untuk mengambil foto.');
+      setSessionStatus(T('Layer 1 siap. Tekan "Foto layer 1" untuk mengambil foto.'));
       updateTrigger();
       return;
     }
@@ -1099,7 +1500,7 @@
     const N = LAYOUTS[state.layout].shots;
     const cd = state.countdown * 1000;
     const gap = cd + 2500;
-    setSessionStatus('Sesi dimulai. Bersiap...');
+    setSessionStatus(T('Sesi dimulai. Bersiap...'));
     for (let i = 0; i < N; i++) {
       const cdStart = t0 + i * gap;
       const shotAt = cdStart + cd;
@@ -1148,7 +1549,8 @@
     if (video.readyState >= 2) {
       x.save();
       if (flip) { x.translate(CELL_W, 0); x.scale(-1, 1); }
-      x.drawImage(video, 0, 0, CELL_W, CELL_H);
+      // Isi sel dengan cara "cover" supaya rasio kamera tidak gepeng
+      drawVideoCover(x, video, 0, 0, CELL_W, CELL_H);
       x.restore();
     } else {
       x.fillStyle = '#e9d5e0';
@@ -1163,14 +1565,14 @@
   }
 
   // ----- Sesi foto 4 kotak -----
-  const SLOTS = 4;
+  function slotCount() { return LAYOUTS[state.layout].shots; }
   let busy = false;
   let seqActive = false, activeIdx = -1;
   let pendingSlot = null;
 
   // Layer kosong pertama (urutan 1 sampai 4), atau -1 jika semua sudah terisi
   function firstEmpty() {
-    for (let i = 0; i < SLOTS; i++) if (!shots[i]) return i;
+    for (let i = 0; i < slotCount(); i++) if (!shots[i]) return i;
     return -1;
   }
 
@@ -1186,7 +1588,7 @@
 
   function filledCount() {
     let n = 0;
-    for (let i = 0; i < SLOTS; i++) if (shots[i]) n++;
+    for (let i = 0; i < slotCount(); i++) if (shots[i]) n++;
     return n;
   }
 
@@ -1202,7 +1604,7 @@
       ctx.font = '500 22px "Nunito", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('Belum ada foto', cv.width / 2, cv.height / 2);
+      ctx.fillText(T('Belum ada foto'), cv.width / 2, cv.height / 2);
       return;
     }
     ctx.save();
@@ -1215,11 +1617,11 @@
   }
 
   function paintAll() {
-    for (let i = 0; i < SLOTS; i++) paintSlot(i);
+    for (let i = 0; i < slotCount(); i++) paintSlot(i);
   }
 
   function updateResultBtn() {
-    $('btnResultGo').disabled = busy || filledCount() < SLOTS;
+    $('btnResultGo').disabled = busy || filledCount() < slotCount();
   }
 
   function setControlsBusy(b) {
@@ -1239,12 +1641,21 @@
     updateResultBtn();
   }
 
+  // Mengosongkan semua layer sesuai jumlah layer yang dipilih
+  function resetShots() {
+    shots = [];
+    seqActive = false;
+    activeIdx = -1;
+    buildStrip();
+    updateTrigger();
+  }
+
   function buildStrip() {
     const lw = $('layersWrap');
     if (lw) lw.appendChild($('overlay'));
     const box = $('strip');
     box.innerHTML = '';
-    for (let i = 0; i < SLOTS; i++) {
+    for (let i = 0; i < slotCount(); i++) {
       const el = document.createElement('div');
       el.className = 'slot';
       el.innerHTML = `<canvas width="640" height="240"></canvas>` +
@@ -1279,7 +1690,7 @@
 
   function runCountdown2(shotAt, index) {
     const ov = $('overlay');
-    setSessionStatus(`Layer ${index + 1} dari ${SLOTS}`);
+    setSessionStatus(`Layer ${index + 1} dari ${slotCount()}`);
     let lastKey = null;
     const tick = setInterval(() => {
       const left = shotAt - Date.now();
@@ -1294,7 +1705,7 @@
           setControlsBusy(false);
           setSessionStatus(activeIdx >= 0
             ? `Layer ${index + 1} tersimpan. Kamera sekarang di layer ${activeIdx + 1}. Tekan "Foto layer ${activeIdx + 1}".`
-            : 'Semua layer terisi. Tekan Selesai untuk melihat hasil.');
+            : T('Semua layer terisi. Tekan Selesai untuk melihat hasil.'));
         }, 700);
       } else {
         const sec = Math.ceil(left / 1000);
@@ -1322,13 +1733,13 @@
     const linked = DEMO_MODE || !!(conn && conn.open);
     const btn = $('btnStart');
     if (!seqActive) {
-      btn.textContent = 'Mulai sesi foto';
+      btn.textContent = T('Mulai sesi foto');
       btn.disabled = busy || solo || !linked;
     } else if (activeIdx >= 0) {
-      btn.textContent = `Foto layer ${activeIdx + 1}`;
+      btn.textContent = T(T('Foto layer ')) + (activeIdx + 1);
       btn.disabled = busy || !linked;
     } else {
-      btn.textContent = 'Semua layer sudah terisi';
+      btn.textContent = T('Semua layer sudah terisi');
       btn.disabled = true;
     }
     updateResultBtn();
@@ -1389,7 +1800,7 @@
   }
 
   $('btnResultGo').addEventListener('click', () => {
-    if (!busy && filledCount() === SLOTS) finishSession();
+    if (!busy && filledCount() === slotCount()) finishSession();
   });
 
   // ----- Upload dan foto contoh -----
@@ -1408,11 +1819,11 @@
         setShot(pendingSlot, { imgs: [cell] });
         pendingSlot = null;
       } else {
-        const cells = await Promise.all(files.slice(0, SLOTS).map(loadFileCell));
+        const cells = await Promise.all(files.slice(0, slotCount()).map(loadFileCell));
         cells.forEach((cell, i) => setShot(i, { imgs: [cell] }));
       }
     } catch {
-      alert('Ada foto yang tidak bisa dibuka. Coba pilih file lain.');
+      alert(T('Ada foto yang tidak bisa dibuka. Coba pilih file lain.'));
     }
   });
 
@@ -1464,7 +1875,7 @@
 
   $('btnSample').addEventListener('click', () => {
     if (busy) return;
-    for (let i = 0; i < SLOTS; i++) shots[i] = { imgs: [makeSampleCell(i)] };
+    for (let i = 0; i < slotCount(); i++) shots[i] = { imgs: [makeSampleCell(i)] };
     paintAll();
     updateResultBtn();
   });
@@ -1675,10 +2086,12 @@
     x.stroke();
   }
 
-  // Frame tiket: badan merah tua, lekukan di sudut, garis tepi krem, tiga slot foto, barcode, tanggal
-  function renderTiketStrip() {
-    const { W, H, slotW, slotH, slotY } = TIKET;
-    const items = shots.slice(0, 3);
+  // Frame tiket: jumlah slot mengikuti layout (2, 3, atau 4 layer)
+  function renderTiketStrip(N) {
+    const { W, H, slotW } = TIKET;
+    const TOP = 260, BOTTOM = 1320, GAP = 24;
+    const slotH = Math.floor((BOTTOM - TOP - (N - 1) * GAP) / N);
+    const items = shots.slice(0, N);
     const c = makeCanvas(W, H);
     const x = c.getContext('2d');
     const filter = FILTERS[state.filter].f;
@@ -1703,9 +2116,10 @@
     x.font = 'italic 600 92px "Playfair Display", Georgia, serif';
     x.fillText('Photobooth', W / 2, 150);
 
-    // Tiga slot foto
+    // Slot foto sebanyak layer yang dipilih
     const sx = (W - slotW) / 2;
-    slotY.forEach((y, i) => {
+    for (let i = 0; i < N; i++) {
+      const y = TOP + i * (slotH + GAP);
       x.save();
       x.beginPath();
       x.rect(sx, y, slotW, slotH);
@@ -1726,7 +2140,7 @@
       x.strokeStyle = CREAM;
       x.lineWidth = 2;
       x.strokeRect(sx, y, slotW, slotH);
-    });
+    }
 
     // Barcode
     x.fillStyle = CREAM;
@@ -1758,7 +2172,7 @@
     const url = c.toDataURL('image/png');
     $('resultImg').src = url;
     $('dl').href = url;
-    $('dl').download = 'photostrip-tiket.png';
+    $('dl').download = `photostrip-tiket-${N}layer.png`;
     return true;
   }
 
@@ -1832,9 +2246,12 @@
     x.restore();
   }
 
-  function renderPosStrip() {
-    const { W, H, border, slotX, slotW, slotH, slotY, frameX, frameW, footY } = POS;
-    const items = shots.slice(0, 3);
+  // Frame kartu pos: jumlah foto mengikuti layout (2, 3, atau 4 layer)
+  function renderPosStrip(N) {
+    const { W, H, border, slotX, slotW, frameX, frameW } = POS;
+    const TOP = 36, BOTTOM = 1076, GAP = 40;
+    const slotH = Math.floor((BOTTOM - TOP - (N - 1) * GAP) / N);
+    const items = shots.slice(0, N);
     const c = makeCanvas(W, H);
     const x = c.getContext('2d');
     const filter = FILTERS[state.filter].f;
@@ -1847,8 +2264,9 @@
     x.fillStyle = KRAFT;
     x.fillRect(border, border, W - border * 2, H - border * 2);
 
-    // Tiga foto di dalam bingkai krem
-    slotY.forEach((y, i) => {
+    // Foto di dalam bingkai krem
+    for (let i = 0; i < N; i++) {
+      const y = TOP + i * (slotH + GAP);
       x.fillStyle = '#fbf6ea';
       x.fillRect(slotX - 12, y - 12, slotW + 24, slotH + 24);
       const s = items[i];
@@ -1864,18 +2282,18 @@
         });
         x.restore();
       }
-    });
+    }
 
-    // Garis perforasi di antara bingkai
+    // Garis perforasi di bawah setiap foto
     x.fillStyle = '#7a6a4e';
-    const perfY = [slotY[0] + slotH + 20, slotY[1] + slotH + 20, slotY[2] + slotH + 12];
-    perfY.forEach(py => {
+    for (let i = 0; i < N; i++) {
+      const py = TOP + i * (slotH + GAP) + slotH + 20;
       for (let px = frameX + 6; px <= frameX + frameW - 6; px += 10) {
         x.beginPath();
         x.arc(px, py, 2.6, 0, Math.PI * 2);
         x.fill();
       }
-    });
+    }
 
     // Tulisan
     x.textAlign = 'center';
@@ -1905,7 +2323,7 @@
     const url = c.toDataURL('image/png');
     $('resultImg').src = url;
     $('dl').href = url;
-    $('dl').download = 'photostrip-pos.png';
+    $('dl').download = `photostrip-pos-${N}layer.png`;
     return true;
   }
 
@@ -2695,10 +3113,31 @@
     x.restore();
   }
 
-  function renderDenimStrip5() {
+  // Susunan bingkai denim untuk 2, 3, atau 4 layer
+  function denimSlotsFor(N) {
+    const TOP = 78, BOTTOM = 1235, PAD = 30, GAP = 22;
+    const h = Math.floor((BOTTOM - TOP - (N - 1) * GAP - N * PAD * 2) / N);
+    return Array.from({ length: N }, (_, i) => {
+      const odd = i % 2 === 1;
+      return {
+        cx: odd ? 284.5 : 280.5,
+        cy: TOP + PAD + i * (h + PAD * 2 + GAP) + h / 2,
+        w: odd ? 383 : 433,
+        h,
+        rot: odd ? -0.07 : 0,
+        pad: PAD,
+        notch: i > 0
+      };
+    });
+  }
+
+  // Frame denim dengan jumlah foto mengikuti layout (2, 3, atau 4 layer)
+  function renderDenimLayers(N) {
     const { W, H } = DENIM4;
     const S = DENIM5_SCALE;
-    const items = shots.slice(0, 3);
+    const TAG_LABELS = ['13', '01', '09', '07'];
+    const items = shots.slice(0, N);
+    const slots = denimSlotsFor(N);
     const c = makeCanvas(W * S, H * S);
     const x = c.getContext('2d');
     const filter = FILTERS[state.filter].f;
@@ -2710,14 +3149,14 @@
     threadLine(x, 34, 0, 34, H);
     threadLine(x, 528, 0, 528, H);
 
-    // Tiga panel denim dengan bingkai foto putih
-    DENIM4_SLOTS.forEach((s, i) => {
+    // Bingkai foto denim sebanyak layer
+    slots.forEach((s, i) => {
       x.save();
       x.translate(s.cx, s.cy);
       x.rotate(s.rot);
 
       fx(x, 'rgba(8, 25, 55, 0.5)', 16, 6);
-      denimPanel2(x, { w: s.w, h: s.h, pad: s.pad, notch: s.notch });
+      denimPanel2(x, s);
       noFx(x);
 
       // Cahaya tipis di tepi atas panel
@@ -2751,44 +3190,39 @@
       x.restore();
     });
 
-    // Stiker dan permata
+    // Hiasan di bagian atas
     x.save();
     fx(x, 'rgba(8, 25, 55, 0.4)', 8, 3);
     glossHeart(x, 192, 50, 26, '#e0344f');
     sparkle(x, 470, 30, 42, '#ffd84a');
     sparkle(x, 410, 20, 22, '#ffd84a');
-    sparkle(x, 385, 409, 14, '#5bc8e8');
-    gem2(x, 71, 458, 22, '#33c3d6', 'diamond');
-    gem2(x, 285, 457, 22, '#ff6fa3', 'diamond');
-    starburst(x, 480, 502, 60, 32, 12, '#ffffff');
-    starburst(x, 480, 502, 50, 26, 12, '#1d2f5a');
-    gem2(x, 43, 617, 18, '#e84a9c', 'square');
-    glossHeart(x, 78, 688, 26, '#ffb3cf');
-    x.fillStyle = '#ffffff';
-    x.beginPath(); x.arc(52, 840, 42, 0, Math.PI * 2); x.fill();
-    noFx(x);
-    const mint = x.createRadialGradient(44, 830, 4, 52, 840, 37);
-    mint.addColorStop(0, '#e4fbef');
-    mint.addColorStop(1, '#7fd6b7');
-    x.fillStyle = mint;
-    x.beginPath(); x.arc(52, 840, 37, 0, Math.PI * 2); x.fill();
-    fx(x, 'rgba(8, 25, 55, 0.3)', 4, 2);
-    sparkle(x, 52, 840, 22, '#ffffff');
-    glossHeart(x, 36, 870, 24, '#7cc46a');
-    gem2(x, 400, 888, 20, '#5cc96a', 'diamond');
-    gem2(x, 342, 958, 22, '#ff7eb3', 'round');
-    tag2(x, 501, 767, 62, 60, -0.07, '13');
-    tag2(x, 490, 873, 62, 54, 0.05, '01');
-    tag2(x, 511, 987, 74, 56, -0.04, '09');
     x.restore();
 
-    // Satu pita pink bergaris kotak di sisi kiri, tidak bertumpuk dengan stiker lain
-    x.save();
-    fx(x, 'rgba(8, 25, 55, 0.35)', 6, 3);
-    gingham2(x, 46, 1056, 0.45);
-    x.restore();
+    // Hiasan di sela antar bingkai
+    slots.slice(1).forEach((s, k) => {
+      const prev = slots[k];
+      const by = (prev.cy + prev.h / 2 + prev.pad + s.cy - s.h / 2 - s.pad) / 2;
+      x.save();
+      fx(x, 'rgba(8, 25, 55, 0.4)', 8, 3);
+      gem2(x, 71, by, 22, '#33c3d6', 'diamond');
+      gem2(x, 285, by, 22, '#ff6fa3', 'diamond');
+      starburst(x, 480, by, 60, 32, 12, '#ffffff');
+      starburst(x, 480, by, 50, 26, 12, '#1d2f5a');
+      gem2(x, 342, by + 30, 22, '#ff7eb3', 'round');
+      x.restore();
 
-    // Stiker bintang bulat di pojok kanan bawah
+      x.save();
+      fx(x, 'rgba(8, 25, 55, 0.35)', 6, 3);
+      gingham2(x, 46, s.cy, k % 2 ? -0.45 : 0.5);
+      x.restore();
+
+      x.save();
+      fx(x, 'rgba(8, 25, 55, 0.4)', 8, 3);
+      tag2(x, 501, s.cy - s.h / 4, 62, 60, k % 2 ? 0.05 : -0.07, TAG_LABELS[k % TAG_LABELS.length]);
+      x.restore();
+    });
+
+    // Lingkaran hati di pojok kanan bawah
     x.save();
     fx(x, 'rgba(8, 25, 55, 0.4)', 10, 4);
     x.fillStyle = '#ffffff';
@@ -2826,15 +3260,16 @@
     const url = c.toDataURL('image/png');
     $('resultImg').src = url;
     $('dl').href = url;
-    $('dl').download = 'photostrip-denim.png';
+    $('dl').download = `photostrip-denim-${N}layer.png`;
     return true;
   }
 
   // Menghasilkan photostrip atau grid sesuai layout yang dipilih
   function renderStrip() {
-    if (state.frame === 'tiket') return renderTiketStrip();
-    if (state.frame === 'pos') return renderPosStrip();
-    if (state.frame === 'denim') return renderDenimStrip5();
+    const n = slotCount();
+    if (state.frame === 'tiket') return renderTiketStrip(n);
+    if (state.frame === 'pos') return renderPosStrip(n);
+    if (state.frame === 'denim') return renderDenimLayers(n);
     const L = LAYOUTS[state.layout];
     const N = L.shots;
     if (shots.length < N) return false;
@@ -2893,8 +3328,8 @@
     buildStrip();
     $('resultPanel').classList.add('hidden');
     $('sessionPanel').classList.remove('hidden');
-    setSessionStatus(solo ? 'Upload foto atau pakai foto contoh.'
-      : (isHost ? 'Siap untuk sesi berikutnya.' : 'Menunggu host memulai sesi.'));
+    setSessionStatus(solo ? T('Upload foto atau pakai foto contoh.')
+      : (isHost ? T('Siap untuk sesi berikutnya.') : T('Menunggu host memulai sesi.')));
     seqActive = false;
     activeIdx = -1;
     updateTrigger();
@@ -2906,10 +3341,117 @@
 
   buildChips();
   updateTimerLabel();
+  updateLayoutLabel();
   requestAnimationFrame(liveLoop);
 
   const roomParam = new URLSearchParams(location.search).get('room');
   if (roomParam) $('codeInput').value = roomParam.toUpperCase();
+
+  // ----- Pengaturan (info, suara, bahasa, tema) -----
+  const SND_ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>';
+  const SND_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+  let settingsReturn = ['setup'];
+
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ lang: lang, theme: currentTheme, sound: soundOn })); } catch (e) {}
+  }
+  function loadSettings() {
+    try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  // Mengganti teks statis (HTML) dan atribut sesuai bahasa yang dipilih
+  function applyI18n() {
+    const rev = {};
+    Object.keys(I18N).forEach(k => { rev[k] = k; });
+    [I18N, I18N_JV, I18N_JA].forEach(d => Object.keys(d).forEach(k => { if (rev[d[k]] === undefined) rev[d[k]] = k; }));
+    const fwd = lang === 'id' ? null : DICTS[lang];
+    const map = {};
+    Object.keys(rev).forEach(t => { const k = rev[t]; map[t] = (fwd && fwd[k] !== undefined) ? fwd[k] : k; });
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const p = n.parentNode;
+      if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return;
+      const t = n.nodeValue.trim();
+      if (t && map[t] !== undefined) n.nodeValue = n.nodeValue.replace(t, map[t]);
+    });
+    document.querySelectorAll('[aria-label],[title],[placeholder],[alt]').forEach(el => {
+      ['aria-label', 'title', 'placeholder', 'alt'].forEach(attr => {
+        const v = el.getAttribute(attr);
+        if (v && map[v] !== undefined) el.setAttribute(attr, map[v]);
+      });
+    });
+  }
+
+  function markPicks() {
+    document.querySelectorAll('#langOpts .opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelectorAll('#themeOpts .theme-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === currentTheme)));
+  }
+
+  function setTheme(name) {
+    currentTheme = THEMES.includes(name) ? name : 'blush';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    markPicks();
+    saveSettings();
+  }
+
+  function setLang(l) {
+    lang = DICTS[l] ? l : 'id';
+    document.documentElement.lang = lang;
+    buildChips();
+    updateTimerLabel();
+    updateLayoutLabel();
+    applyI18n();
+    markPicks();
+    saveSettings();
+  }
+
+  function setSound(on, silent) {
+    soundOn = on;
+    const b = $('btnSound');
+    b.innerHTML = on ? SND_ON : SND_OFF;
+    b.setAttribute('aria-label', T(on ? 'Suara nyala' : 'Suara mati'));
+    b.setAttribute('aria-pressed', String(on));
+    const sw = $('tglSound');
+    sw.setAttribute('aria-checked', String(on));
+    sw.classList.toggle('on', on);
+    if (on && !silent) getAudio();
+    saveSettings();
+  }
+
+  function openSettings() {
+    settingsReturn = ['setup', 'roomPanel', 'sessionPanel', 'resultPanel'].filter(id => !$(id).classList.contains('hidden'));
+    settingsReturn.forEach(id => $(id).classList.add('hidden'));
+    $('settingsPanel').classList.remove('hidden');
+  }
+
+  function closeSettings() {
+    $('settingsPanel').classList.add('hidden');
+    (settingsReturn.length ? settingsReturn : ['setup']).forEach(id => $(id).classList.remove('hidden'));
+  }
+
+  (function initSettings() {
+    const saved = loadSettings();
+    lang = DICTS[saved.lang] ? saved.lang : 'id';
+    currentTheme = THEMES.includes(saved.theme) ? saved.theme : 'blush';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    document.documentElement.lang = lang;
+    soundOn = saved.sound !== false;
+    buildChips();
+    updateTimerLabel();
+    updateLayoutLabel();
+    applyI18n();
+    markPicks();
+    setSound(soundOn, true);
+
+    $('btnSound').addEventListener('click', () => setSound(!soundOn));
+    $('tglSound').addEventListener('click', () => setSound(!soundOn));
+    $('btnSettings').addEventListener('click', openSettings);
+    $('btnSetBack').addEventListener('click', closeSettings);
+    document.querySelectorAll('#langOpts .opt').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    document.querySelectorAll('#themeOpts .theme-btn').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.theme)));
+  })();
 })();
 </script>
 </body>
