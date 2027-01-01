@@ -162,6 +162,8 @@
     display: block;
   }
   #local { transform: scaleX(-1); }
+  /* Peserta: video teman (host) ditaruh di kiri agar sama dengan tampilan host */
+  .stage.guest #remote { order: -1; }
   .tag {
     position: absolute;
     bottom: 20px;
@@ -1154,6 +1156,7 @@ function T(s) {
   $('btnHost').addEventListener('click', async () => {
     if (!(await startCamera())) return;
     isHost = true;
+    applySides();
     if (DEMO_MODE) {
       roomCode = 'DEMO12';
       showSession(false);
@@ -1175,6 +1178,7 @@ function T(s) {
     if (!code) { alert(T('Masukkan kode ruangan dulu.')); return; }
     if (!(await startCamera())) return;
     isHost = false;
+    applySides();
     roomCode = code;
     if (DEMO_MODE) {
       showSession(false);
@@ -1543,6 +1547,30 @@ function T(s) {
     return c;
   }
 
+  // Posisi kamera: host (pemilik ruangan) selalu di kiri, teman selalu di kanan, di kedua HP
+  function applySides() {
+    const stage = $('stage');
+    const guest = !isHost;
+    stage.classList.toggle('guest', guest);
+    const tagL = stage.querySelector('.tag:not(.r)'), tagR = stage.querySelector('.tag.r');
+    const wantL = T(guest ? 'Teman' : 'Kamu'), wantR = T(guest ? 'Kamu' : 'Teman');
+    if (tagL.textContent !== wantL) tagL.textContent = wantL;
+    if (tagR.textContent !== wantR) tagR.textContent = wantR;
+  }
+  // Video [kiri, kanan]: host di kiri
+  function sidePair() {
+    const mine = $('local'), theirs = $('remote');
+    return isHost ? [mine, theirs] : [theirs, mine];
+  }
+  // Frame foto [kiri, kanan] dengan urutan yang sama di kedua HP
+  function sideFrames() {
+    const [l, r] = sidePair();
+    return [
+      grabFrame(l, l === $('local') && facing === 'user'),
+      grabFrame(r, r === $('local') && facing === 'user')
+    ];
+  }
+
   function grabFrame(video, flip) {
     const c = makeCanvas(CELL_W, CELL_H);
     const x = c.getContext('2d');
@@ -1561,7 +1589,7 @@ function T(s) {
 
   function captureShot() {
     sfxShutter();
-    shots.push({ imgs: [grabFrame($('local'), facing === 'user'), grabFrame($('remote'), false)] });
+    shots.push({ imgs: sideFrames() });
   }
 
   // ----- Sesi foto 4 kotak -----
@@ -1698,7 +1726,7 @@ function T(s) {
         clearInterval(tick);
         ov.textContent = '📸';
         sfxShutter();
-        setShot(index, { imgs: [grabFrame($('local'), facing === 'user'), grabFrame($('remote'), false)] });
+        setShot(index, { imgs: sideFrames() });
         activeIdx = firstEmpty();
         setTimeout(() => {
           ov.style.display = 'none';
@@ -1788,12 +1816,15 @@ function T(s) {
         const half = cv.width / 2;
         ctx.fillStyle = '#f6dbe5';
         ctx.fillRect(0, 0, cv.width, cv.height);
-        ctx.save();
-        ctx.translate(half, 0);
-        if (facing === 'user') ctx.scale(-1, 1);
-        drawVideoCover(ctx, $('local'), 0, 0, half, cv.height);
-        ctx.restore();
-        drawVideoCover(ctx, $('remote'), half, 0, half, cv.height);
+        const [pl, pr] = sidePair();
+        const drawHalf = (v, x0, flip) => {
+          ctx.save();
+          if (flip) { ctx.translate(2 * x0 + half, 0); ctx.scale(-1, 1); }
+          drawVideoCover(ctx, v, x0, 0, half, cv.height);
+          ctx.restore();
+        };
+        drawHalf(pl, 0, pl === $('local') && facing === 'user');
+        drawHalf(pr, half, pr === $('local') && facing === 'user');
       }
     }
     requestAnimationFrame(liveLoop);
