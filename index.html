@@ -5,131 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobooth Jarak Jauh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root {
-    --ink: #17130f;
-    --panel: #241d17;
-    --cream: #f3e9d7;
-    --muted: #a89a86;
-    --accent: #ff5a36;
+    --blush: #fdf0f3;
+    --blush-2: #fae3ea;
+    --surface: #ffffff;
+    --plum: #4a2545;
+    --muted: #9c7f94;
+    --rose: #cf7f9d;
+    --rose-soft: #f6dbe5;
+    --lavender: #b9a4ee;
+    --shadow: 0 14px 40px -12px rgba(123, 62, 101, 0.18);
+    --shadow-sm: 0 6px 18px -8px rgba(123, 62, 101, 0.18);
   }
   * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
   body {
     margin: 0;
-    min-height: 100vh;
-    background: var(--ink);
-    color: var(--cream);
-    font-family: "DM Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 10% 0%, #ffffff 0, transparent 45%),
+      linear-gradient(180deg, var(--blush) 0%, var(--blush-2) 100%);
+    color: var(--plum);
+    font-family: "Nunito", system-ui, sans-serif;
     display: flex;
     justify-content: center;
-    padding: 24px 16px 48px;
+    padding: 28px 16px 56px;
   }
-  main { width: 100%; max-width: 680px; }
+  main { width: 100%; max-width: 560px; }
+  .dots {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    place-items: center;
+    color: var(--rose);
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
   h1 {
-    font-family: "Bricolage Grotesque", system-ui, sans-serif;
-    font-weight: 700;
-    font-size: 2.2rem;
-    margin: 8px 0 4px;
-    letter-spacing: -0.02em;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+    font-size: 2.3rem;
+    margin: 18px 0 6px;
+    letter-spacing: -0.01em;
   }
-  .lead { color: var(--muted); margin: 0 0 24px; }
+  .lead { color: var(--muted); margin: 0 0 26px; font-size: 1rem; line-height: 1.5; }
   .panel {
-    background: var(--panel);
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 16px;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
   }
-  label { display: block; color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
+  .section-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+  label { display: block; color: var(--muted); font-size: 0.92rem; margin: 20px 0 10px; }
+  label:first-of-type { margin-top: 0; }
   input[type="text"] {
     width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid #3a3129;
-    background: var(--ink);
-    color: var(--cream);
+    padding: 14px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--rose-soft);
+    background: var(--blush);
+    color: var(--plum);
     font: inherit;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    font-size: 1.05rem;
+    text-align: center;
+    outline: none;
   }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+  input[type="text"]::placeholder { color: #c9aebd; letter-spacing: 0.3em; }
+  input[type="text"]:focus-visible { border-color: var(--rose); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .row.center { justify-content: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   button, .btn {
     appearance: none;
     border: 0;
-    border-radius: 10px;
-    padding: 12px 18px;
+    border-radius: 999px;
+    padding: 13px 24px;
     font: inherit;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    background: var(--cream);
-    color: var(--ink);
+    background: var(--blush-2);
+    color: var(--plum);
     text-decoration: none;
     display: inline-block;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
   }
-  button.primary { background: var(--accent); color: #fff; }
-  button.ghost { background: transparent; color: var(--cream); border: 1px solid #3a3129; }
-  button.opt { background: transparent; color: var(--cream); border: 2px solid #3a3129; padding: 10px 14px; }
-  button.opt[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button:hover:not(:disabled), .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  button.primary, .btn.primary {
+    background: linear-gradient(135deg, #d98aa9, var(--rose));
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(207, 127, 157, 0.7);
+  }
+  button.ghost { background: var(--surface); color: var(--plum); border: 1.5px solid var(--rose-soft); }
+  button.opt {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1.5px solid var(--rose-soft);
+    padding: 10px 16px;
+    font-size: 0.92rem;
+  }
+  button.opt[aria-pressed="true"] {
+    background: var(--rose-soft);
+    color: var(--plum);
+    border-color: var(--rose);
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
   button:focus-visible, .btn:focus-visible, input:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--lavender);
+    outline-offset: 3px;
   }
   .code {
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-size: 2rem;
-    letter-spacing: 0.3em;
-    color: var(--accent);
-    margin: 4px 0 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.25em;
+    color: var(--rose);
+    margin: 6px 0 0;
+    text-align: center;
   }
-  .status { color: var(--muted); font-size: 0.95rem; min-height: 1.4em; }
+  .status { color: var(--muted); font-size: 0.95rem; min-height: 1.4em; text-align: center; margin: 12px 0 0; }
   .stage {
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #bfe0fb 0%, #f7cfe0 100%);
   }
   .stage video {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    background: #000;
-    border-radius: 12px;
+    background: #2d2235;
+    border-radius: 20px;
+    display: block;
   }
   #local { transform: scaleX(-1); }
   .tag {
     position: absolute;
-    bottom: 8px;
-    left: 10px;
-    font-size: 0.75rem;
-    background: rgba(0, 0, 0, 0.55);
-    padding: 3px 8px;
-    border-radius: 6px;
+    bottom: 20px;
+    left: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--plum);
+    padding: 4px 12px;
+    border-radius: 999px;
   }
-  .tag.r { left: auto; right: 10px; }
+  .tag.r { left: auto; right: 20px; }
   .overlay {
     position: absolute;
-    inset: 0;
+    inset: 10px;
     display: none;
     align-items: center;
     justify-content: center;
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 6rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #fff;
-    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    background: rgba(74, 37, 69, 0.18);
+    border-radius: 20px;
+    text-shadow: 0 6px 30px rgba(74, 37, 69, 0.35);
     pointer-events: none;
   }
-  .result img {
-    width: 100%;
-    max-width: 360px;
-    display: block;
-    margin: 12px auto 0;
-    border-radius: 8px;
+  .result-wrap {
+    background: linear-gradient(160deg, #e9dcfb 0%, #fbd9e6 100%);
+    border-radius: 24px;
+    padding: 18px;
   }
-  .result .row { justify-content: center; }
+  .result-wrap img {
+    width: 100%;
+    max-width: 340px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .solo .camera-only { display: none !important; }
   .hidden { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -138,33 +202,43 @@
 </head>
 <body>
 <main>
-  <h1>Photobooth Jarak Jauh</h1>
+  <header>
+    <span class="dots" aria-hidden="true">⁞</span>
+  </header>
+  <h1>Photobooth</h1>
   <p class="lead">Foto bareng teman walau kalian ada di rumah masing-masing.</p>
 
   <section class="panel" id="setup">
-    <div class="row">
+    <p class="section-title">Mulai sesi baru</p>
+    <div class="row center">
       <button class="primary" id="btnHost">Buat ruangan baru</button>
     </div>
-    <div style="margin-top:18px">
-      <label for="codeInput">Sudah punya kode dari temanmu? Masukkan di sini</label>
+    <div style="margin-top:26px">
+      <label for="codeInput">Sudah punya kode dari temanmu?</label>
       <input type="text" id="codeInput" maxlength="6" placeholder="KODE" autocomplete="off">
-      <div class="row">
+      <div class="row center">
         <button class="ghost" id="btnJoin">Gabung ruangan</button>
+      </div>
+    </div>
+    <div style="margin-top:26px">
+      <label>Tanpa teman</label>
+      <div class="row center">
+        <button class="ghost" id="btnSolo">Upload atau foto contoh</button>
       </div>
     </div>
   </section>
 
   <section class="panel hidden" id="roomPanel">
-    <label>Kode ruangan kamu</label>
+    <label style="text-align:center">Kode ruangan kamu</label>
     <p class="code" id="roomCode"></p>
-    <div class="row">
+    <div class="row center">
       <button class="ghost" id="btnCopy">Salin link undangan</button>
     </div>
-    <p class="status" id="status" style="margin-top:14px">Menunggu teman bergabung...</p>
+    <p class="status" id="status">Menunggu teman bergabung...</p>
   </section>
 
   <section class="panel hidden" id="sessionPanel">
-    <div class="stage" id="stage">
+    <div class="stage camera-only" id="stage">
       <video id="local" autoplay playsinline muted></video>
       <video id="remote" autoplay playsinline></video>
       <span class="tag">Kamu</span>
@@ -172,26 +246,51 @@
       <div class="overlay" id="overlay"></div>
     </div>
 
-    <div style="margin-top:18px">
-      <label>Pilih frame</label>
-      <div class="row frame-picker" data-picker="session"></div>
+    <label>Layout</label>
+    <div class="chips" data-group="layout"></div>
+
+    <label>Filter</label>
+    <div class="chips" data-group="filter"></div>
+
+    <label>Frame</label>
+    <div class="chips" data-group="frame"></div>
+
+    <div class="camera-only">
+      <label>Hitung mundur</label>
+      <div class="chips" data-group="countdown"></div>
     </div>
 
-    <div class="row">
+    <div class="row center camera-only" style="margin-top:24px">
       <button class="primary" id="btnStart" disabled>Mulai sesi foto</button>
     </div>
-    <p class="status" id="sessionStatus" style="margin-top:10px">Menunggu koneksi...</p>
+    <div class="row center">
+      <button class="ghost" id="btnUpload">Upload foto saja</button>
+      <button class="ghost" id="btnSample">Pakai foto contoh</button>
+    </div>
+    <p class="status" id="sessionStatus">Menunggu koneksi...</p>
+    <div class="row center">
+      <button class="ghost" id="btnSound" aria-pressed="true">Suara: Nyala</button>
+    </div>
+    <div class="row center">
+      <button class="ghost" id="btnBack">Kembali</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" multiple hidden>
   </section>
 
-  <section class="panel result hidden" id="resultPanel">
-    <label>Hasil photostrip kamu</label>
-    <img id="resultImg" alt="Hasil photostrip">
-    <div style="margin-top:16px">
-      <label>Ganti frame</label>
-      <div class="row frame-picker" data-picker="result"></div>
+  <section class="panel hidden" id="resultPanel">
+    <p class="section-title">Photostrip kamu</p>
+    <div class="result-wrap">
+      <img id="resultImg" alt="Hasil photostrip">
     </div>
-    <div class="row">
-      <a class="btn" id="dl" download="photostrip.png">Unduh photostrip</a>
+
+    <label>Filter</label>
+    <div class="chips" data-group="filter"></div>
+
+    <label>Frame</label>
+    <div class="chips" data-group="frame"></div>
+
+    <div class="row center">
+      <a class="btn primary" id="dl" download="photostrip.png">Unduh photostrip</a>
       <button class="ghost" id="btnAgain">Sesi baru</button>
     </div>
   </section>
@@ -202,26 +301,60 @@
   const $ = id => document.getElementById(id);
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const PREFIX = 'PB-';
-  const SHOTS = 3;
-  const GAP_BETWEEN_SHOTS = 5000;
-  const COUNTDOWN_MS = 3000;
   const START_DELAY_MS = 2500;
   const CELL_W = 320, CELL_H = 240;
-  const P = 22;          // jarak antar elemen
-  const HDR = 78;        // tinggi header
-  const FTR = 64;        // tinggi footer
+  const P = 22;          // jarak tepi
+  const INNER = 6;       // jarak antar foto dalam satu sel
+  const HDR = 78;
+  const FTR = 64;
 
-  // Gaya frame. Semua dekorasi dibuat dari bentuk dasar, bukan karakter pihak lain.
-  const STYLES = {
-    hati:  { label: 'Hati',  bg: '#3a3d36', text: '#ffd6e0', title: 'PHOTOBOOTH', stroke: '#ff9fb8', radius: 0 },
-    bunga: { label: 'Bunga', bg: '#f7dc7a', text: '#5a3e12', title: 'PHOTO BOOTH', stroke: '#ffffff', radius: 0 },
-    biru:  { label: 'Biru',  bg: '#b9e3ee', text: '#1f4e5c', title: 'PLAY PHOTO', stroke: '#5aa9bd', radius: 0 },
-    struk: { label: 'Struk', bg: '#ededed', text: '#111111', title: 'RECEIPT', stroke: '#111111', radius: 14 }
+  // true  = mode tampilan: kamera dan koneksi dimatikan, semua halaman bisa dibuka untuk diedit
+  // false = mode asli: kamera dan koneksi WebRTC (PeerJS) aktif
+  const DEMO_MODE = false;
+
+  const LAYOUTS = {
+    strip4: { label: 'Strip 4 foto', shots: 4, kind: 'strip' },
+    strip3: { label: 'Strip 3 foto', shots: 3, kind: 'strip' },
+    grid:   { label: 'Grid 2×2',     shots: 4, kind: 'grid' },
+    cetak:  { label: 'Cetak 4×6',    shots: 4, kind: 'print' }
   };
 
+  const FILTERS = {
+    original: { label: 'Original', f: 'none' },
+    bw:       { label: 'B&W',      f: 'grayscale(1)' },
+    vintage:  { label: 'Vintage',  f: 'sepia(0.5) contrast(0.9) brightness(1.05)' },
+    warm:     { label: 'Warm',     f: 'sepia(0.25) saturate(1.3)' },
+    soft:     { label: 'Soft',     f: 'brightness(1.08) contrast(0.92) saturate(0.9)' },
+    noir:     { label: 'Noir',     f: 'grayscale(1) contrast(1.35)' },
+    natal:    { label: 'Natal',    f: 'saturate(1.2) hue-rotate(-10deg) brightness(1.03)' }
+  };
+
+  // Frame tiket sederhana: tiga slot foto, judul di atas, barcode dan tanggal di bawah
+  const STYLES = {
+    tiket: { label: 'Tiket' },
+    pos:   { label: 'Kartu Pos' },
+    denim: { label: 'Denim' }
+  };
+
+  // Ukuran kanvas frame tiket (skala 2×)
+  const TIKET = { W: 560, H: 1500, slotW: 440, slotH: 336, slotY: [260, 636, 1012] };
+
+  // Ukuran kanvas frame kartu pos (skala dari contoh, lebar 560)
+  const POS = { W: 560, H: 1478, border: 33, slotX: 54, slotW: 464, slotH: 320, slotY: [36, 396, 756], frameX: 42, frameW: 488, footY: 1100 };
+
+  const COUNTDOWNS = {
+    '3':  { label: '3 dtk' },
+    '5':  { label: '5 dtk' },
+    '10': { label: '10 dtk' }
+  };
+
+  const GROUPS = { layout: LAYOUTS, filter: FILTERS, frame: STYLES, countdown: COUNTDOWNS };
+
+  const state = { layout: 'strip3', filter: 'original', frame: 'tiket', countdown: 3 };
+
   let peer = null, conn = null, localStream = null;
-  let isHost = false, roomCode = '', running = false, shots = [];
-  let selectedStyle = 'hati';
+  let isHost = false, roomCode = '', running = false, solo = false;
+  let shots = [];   // tiap shot: { imgs: [canvas, ...] }
 
   function makeCode() {
     const buf = new Uint32Array(6);
@@ -245,6 +378,7 @@
   }
 
   async function startCamera() {
+    if (DEMO_MODE) return true;
     try {
       localStream = await navigator.mediaDevices.getUserMedia({
         video: { width: 640, height: 480, facingMode: 'user' },
@@ -258,10 +392,27 @@
     }
   }
 
-  function showPanels() {
+  function showSession(isSolo) {
+    solo = isSolo;
     $('setup').classList.add('hidden');
-    $('roomPanel').classList.remove('hidden');
+    $('roomPanel').classList.toggle('hidden', isSolo);
     $('sessionPanel').classList.remove('hidden');
+    $('sessionPanel').classList.toggle('solo', isSolo);
+    $('resultPanel').classList.add('hidden');
+    buildChips();
+  }
+
+  function goHome() {
+    if (peer && !DEMO_MODE) peer.destroy();
+    peer = null; conn = null; isHost = false; running = false; solo = false;
+    shots = [];
+    $('setup').classList.remove('hidden');
+    $('roomPanel').classList.add('hidden');
+    $('sessionPanel').classList.add('hidden');
+    $('resultPanel').classList.add('hidden');
+    $('btnCopy').classList.remove('hidden');
+    $('btnCopy').textContent = 'Salin link undangan';
+    $('btnStart').disabled = true;
   }
 
   function handleIncomingCall(call) {
@@ -277,9 +428,15 @@
       setStatus('Teman sudah bergabung.');
       setSessionStatus(isHost ? 'Siap. Tekan "Mulai sesi foto" saat kalian siap.' : 'Terhubung. Menunggu host memulai sesi.');
       $('btnStart').disabled = !isHost || running;
+      buildChips();
     });
     c.on('data', msg => {
-      if (msg && msg.type === 'start') runSession(Date.now() + msg.delay);
+      if (msg && msg.type === 'start') {
+        state.layout = msg.layout;
+        state.countdown = msg.countdown;
+        buildChips();
+        runSession(Date.now() + msg.delay);
+      }
     });
     c.on('close', () => {
       setSessionStatus('Koneksi terputus.');
@@ -303,10 +460,19 @@
   $('btnHost').addEventListener('click', async () => {
     if (!(await startCamera())) return;
     isHost = true;
+    if (DEMO_MODE) {
+      roomCode = 'DEMO12';
+      showSession(false);
+      $('roomCode').textContent = roomCode;
+      setStatus('Mode tampilan: koneksi dimatikan sementara.');
+      setSessionStatus('Mode tampilan. Tekan "Mulai sesi foto" untuk melihat alurnya.');
+      $('btnStart').disabled = false;
+      return;
+    }
     roomCode = makeCode();
     peer = new Peer(PREFIX + roomCode);
     bindHostPeer();
-    showPanels();
+    showSession(false);
     $('roomCode').textContent = roomCode;
   });
 
@@ -316,6 +482,14 @@
     if (!(await startCamera())) return;
     isHost = false;
     roomCode = code;
+    if (DEMO_MODE) {
+      showSession(false);
+      $('roomCode').textContent = code;
+      $('btnCopy').classList.add('hidden');
+      setStatus('Mode tampilan: koneksi dimatikan sementara.');
+      setSessionStatus('Mode tampilan. Menunggu host memulai sesi.');
+      return;
+    }
     peer = new Peer();
     peer.on('open', () => {
       const c = peer.connect(PREFIX + code, { reliable: true });
@@ -324,10 +498,15 @@
       handleIncomingCall(call);
     });
     peer.on('error', showError);
-    showPanels();
+    showSession(false);
     $('roomCode').textContent = code;
     $('btnCopy').classList.add('hidden');
     setStatus('Menghubungkan ke ruangan...');
+  });
+
+  $('btnSolo').addEventListener('click', () => {
+    showSession(true);
+    setSessionStatus('Pilih layout dan filter, lalu upload foto atau pakai foto contoh.');
   });
 
   $('btnCopy').addEventListener('click', async () => {
@@ -340,36 +519,222 @@
     }
   });
 
-  // Pilihan frame: dibuat di dua tempat (sebelum sesi dan di hasil)
-  function buildFramePickers() {
-    document.querySelectorAll('.frame-picker').forEach(box => {
+  $('btnBack').addEventListener('click', goHome);
+
+  // ----- Pilihan (chips) -----
+  function buildChips() {
+    document.querySelectorAll('.chips').forEach(box => {
+      const group = box.dataset.group;
       box.innerHTML = '';
-      Object.entries(STYLES).forEach(([key, st]) => {
+      const lockedByHost = !solo && !isHost && !!conn && (group === 'layout' || group === 'countdown');
+      Object.entries(GROUPS[group]).forEach(([key, def]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'opt';
-        b.textContent = st.label;
-        b.dataset.style = key;
-        b.setAttribute('aria-pressed', String(key === selectedStyle));
-        b.addEventListener('click', () => chooseStyle(key));
+        b.textContent = def.label;
+        b.setAttribute('aria-pressed', String(String(state[group]) === key));
+        b.disabled = lockedByHost;
+        b.addEventListener('click', () => pickChip(group, key));
         box.appendChild(b);
       });
     });
   }
 
-  function chooseStyle(key) {
-    selectedStyle = key;
-    document.querySelectorAll('.frame-picker button').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.style === key));
-    });
-    if (!$('resultPanel').classList.contains('hidden') && shots.length === SHOTS) {
+  function pickChip(group, key) {
+    state[group] = group === 'countdown' ? Number(key) : key;
+    buildChips();
+    if (!$('resultPanel').classList.contains('hidden')) {
       renderStrip();
     }
   }
 
+  // ----- Suara -----
+  // Semua bunyi dibuat langsung di browser, tidak perlu file audio.
+  let audioCtx = null;
+  let soundOn = true;
+
+  function getAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  // Browser hanya mengizinkan suara setelah ada interaksi, jadi audio dibuka pada sentuhan pertama
+  document.addEventListener('pointerdown', () => getAudio(), { once: true });
+
+  function tone(freq, dur, type, vol, when) {
+    if (!soundOn) return;
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + (when || 0);
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  // Bip timer kamera: stabil per detik, lalu lebih cepat di dua detik terakhir
+  function sfxTick(kind) {
+    if (kind === 'fast') {
+      tone(2200, 0.035, 'sine', 0.13);
+    } else {
+      tone(1800, 0.07, 'sine', 0.14);
+    }
+  }
+
+  // Klik kecil berbasis noise yang difilter, meniru mekanik kamera
+  function mechClick(ctx, when, freq, dur, vol) {
+    const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = freq;
+    bp.Q.value = 1.4;
+    const g = ctx.createGain();
+    g.gain.value = vol;
+    src.connect(bp).connect(g).connect(ctx.destination);
+    src.start(when);
+  }
+
+  // Bunyi rana kamera: desis singkat yang cepat meluruh, ditambah klik
+  function sfxShutter() {
+    if (!soundOn) return;
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t0 = ctx.currentTime + 0.005;
+    mechClick(ctx, t0, 3200, 0.012, 0.9);          // cermin naik: klik tajam
+    mechClick(ctx, t0 + 0.04, 1600, 0.035, 0.75);  // tirai rana menutup: klik lebih berat
+    // Thunk rendah di belakang klik, memberi kesan badan kamera
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(160, t0 + 0.03);
+    o.frequency.exponentialRampToValueAtTime(60, t0 + 0.11);
+    g.gain.setValueAtTime(0.0001, t0 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+    o.connect(g).connect(ctx.destination);
+    o.start(t0 + 0.03);
+    o.stop(t0 + 0.13);
+  }
+
+  // Nada naik tiga kali saat foto selesai
+  function sfxDone() {
+    tone(784, 0.18, 'triangle', 0.2, 0);
+    tone(988, 0.18, 'triangle', 0.2, 0.16);
+    tone(1319, 0.38, 'triangle', 0.22, 0.32);
+  }
+
+  // Glide: nada yang bergeser dari f1 ke f2
+  function glide(f1, f2, dur, type, vol, when) {
+    if (!soundOn) return;
+    const ctx = getAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + (when || 0);
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f1, t);
+    o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  // Beberapa nada berurutan, seperti melodi pendek
+  function playSeq(notes, step, type, vol) {
+    notes.forEach((hz, i) => tone(hz, step * 2.2, type, vol, i * step));
+  }
+
+  const NOTE = { G4: 392, A4: 440, C5: 523.25, E5: 659.25, G5: 783.99, C6: 1046.5 };
+
+  // Setiap halaman punya melodi sendiri
+  const PAGE_SOUNDS = {
+    setup:        () => playSeq([NOTE.C5, NOTE.E5, NOTE.G5], 0.09, 'sine', 0.18),   // sambutan
+    roomPanel:    () => playSeq([NOTE.G4, NOTE.C5], 0.12, 'triangle', 0.18),        // ruangan terbuka
+    sessionPanel: () => playSeq([NOTE.A4, NOTE.C5, NOTE.E5], 0.07, 'triangle', 0.16), // siap foto
+    resultPanel:  () => playSeq([NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6], 0.09, 'triangle', 0.2) // hasil jadi
+  };
+
+  // Setiap kategori chip punya karakter bunyi sendiri
+  const CHIP_SOUNDS = {
+    layout:    () => tone(900, 0.05, 'square', 0.12),                               // ketukan kayu
+    filter:    () => glide(1400, 1600, 0.18, 'sine', 0.14),                         // kilau kaca
+    frame:     () => { tone(660, 0.35, 'triangle', 0.16); tone(1320, 0.25, 'sine', 0.05); }, // bel
+    countdown: () => { tone(1200, 0.05, 'square', 0.08); tone(1200, 0.05, 'square', 0.08, 0.08); } // beep digital
+  };
+
+  // Tombol dibedakan berdasarkan jenisnya
+  function buttonSound(btn) {
+    if (btn.id === 'dl') return playSeq([NOTE.C5, NOTE.G5], 0.08, 'sine', 0.16);    // unduh
+    if (btn.id === 'btnCopy') return tone(1000, 0.07, 'sine', 0.1);                  // salin
+    if (btn.classList.contains('primary')) return glide(520, 880, 0.12, 'sine', 0.16); // aksi utama
+    if (btn.classList.contains('ghost')) return tone(440, 0.09, 'triangle', 0.12);   // aksi sekunder
+    tone(600, 0.06, 'sine', 0.1);
+  }
+
+  // Tangkap klik di fase capture agar bunyi chip tetap terbaca sebelum halaman dirender ulang
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    const chip = t.closest('.chips button');
+    if (chip) {
+      const fn = CHIP_SOUNDS[chip.parentElement.dataset.group];
+      if (fn) fn();
+      return;
+    }
+    const btn = t.closest('button, a.btn');
+    if (!btn || btn.id === 'btnSound') return;
+    buttonSound(btn);
+  }, true);
+
+  // Bunyi saat sebuah halaman muncul (hidden dihapus)
+  ['setup', 'roomPanel', 'sessionPanel', 'resultPanel'].forEach(id => {
+    const el = $(id);
+    const mo = new MutationObserver(records => {
+      records.forEach(r => {
+        const wasHidden = (r.oldValue || '').split(/\s+/).includes('hidden');
+        const nowHidden = el.classList.contains('hidden');
+        if (wasHidden && !nowHidden && soundOn) PAGE_SOUNDS[id]();
+      });
+    });
+    mo.observe(el, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  });
+
+  $('btnSound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    $('btnSound').textContent = soundOn ? 'Suara: Nyala' : 'Suara: Mati';
+    $('btnSound').setAttribute('aria-pressed', String(soundOn));
+    if (soundOn) getAudio();
+  });
+
+  // ----- Sesi kamera -----
   $('btnStart').addEventListener('click', () => {
+    if (DEMO_MODE) {
+      runSession(Date.now() + START_DELAY_MS);
+      return;
+    }
     if (!conn || !conn.open) return;
-    conn.send({ type: 'start', delay: START_DELAY_MS });
+    conn.send({ type: 'start', delay: START_DELAY_MS, layout: state.layout, countdown: state.countdown });
     runSession(Date.now() + START_DELAY_MS);
   });
 
@@ -378,18 +743,22 @@
     running = true;
     shots = [];
     $('btnStart').disabled = true;
+    const N = LAYOUTS[state.layout].shots;
+    const cd = state.countdown * 1000;
+    const gap = cd + 2500;
     setSessionStatus('Sesi dimulai. Bersiap...');
-    for (let i = 0; i < SHOTS; i++) {
-      const cdStart = t0 + i * GAP_BETWEEN_SHOTS;
-      const shotAt = cdStart + COUNTDOWN_MS;
-      setTimeout(() => runCountdown(shotAt, i), Math.max(0, cdStart - Date.now()));
+    for (let i = 0; i < N; i++) {
+      const cdStart = t0 + i * gap;
+      const shotAt = cdStart + cd;
+      setTimeout(() => runCountdown(shotAt, i, N), Math.max(0, cdStart - Date.now()));
     }
   }
 
-  function runCountdown(shotAt, index) {
+  function runCountdown(shotAt, index, N) {
     const ov = $('overlay');
+    let lastSec = null;
     ov.style.display = 'flex';
-    setSessionStatus(`Foto ${index + 1} dari ${SHOTS}`);
+    setSessionStatus(`Foto ${index + 1} dari ${N}`);
     const tick = setInterval(() => {
       const left = shotAt - Date.now();
       if (left <= 0) {
@@ -398,18 +767,30 @@
         captureShot();
         setTimeout(() => {
           ov.style.display = 'none';
-          if (index === SHOTS - 1) finishSession();
+          if (index === N - 1) finishSession();
         }, 700);
       } else {
-        ov.textContent = Math.ceil(left / 1000);
+        const sec = Math.ceil(left / 1000);
+        // Di atas dua detik: satu bip per angka. Di dua detik terakhir: bip tiap 250 ms
+        const key = left > 2000 ? 's' + sec : 'f' + Math.floor(left / 250);
+        if (key !== lastSec) {
+          lastSec = key;
+          sfxTick(left > 2000 ? 'slow' : 'fast');
+        }
+        ov.textContent = sec;
       }
     }, 50);
   }
 
-  function grabFrame(video, flip) {
+  function makeCanvas(w, h) {
     const c = document.createElement('canvas');
-    c.width = CELL_W;
-    c.height = CELL_H;
+    c.width = w;
+    c.height = h;
+    return c;
+  }
+
+  function grabFrame(video, flip) {
+    const c = makeCanvas(CELL_W, CELL_H);
     const x = c.getContext('2d');
     if (video.readyState >= 2) {
       x.save();
@@ -417,28 +798,99 @@
       x.drawImage(video, 0, 0, CELL_W, CELL_H);
       x.restore();
     } else {
-      x.fillStyle = '#555';
+      x.fillStyle = '#e9d5e0';
       x.fillRect(0, 0, CELL_W, CELL_H);
     }
     return c;
   }
 
   function captureShot() {
-    shots.push({
-      mine: grabFrame($('local'), true),
-      theirs: grabFrame($('remote'), false)
+    sfxShutter();
+    shots.push({ imgs: [grabFrame($('local'), true), grabFrame($('remote'), false)] });
+  }
+
+  // ----- Upload dan foto contoh -----
+  $('btnUpload').addEventListener('click', () => $('fileInput').click());
+
+  $('fileInput').addEventListener('change', async e => {
+    const N = LAYOUTS[state.layout].shots;
+    const files = [...e.target.files];
+    e.target.value = '';
+    if (files.length < N) {
+      alert(`Pilih minimal ${N} foto untuk layout ini.`);
+      return;
+    }
+    try {
+      const cells = await Promise.all(files.slice(0, N).map(loadFileCell));
+      shots = cells.map(c => ({ imgs: [c] }));
+      finishSession();
+    } catch {
+      alert('Ada foto yang tidak bisa dibuka. Coba pilih file lain.');
+    }
+  });
+
+  function loadFileCell(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const c = makeCanvas(CELL_W, CELL_H);
+        const x = c.getContext('2d');
+        const scale = Math.max(CELL_W / img.width, CELL_H / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        x.drawImage(img, (CELL_W - dw) / 2, (CELL_H - dh) / 2, dw, dh);
+        URL.revokeObjectURL(url);
+        resolve(c);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('gagal memuat')); };
+      img.src = url;
     });
   }
 
-  function finishSession() {
-    running = false;
-    renderStrip();
-    $('sessionPanel').classList.add('hidden');
-    $('resultPanel').classList.remove('hidden');
-    buildFramePickers();
+  const SAMPLE_PALETTES = [
+    ['#bfe0fb', '#f7cfe0'],
+    ['#e9dcfb', '#fbd9e6'],
+    ['#fbe3b8', '#f7c6d9'],
+    ['#cfeee0', '#bfe0fb']
+  ];
+
+  function makeSampleCell(i) {
+    const c = makeCanvas(CELL_W, CELL_H);
+    const x = c.getContext('2d');
+    const [a, b] = SAMPLE_PALETTES[i % SAMPLE_PALETTES.length];
+    const g = x.createLinearGradient(0, 0, CELL_W, CELL_H);
+    g.addColorStop(0, a);
+    g.addColorStop(1, b);
+    x.fillStyle = g;
+    x.fillRect(0, 0, CELL_W, CELL_H);
+    x.fillStyle = 'rgba(255,255,255,0.55)';
+    x.beginPath();
+    x.arc(CELL_W * 0.72, CELL_H * 0.32, 60, 0, Math.PI * 2);
+    x.fill();
+    x.fillStyle = '#4a2545';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.font = '500 28px "Playfair Display", serif';
+    x.fillText('Contoh ' + (i + 1), CELL_W / 2, CELL_H / 2);
+    return c;
   }
 
-  // ----- Gambar dekorasi -----
+  $('btnSample').addEventListener('click', () => {
+    const N = LAYOUTS[state.layout].shots;
+    shots = Array.from({ length: N }, (_, i) => ({ imgs: [makeSampleCell(i)] }));
+    finishSession();
+  });
+
+  // ----- Hasil -----
+  function finishSession() {
+    running = false;
+    if (!renderStrip()) return;
+    $('sessionPanel').classList.add('hidden');
+    $('resultPanel').classList.remove('hidden');
+    buildChips();
+  }
+
+  // ----- Gambar -----
   function heart(x, cx, cy, s, color) {
     x.fillStyle = color;
     x.beginPath();
@@ -482,7 +934,7 @@
 
     if (key === 'hati') {
       const pinks = ['#ff9fb8', '#ff6f9c', '#ffc2d4'];
-      [[P * 0.5, HDR + 30], [W - P * 0.5, HDR + 140], [P * 0.5, HDR + 320], [W - P * 0.5, HDR + 440]]
+      [[P * 0.5, HDR + 30], [W - P * 0.5, HDR + 140], [P * 0.5, H - FTR - 40], [W - P * 0.5, H - FTR - 140]]
         .forEach(([cx, cy], i) => heart(x, cx, cy, 16, pinks[i % 3]));
       [[40, H - 30], [W - 40, H - 30]].forEach(([cx, cy]) => sparkle(x, cx, cy, 8, '#fff3b0'));
       heart(x, W / 2, H - 28, 18, '#ff9fb8');
@@ -491,8 +943,7 @@
     if (key === 'bunga') {
       [[P * 0.6, HDR - 10], [W - P * 0.6, HDR - 10], [P * 0.6, H - FTR + 16], [W - P * 0.6, H - FTR + 16]]
         .forEach(([cx, cy]) => flower(x, cx, cy, 12, '#ffffff', '#ff8fb1'));
-      [[W / 2, H - 22]].forEach(([cx, cy]) => flower(x, cx, cy, 10, '#ffc2d4', '#ffffff'));
-      // Tepi bergelombang di atas dan bawah
+      flower(x, W / 2, H - 22, 10, '#ffc2d4', '#ffffff');
       x.fillStyle = '#ffffff';
       for (let i = 0; i < W; i += 26) {
         x.beginPath(); x.arc(i + 13, HDR - 2, 8, 0, Math.PI * 2); x.fill();
@@ -500,18 +951,11 @@
     }
 
     if (key === 'biru') {
-      // Pola berlian tipis
       x.strokeStyle = 'rgba(255,255,255,0.45)';
       x.lineWidth = 2;
       for (let d = -H; d < W + H; d += 28) {
-        x.beginPath();
-        x.moveTo(d, 0);
-        x.lineTo(d + H, H);
-        x.stroke();
-        x.beginPath();
-        x.moveTo(d, H);
-        x.lineTo(d + H, 0);
-        x.stroke();
+        x.beginPath(); x.moveTo(d, 0); x.lineTo(d + H, H); x.stroke();
+        x.beginPath(); x.moveTo(d, H); x.lineTo(d + H, 0); x.stroke();
       }
       [[P * 0.6, HDR - 14], [W - P * 0.6, HDR - 14], [W / 2, H - 24]]
         .forEach(([cx, cy]) => sparkle(x, cx, cy, 10, '#ffffff'));
@@ -535,10 +979,10 @@
     x.textAlign = 'center';
     x.textBaseline = 'middle';
     if (key === 'struk') {
-      x.font = '700 30px "Bricolage Grotesque", serif';
+      x.font = '700 30px "Playfair Display", serif';
       x.fillText('♥  ' + st.title + '  ♥', W / 2, HDR / 2 - 6);
     } else {
-      x.font = '700 28px "Bricolage Grotesque", sans-serif';
+      x.font = '700 28px "Playfair Display", serif';
       x.fillText(st.title, W / 2, HDR / 2);
     }
   }
@@ -551,11 +995,10 @@
     x.textBaseline = 'middle';
 
     if (key === 'struk') {
-      x.font = '600 16px "DM Sans", sans-serif';
+      x.font = '600 16px "Nunito", sans-serif';
       x.fillText('THANK YOU ♡', W / 2, H - FTR + 26);
-      x.font = '14px "DM Sans", sans-serif';
+      x.font = '14px "Nunito", sans-serif';
       x.fillText(date, W / 2, H - FTR + 46);
-      // Barcode sederhana di pojok kiri bawah
       let bx = P;
       const by = H - 20;
       for (let i = 0; i < 36; i++) {
@@ -566,69 +1009,1305 @@
       return;
     }
 
-    x.font = '16px "DM Sans", sans-serif';
+    x.font = '16px "Nunito", sans-serif';
     x.fillText(date, W / 2, H - FTR / 2);
   }
 
-  function drawPhoto(x, img, px, py, key) {
-    const st = STYLES[key];
+  function drawPhoto(x, img, px, py, frameKey, filterKey) {
+    const st = STYLES[frameKey];
+    const useRound = st.radius && x.roundRect;
     x.save();
     x.beginPath();
-    if (st.radius && x.roundRect) {
-      x.roundRect(px, py, CELL_W, CELL_H, st.radius);
-    } else {
-      x.rect(px, py, CELL_W, CELL_H);
-    }
+    if (useRound) x.roundRect(px, py, CELL_W, CELL_H, st.radius);
+    else x.rect(px, py, CELL_W, CELL_H);
     x.clip();
+    x.filter = FILTERS[filterKey].f;
     x.drawImage(img, px, py, CELL_W, CELL_H);
     x.restore();
 
     x.strokeStyle = st.stroke;
-    x.lineWidth = key === 'struk' ? 3 : 5;
+    x.lineWidth = frameKey === 'struk' ? 3 : 5;
     x.beginPath();
-    if (st.radius && x.roundRect) {
-      x.roundRect(px, py, CELL_W, CELL_H, st.radius);
-    } else {
-      x.rect(px, py, CELL_W, CELL_H);
-    }
+    if (useRound) x.roundRect(px, py, CELL_W, CELL_H, st.radius);
+    else x.rect(px, py, CELL_W, CELL_H);
     x.stroke();
   }
 
-  function renderStrip() {
-    const W = CELL_W * 2 + P * 3;
-    const H = HDR + SHOTS * (CELL_H + P) + FTR;
-    const c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
+  function drawCell(x, shot, px, py, frameKey, filterKey) {
+    shot.imgs.forEach((img, j) => {
+      drawPhoto(x, img, px + j * (CELL_W + INNER), py, frameKey, filterKey);
+    });
+  }
+
+  // ----- Frame biru -----
+  function drawCover(x, src, dx, dy, dw, dh) {
+    const s = Math.max(dw / src.width, dh / src.height);
+    const sw = dw / s, sh = dh / s;
+    x.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, dx, dy, dw, dh);
+  }
+
+  function diamond(x, cx, cy, s, color) {
+    x.fillStyle = color;
+    x.beginPath();
+    x.moveTo(cx, cy - s);
+    x.lineTo(cx + s, cy);
+    x.lineTo(cx, cy + s);
+    x.lineTo(cx - s, cy);
+    x.closePath();
+    x.fill();
+  }
+
+  // Karakter original (bukan milik pihak lain): bulat, mata kecil, pipi merah muda
+  function blob(x, cx, cy, r, color) {
+    const ink = '#2d3a3a';
+    x.fillStyle = color;
+    x.strokeStyle = ink;
+    x.lineWidth = 5;
+    x.beginPath();
+    x.arc(cx, cy, r, 0, Math.PI * 2);
+    x.fill();
+    x.stroke();
+
+    x.fillStyle = ink;
+    x.beginPath();
+    x.ellipse(cx - r * 0.3, cy - r * 0.05, r * 0.08, r * 0.13, 0, 0, Math.PI * 2);
+    x.ellipse(cx + r * 0.3, cy - r * 0.05, r * 0.08, r * 0.13, 0, 0, Math.PI * 2);
+    x.fill();
+
+    x.fillStyle = 'rgba(255, 140, 170, 0.6)';
+    x.beginPath();
+    x.arc(cx - r * 0.55, cy + r * 0.2, r * 0.16, 0, Math.PI * 2);
+    x.arc(cx + r * 0.55, cy + r * 0.2, r * 0.16, 0, Math.PI * 2);
+    x.fill();
+
+    x.strokeStyle = ink;
+    x.lineWidth = 3;
+    x.beginPath();
+    x.arc(cx, cy + r * 0.18, r * 0.1, Math.PI * 0.1, Math.PI * 0.9);
+    x.stroke();
+  }
+
+  // Frame tiket: badan merah tua, lekukan di sudut, garis tepi krem, tiga slot foto, barcode, tanggal
+  function renderTiketStrip() {
+    const { W, H, slotW, slotH, slotY } = TIKET;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W, H);
     const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+    const CREAM = '#f3e3c3';
+    const RED = '#4a0a0e';
 
-    drawBackdrop(x, W, H, selectedStyle);
-    drawHeader(x, W, selectedStyle);
+    // Badan tiket
+    x.fillStyle = RED;
+    x.fillRect(0, 0, W, H);
 
-    shots.forEach((s, i) => {
-      const y = HDR + i * (CELL_H + P);
-      drawPhoto(x, s.mine, P, y, selectedStyle);
-      drawPhoto(x, s.theirs, P * 2 + CELL_W, y, selectedStyle);
+    // Garis tepi krem di dalam
+    x.strokeStyle = CREAM;
+    x.globalAlpha = 0.85;
+    x.lineWidth = 3;
+    x.strokeRect(30, 30, W - 60, H - 60);
+    x.globalAlpha = 1;
+
+    // Judul
+    x.fillStyle = CREAM;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.font = 'italic 600 92px "Playfair Display", Georgia, serif';
+    x.fillText('Photobooth', W / 2, 150);
+
+    // Tiga slot foto
+    const sx = (W - slotW) / 2;
+    slotY.forEach((y, i) => {
+      x.save();
+      x.beginPath();
+      x.rect(sx, y, slotW, slotH);
+      x.clip();
+      x.fillStyle = '#1d1112';
+      x.fillRect(sx, y, slotW, slotH);
+      const s = items[i];
+      if (s) {
+        x.filter = filter;
+        const parts = s.imgs.length;
+        s.imgs.forEach((img, j) => {
+          drawCover(x, img, sx + (j * slotW) / parts, y, slotW / parts, slotH);
+        });
+        x.filter = 'none';
+      }
+      x.restore();
+
+      x.strokeStyle = CREAM;
+      x.lineWidth = 2;
+      x.strokeRect(sx, y, slotW, slotH);
     });
 
-    drawFooter(x, W, H, selectedStyle);
+    // Barcode
+    x.fillStyle = CREAM;
+    const bx0 = (W - 300) / 2;
+    let bx = bx0;
+    for (let i = 0; bx < bx0 + 300; i++) {
+      const w = ((i * 7) % 3) + 1;
+      if (i % 3 !== 1) x.fillRect(bx, 1362, w, 56);
+      bx += w + ((i * 5) % 3) + 1;
+    }
+
+    // Tanggal
+    const date = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    x.font = 'italic 26px "Playfair Display", Georgia, serif';
+    x.fillText(date, W / 2, 1448);
+
+    // Lekukan di empat sudut tiket dibuat transparan
+    x.globalCompositeOperation = 'destination-out';
+    [[0, 0], [W, 0], [0, H], [W, H]].forEach(([cx, cy]) => {
+      x.beginPath();
+      x.arc(cx, cy, 34, 0, Math.PI * 2);
+      x.fill();
+    });
+    x.globalCompositeOperation = 'source-over';
 
     const url = c.toDataURL('image/png');
     $('resultImg').src = url;
     $('dl').href = url;
-    $('dl').download = `photostrip-${selectedStyle}.png`;
+    $('dl').download = 'photostrip-tiket.png';
+    return true;
+  }
+
+  // ----- Frame kartu pos -----
+  function drawArcText(x, text, cx, cy, r, centerAngle, bottom) {
+    const chars = text.split('');
+    const step = 0.2;
+    const mid = (chars.length - 1) / 2;
+    chars.forEach((ch, i) => {
+      const a = bottom
+        ? centerAngle - (i - mid) * step
+        : centerAngle + (i - mid) * step;
+      x.save();
+      x.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+      x.rotate(bottom ? a - Math.PI / 2 : a + Math.PI / 2);
+      x.fillText(ch, 0, 0);
+      x.restore();
+    });
+  }
+
+  function drawPostmark(x, cx, cy) {
+    const ink = '#2b3f66';
+    x.strokeStyle = ink;
+    x.fillStyle = ink;
+
+    // Tepi bergerigi: titik kecil di sekeliling lingkaran
+    for (let k = 0; k < 64; k++) {
+      const a = (Math.PI * 2 * k) / 64;
+      x.beginPath();
+      x.arc(cx + Math.cos(a) * 106, cy + Math.sin(a) * 106, 2.2, 0, Math.PI * 2);
+      x.fill();
+    }
+
+    x.lineWidth = 4;
+    x.beginPath(); x.arc(cx, cy, 98, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = 2;
+    x.beginPath(); x.arc(cx, cy, 88, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = 3;
+    x.beginPath(); x.arc(cx, cy, 58, 0, Math.PI * 2); x.stroke();
+
+    // Teks melengkung dan bintang kecil
+    x.font = '700 17px "Nunito", sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    drawArcText(x, 'A DAY TO', cx, cy, 74, -Math.PI / 2, false);
+    drawArcText(x, 'REMEMBER', cx, cy, 74, Math.PI / 2, true);
+    x.font = '16px sans-serif';
+    x.fillText('★', cx - 78, cy);
+    x.fillText('★', cx + 78, cy);
+  }
+
+  function drawPosBorder(x, W, H, border) {
+    const colors = ['#c8423b', '#f3e6cc', '#2b4a7a', '#f3e6cc'];
+    x.save();
+    x.beginPath();
+    x.rect(0, 0, W, H);
+    x.rect(border, border, W - border * 2, H - border * 2);
+    x.clip('evenodd');
+    // Garis diagonal merah-biru seperti tepi amplop udara
+    let j = 0;
+    for (let k = -H; k < W + H; k += 28, j++) {
+      x.fillStyle = colors[j % colors.length];
+      x.beginPath();
+      x.moveTo(k, 0);
+      x.lineTo(k + 28, 0);
+      x.lineTo(k + 28 + H, H);
+      x.lineTo(k + H, H);
+      x.closePath();
+      x.fill();
+    }
+    x.restore();
+  }
+
+  function renderPosStrip() {
+    const { W, H, border, slotX, slotW, slotH, slotY, frameX, frameW, footY } = POS;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W, H);
+    const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+    const KRAFT = '#efe3c7';
+    const NAVY = '#1f3b66';
+    const RED = '#c8423b';
+
+    // Tepi bergaris lalu isi kertas kraft
+    drawPosBorder(x, W, H, border);
+    x.fillStyle = KRAFT;
+    x.fillRect(border, border, W - border * 2, H - border * 2);
+
+    // Tiga foto di dalam bingkai krem
+    slotY.forEach((y, i) => {
+      x.fillStyle = '#fbf6ea';
+      x.fillRect(slotX - 12, y - 12, slotW + 24, slotH + 24);
+      const s = items[i];
+      if (s) {
+        x.save();
+        x.beginPath();
+        x.rect(slotX, y, slotW, slotH);
+        x.clip();
+        x.filter = filter;
+        const parts = s.imgs.length;
+        s.imgs.forEach((img, j) => {
+          drawCover(x, img, slotX + (j * slotW) / parts, y, slotW / parts, slotH);
+        });
+        x.restore();
+      }
+    });
+
+    // Garis perforasi di antara bingkai
+    x.fillStyle = '#7a6a4e';
+    const perfY = [slotY[0] + slotH + 20, slotY[1] + slotH + 20, slotY[2] + slotH + 12];
+    perfY.forEach(py => {
+      for (let px = frameX + 6; px <= frameX + frameW - 6; px += 10) {
+        x.beginPath();
+        x.arc(px, py, 2.6, 0, Math.PI * 2);
+        x.fill();
+      }
+    });
+
+    // Tulisan
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillStyle = NAVY;
+    x.font = '700 78px "Playfair Display", Georgia, serif';
+    x.fillText('Memories', W / 2, 1158);
+    x.fillStyle = RED;
+    x.font = 'italic 500 58px "Playfair Display", Georgia, serif';
+    x.fillText('to cherish', 308, 1230);
+
+    // Garis gelombang seperti cap pos
+    x.strokeStyle = 'rgba(43, 63, 102, 0.7)';
+    x.lineWidth = 2.5;
+    [1268, 1290, 1312].forEach(wy => {
+      x.beginPath();
+      for (let xx = 232; xx <= 520; xx += 4) {
+        const yy = wy + Math.sin((xx - 232) / 12) * 5;
+        if (xx === 232) x.moveTo(xx, yy); else x.lineTo(xx, yy);
+      }
+      x.stroke();
+    });
+
+    // Cap pos
+    drawPostmark(x, 116, 1346);
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = 'photostrip-pos.png';
+    return true;
+  }
+
+  // ----- Frame denim -----
+  const DENIM = { W: 560, H: 1680 };
+  // Posisi dan kemiringan tiga bingkai foto
+  const DENIM_SLOTS = [
+    { x: 64, y: 78, w: 433, h: 301, rot: 0 },
+    { x: 93, y: 498, w: 383, h: 362, rot: -0.07 },
+    { x: 64, y: 977, w: 441, h: 362, rot: 0 }
+  ];
+
+  function starburst(x, cx, cy, R, r, n, color) {
+    x.fillStyle = color;
+    x.beginPath();
+    for (let i = 0; i < n * 2; i++) {
+      const rad = i % 2 ? r : R;
+      const a = (Math.PI * i) / n;
+      x.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+    }
+    x.closePath();
+    x.fill();
+  }
+
+  function denimBow(x, cx, cy, rot, color) {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.fillStyle = color;
+    x.beginPath();
+    x.moveTo(0, 0); x.lineTo(-46, -28); x.lineTo(-46, 28); x.closePath();
+    x.moveTo(0, 0); x.lineTo(46, -28); x.lineTo(46, 28); x.closePath();
+    x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.55)';
+    x.lineWidth = 2;
+    for (let k = -40; k <= 40; k += 10) {
+      x.beginPath(); x.moveTo(k, -26); x.lineTo(k, 26); x.stroke();
+    }
+    x.fillStyle = '#f9b8d4';
+    x.beginPath(); x.arc(0, 0, 9, 0, Math.PI * 2); x.fill();
+    x.restore();
+  }
+
+  function denimText(x, text, cx, cy, size) {
+    x.font = `italic 700 ${size}px "Playfair Display", Georgia, serif`;
+    x.lineJoin = 'round';
+    x.lineWidth = Math.max(5, size * 0.09);
+    x.strokeStyle = '#1d3557';
+    x.strokeText(text, cx, cy);
+    x.fillStyle = '#ffb3d9';
+    x.fillText(text, cx, cy);
+  }
+
+  function renderDenimStrip() {
+    const { W, H } = DENIM;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W, H);
+    const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+
+    // Kain jeans: biru dasar dengan tekstur diagonal halus
+    x.fillStyle = '#3f72ab';
+    x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(255,255,255,0.07)';
+    x.lineWidth = 2;
+    for (let k = -H; k < W + H; k += 7) {
+      x.beginPath(); x.moveTo(k, 0); x.lineTo(k + H, H); x.stroke();
+    }
+
+    // Jahitan putih di sisi kiri dan kanan
+    x.strokeStyle = 'rgba(255,255,255,0.85)';
+    x.lineWidth = 2.5;
+    x.setLineDash([10, 8]);
+    [34, 528].forEach(lx => {
+      x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, H); x.stroke();
+    });
+    x.setLineDash([]);
+
+    // Tiga bingkai foto dengan panel denim di sekelilingnya
+    DENIM_SLOTS.forEach((s, i) => {
+      const cx = s.x + s.w / 2, cy = s.y + s.h / 2;
+      const pad = 30;
+      x.save();
+      x.translate(cx, cy);
+      x.rotate(s.rot);
+
+      x.fillStyle = '#2f619a';
+      x.beginPath();
+      x.roundRect(-s.w / 2 - pad, -s.h / 2 - pad, s.w + pad * 2, s.h + pad * 2, 26);
+      x.fill();
+      x.strokeStyle = 'rgba(255,255,255,0.8)';
+      x.lineWidth = 2;
+      x.setLineDash([8, 6]);
+      x.beginPath();
+      x.roundRect(-s.w / 2 - pad + 10, -s.h / 2 - pad + 10, s.w + pad * 2 - 20, s.h + pad * 2 - 20, 18);
+      x.stroke();
+      x.setLineDash([]);
+
+      x.fillStyle = '#ffffff';
+      x.fillRect(-s.w / 2 - 6, -s.h / 2 - 6, s.w + 12, s.h + 12);
+
+      const sh = items[i];
+      x.fillStyle = '#dfe9f3';
+      x.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+      if (sh) {
+        x.save();
+        x.beginPath();
+        x.rect(-s.w / 2, -s.h / 2, s.w, s.h);
+        x.clip();
+        x.filter = filter;
+        const parts = sh.imgs.length;
+        sh.imgs.forEach((img, j) => {
+          drawCover(x, img, -s.w / 2 + (j * s.w) / parts, -s.h / 2, s.w / parts, s.h);
+        });
+        x.restore();
+      }
+      x.restore();
+    });
+
+    // Permata dan stiker
+    heart(x, 192, 50, 24, '#e0344f');
+    sparkle(x, 470, 30, 42, '#ffd84a');
+    sparkle(x, 410, 20, 22, '#ffd84a');
+    sparkle(x, 385, 409, 14, '#33c3d6');
+    diamond(x, 71, 458, 22, '#33c3d6');
+    diamond(x, 285, 457, 22, '#ff6fa3');
+    starburst(x, 480, 502, 58, 30, 12, '#ffffff');
+    starburst(x, 480, 502, 50, 25, 12, '#1d3557');
+    diamond(x, 43, 617, 18, '#e84a9c');
+    heart(x, 78, 688, 26, '#ffb3cf');
+    heart(x, 93, 840, 124, '#ffffff');
+    heart(x, 93, 840, 106, '#ff8fc0');
+    heart(x, 36, 870, 24, '#7cc46a');
+    diamond(x, 400, 888, 20, '#4fd17c');
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.arc(342, 958, 22, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#ff7eb3';
+    x.beginPath(); x.arc(342, 958, 17, 0, Math.PI * 2); x.fill();
+
+    // Stiker angka kuning
+    [[501, 767, '13'], [490, 873, '01'], [511, 987, '09']].forEach(([sx, sy, n]) => {
+      x.save();
+      x.translate(sx, sy);
+      x.rotate((sy % 7) * 0.015 - 0.04);
+      x.fillStyle = '#ffd84a';
+      x.fillRect(-22, -20, 44, 40);
+      x.fillStyle = '#1d3557';
+      x.font = '700 22px "Nunito", sans-serif';
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.fillText(n, 0, 2);
+      x.restore();
+    });
+
+    // Pita pink di sisi kiri
+    denimBow(x, 57, 1008, 0.5, '#f7a8c8');
+    denimBow(x, 50, 1121, -0.45, '#f7a8c8');
+
+    // Hati besar di pojok kanan bawah
+    heart(x, 455, 1330, 90, '#ff9ccb');
+    heart(x, 455, 1330, 64, '#3f72ab');
+
+    // Teks
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    denimText(x, 'Our Day', 280, 1330, 64);
+    denimText(x, 'Sweetheart!', 280, 1440, 86);
+
+    // Kotak hashtag
+    x.fillStyle = 'rgba(29, 53, 87, 0.85)';
+    x.fillRect(160, 1545, 240, 48);
+    x.fillStyle = '#ffffff';
+    x.font = '600 24px "Nunito", sans-serif';
+    x.fillText('#PhotoDay', 280, 1570);
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = 'photostrip-denim.png';
+    return true;
+  }
+
+  // ----- Frame denim versi 2 -----
+  const DENIM2 = { W: 560, H: 1680 };
+  // Tiga bingkai: atas lurus, tengah miring dengan tepi bergerigi, bawah bergerigi
+  const DENIM2_SLOTS = [
+    { cx: 280, cy: 228, w: 433, h: 301, rot: 0, pad: 28, notch: false },
+    { cx: 288, cy: 674, w: 390, h: 355, rot: 0.12, pad: 40, notch: true },
+    { cx: 280, cy: 1168, w: 419, h: 362, rot: 0, pad: 34, notch: true }
+  ];
+
+  // Satu sisi bergerigi: garis zig-zag dari ya ke yb di sumbu xs
+  function zigEdge(x, xs, ya, yb, d) {
+    const step = yb > ya ? 16 : -16;
+    for (let yy = ya; yb > ya ? yy <= yb : yy >= yb; yy += step) {
+      x.lineTo(xs + d * 9, yy);
+      x.lineTo(xs, yy + step / 2);
+    }
+    x.lineTo(xs, yb);
+  }
+
+  function denimPanel2(x, s) {
+    const W2 = s.w + s.pad * 2, H2 = s.h + s.pad * 2;
+    const L = -W2 / 2, R = W2 / 2, T = -H2 / 2, B = H2 / 2;
+    x.beginPath();
+    x.moveTo(L, T);
+    x.lineTo(R, T);
+    if (s.notch) zigEdge(x, R, T, B, 1); else x.lineTo(R, B);
+    x.lineTo(L, B);
+    if (s.notch) zigEdge(x, L, B, T, -1); else x.lineTo(L, T);
+    x.closePath();
+    x.fillStyle = '#2f64a0';
+    x.fill();
+
+    // Tekstur denim di dalam panel
+    x.save();
+    x.clip();
+    x.strokeStyle = 'rgba(255,255,255,0.08)';
+    x.lineWidth = 2;
+    for (let k = -H2; k < W2 + H2; k += 7) {
+      x.beginPath(); x.moveTo(L + k, T); x.lineTo(L + k + H2, B); x.stroke();
+    }
+    x.restore();
+
+    // Jahitan putih putus-putus
+    x.strokeStyle = 'rgba(255,255,255,0.8)';
+    x.lineWidth = 2;
+    x.setLineDash([8, 6]);
+    x.strokeRect(L + 12, T + 12, W2 - 24, H2 - 24);
+    x.setLineDash([]);
+  }
+
+  function denimSlot2(x, s, sh, filter) {
+    x.save();
+    x.translate(s.cx, s.cy);
+    x.rotate(s.rot);
+    denimPanel2(x, s);
+
+    // Bingkai foto putih
+    x.fillStyle = '#ffffff';
+    x.fillRect(-s.w / 2 - 6, -s.h / 2 - 6, s.w + 12, s.h + 12);
+    x.fillStyle = '#dfe9f3';
+    x.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+
+    if (sh) {
+      x.save();
+      x.beginPath();
+      x.rect(-s.w / 2, -s.h / 2, s.w, s.h);
+      x.clip();
+      x.filter = filter;
+      const parts = sh.imgs.length;
+      sh.imgs.forEach((img, j) => {
+        drawCover(x, img, -s.w / 2 + (j * s.w) / parts, -s.h / 2, s.w / parts, s.h);
+      });
+      x.restore();
+    }
+    x.restore();
+  }
+
+  // Permata dengan kilau putih kecil di sudut kiri atas
+  function gem2(x, cx, cy, r, color, shape) {
+    x.fillStyle = color;
+    x.strokeStyle = 'rgba(255,255,255,0.9)';
+    x.lineWidth = 2;
+    if (shape === 'round') {
+      x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); x.stroke();
+    } else {
+      x.save();
+      x.translate(cx, cy);
+      if (shape === 'square') x.rotate(Math.PI / 4);
+      x.beginPath();
+      x.rect(-r * 0.75, -r * 0.75, r * 1.5, r * 1.5);
+      x.fill(); x.stroke();
+      x.restore();
+    }
+    x.fillStyle = 'rgba(255,255,255,0.85)';
+    x.beginPath();
+    x.ellipse(cx - r * 0.35, cy - r * 0.4, r * 0.2, r * 0.12, -0.6, 0, Math.PI * 2);
+    x.fill();
+  }
+
+  // Stiker bulat bertanda simbol
+  function roundSticker2(x, cx, cy, r, color, symbol) {
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.arc(cx, cy, r + 4, 0, Math.PI * 2); x.fill();
+    x.fillStyle = color;
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#1d2f5a';
+    x.font = `700 ${Math.round(r * 1.1)}px sans-serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText(symbol, cx, cy + 1);
+  }
+
+  // Stiker angka kuning seperti label tiket
+  function tag2(x, cx, cy, w, h, rot, label) {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.fillStyle = '#ffe14d';
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = 4;
+    x.fillRect(-w / 2, -h / 2, w, h);
+    x.strokeRect(-w / 2, -h / 2, w, h);
+    x.fillStyle = '#1d2f5a';
+    x.font = `600 ${Math.round(h * 0.55)}px "Nunito", sans-serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText(label, 0, 2);
+    x.restore();
+  }
+
+  // Pita pink bergaris kotak seperti gingham
+  function gingham2(x, cx, cy, rot) {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.fillStyle = '#f7a8c8';
+    x.beginPath();
+    x.moveTo(0, 0); x.lineTo(-54, -30); x.lineTo(-54, 30); x.closePath();
+    x.moveTo(0, 0); x.lineTo(54, -30); x.lineTo(54, 30); x.closePath();
+    x.fill();
+    x.strokeStyle = 'rgba(255,255,255,0.7)';
+    x.lineWidth = 3;
+    for (let k = -50; k <= 50; k += 12) {
+      x.beginPath(); x.moveTo(k, -28); x.lineTo(k, 28); x.stroke();
+    }
+    for (let k = -24; k <= 24; k += 12) {
+      x.beginPath(); x.moveTo(-54, k); x.lineTo(54, k); x.stroke();
+    }
+    x.fillStyle = '#f7a8c8';
+    x.beginPath(); x.arc(0, 0, 11, 0, Math.PI * 2); x.fill();
+    x.restore();
+  }
+
+  // Teks pink dengan garis tepi navy dan putih
+  function stickerText2(x, text, cx, cy, size) {
+    x.font = `italic 700 ${size}px "Playfair Display", Georgia, serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.lineJoin = 'round';
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = size * 0.2;
+    x.strokeText(text, cx, cy);
+    x.strokeStyle = '#1d2f5a';
+    x.lineWidth = size * 0.1;
+    x.strokeText(text, cx, cy);
+    x.fillStyle = '#ffb3d9';
+    x.fillText(text, cx, cy);
+  }
+
+  function renderDenimStrip2() {
+    const { W, H } = DENIM2;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W, H);
+    const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+
+    // Kain jeans dasar
+    x.fillStyle = '#3f74ae';
+    x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(255,255,255,0.07)';
+    x.lineWidth = 2;
+    for (let k = -H; k < W + H; k += 7) {
+      x.beginPath(); x.moveTo(k, 0); x.lineTo(k + H, H); x.stroke();
+    }
+
+    // Jahitan vertikal putih di kiri dan kanan
+    x.strokeStyle = 'rgba(255,255,255,0.9)';
+    x.lineWidth = 2.5;
+    x.setLineDash([10, 8]);
+    [35, 527].forEach(lx => {
+      x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, H); x.stroke();
+    });
+    x.setLineDash([]);
+
+    // Tiga bingkai foto
+    DENIM2_SLOTS.forEach((s, i) => denimSlot2(x, s, items[i], filter));
+
+    // Stiker bulat di sisi kiri atas
+    roundSticker2(x, 35, 135, 30, '#f68bb8', '♥');
+    roundSticker2(x, 35, 220, 30, '#ffd84a', '★');
+    roundSticker2(x, 35, 298, 30, '#8fd3f0', '✿');
+
+    // Hati merah, bintang kuning, dan bintang biru di bagian atas
+    heart(x, 199, 57, 55, '#e0344f');
+    sparkle(x, 483, 57, 48, '#ffd84a');
+    sparkle(x, 403, 34, 22, '#ffd84a');
+    sparkle(x, 390, 398, 16, '#5bc8e8');
+
+    // Permata di sekitar bingkai tengah
+    gem2(x, 71, 455, 30, '#4fd1e6', 'round');
+    gem2(x, 285, 455, 30, '#ff6fa3', 'diamond');
+    starburst(x, 470, 502, 82, 44, 14, '#ffffff');
+    starburst(x, 470, 502, 70, 36, 14, '#1d2f5a');
+    gem2(x, 43, 614, 30, '#e9459a', 'square');
+    heart(x, 81, 683, 44, '#ff9fc4');
+    gem2(x, 342, 958, 28, '#ff7eb3', 'round');
+
+    // Hati besar dengan garis putih di sisi kiri bawah bingkai tengah
+    heart(x, 94, 840, 150, '#ffffff');
+    heart(x, 94, 840, 132, '#ff8fc0');
+    gem2(x, 99, 866, 16, '#38c8e8', 'diamond');
+    heart(x, 37, 870, 52, '#6fbf5a');
+    gem2(x, 398, 883, 26, '#5cc96a', 'diamond');
+
+    // Stiker angka kuning
+    tag2(x, 501, 768, 62, 60, -0.07, '13');
+    tag2(x, 490, 873, 62, 54, 0.05, '01');
+    tag2(x, 511, 987, 74, 56, -0.04, '09');
+
+    // Pita pink di sisi kiri bawah
+    gingham2(x, 71, 989, 0.55);
+    gingham2(x, 50, 1121, -0.5);
+
+    // Hati besar dengan garis tepi pink di pojok kanan bawah
+    heart(x, 460, 1334, 148, '#ff8fc0');
+    heart(x, 460, 1334, 126, '#ffffff');
+    heart(x, 460, 1334, 104, '#3f74ae');
+
+    // Teks utama
+    stickerText2(x, 'Our Day', 190, 1340, 72);
+    stickerText2(x, 'Sweetheart!', 276, 1448, 92);
+
+    // Kotak hashtag navy dengan garis putih putus-putus
+    x.fillStyle = '#1d2f5a';
+    x.fillRect(57, 1289, 156, 57);
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = 2;
+    x.setLineDash([6, 4]);
+    x.strokeRect(61, 1293, 148, 49);
+    x.setLineDash([]);
+    x.fillStyle = '#ffffff';
+    x.font = '600 24px "Nunito", sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText('#PhotoDay', 135, 1318);
+
+    // Titik-titik kilau kecil di sekitar teks
+    x.fillStyle = '#ffffff';
+    [[150, 1372], [300, 1376], [420, 1380], [230, 1500], [470, 1420], [90, 1440]].forEach(([px, py]) => {
+      x.beginPath(); x.arc(px, py, 4, 0, Math.PI * 2); x.fill();
+    });
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = 'photostrip-denim.png';
+    return true;
+  }
+
+  // ----- Frame denim versi 3: elemen sedikit, hanya di area denim kosong -----
+  function renderDenimStrip3() {
+    const { W, H } = DENIM2;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W, H);
+    const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+
+    // Kain jeans dasar
+    x.fillStyle = '#3f74ae';
+    x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(255,255,255,0.07)';
+    x.lineWidth = 2;
+    for (let k = -H; k < W + H; k += 7) {
+      x.beginPath(); x.moveTo(k, 0); x.lineTo(k + H, H); x.stroke();
+    }
+
+    // Jahitan vertikal putih di kiri dan kanan
+    x.strokeStyle = 'rgba(255,255,255,0.9)';
+    x.lineWidth = 2.5;
+    x.setLineDash([10, 8]);
+    [35, 527].forEach(lx => {
+      x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, H); x.stroke();
+    });
+    x.setLineDash([]);
+
+    // Tiga bingkai foto (foto tidak pernah tertutup stiker)
+    DENIM2_SLOTS.forEach((s, i) => denimSlot2(x, s, items[i], filter));
+
+    // Stiker dengan bayangan halus
+    x.save();
+    x.shadowColor = 'rgba(20, 30, 50, 0.35)';
+    x.shadowBlur = 8;
+    x.shadowOffsetY = 3;
+
+    // Bagian atas: hati merah dan dua kilau kuning
+    heart(x, 280, 30, 34, '#e0344f');
+    sparkle(x, 512, 30, 28, '#ffd84a');
+
+    // Sisi kiri: dua stiker bulat
+    roundSticker2(x, 24, 150, 20, '#f68bb8', '♥');
+    roundSticker2(x, 24, 300, 20, '#ffd84a', '★');
+
+    // Celah di antara bingkai atas dan tengah
+    gem2(x, 140, 428, 16, '#4fd1e6', 'round');
+    sparkle(x, 420, 425, 12, '#5bc8e8');
+
+    // Sisi kanan: bintang navy dan dua label angka
+    starburst(x, 534, 330, 30, 16, 12, '#ffffff');
+    starburst(x, 534, 330, 26, 13, 12, '#1d2f5a');
+    tag2(x, 534, 640, 48, 44, -0.06, '13');
+    tag2(x, 534, 760, 48, 44, 0.05, '01');
+
+    // Sisi kiri bawah: pita pink kecil
+    x.save();
+    x.translate(36, 1070);
+    x.scale(0.55, 0.55);
+    gingham2(x, 0, 0, 0.5);
+    x.restore();
+    x.save();
+    x.translate(36, 1150);
+    x.scale(0.55, 0.55);
+    gingham2(x, 0, 0, -0.45);
+    x.restore();
+
+    // Pojok kanan bawah: hati besar
+    heart(x, 470, 1565, 96, '#ff8fc0');
+    heart(x, 470, 1565, 80, '#ffffff');
+    heart(x, 470, 1565, 64, '#3f74ae');
+    x.restore();
+
+    // Teks di bagian bawah
+    stickerText2(x, 'Our Day', 280, 1405, 64);
+    stickerText2(x, 'Sweetheart!', 270, 1488, 74);
+
+    // Kotak hashtag navy
+    x.fillStyle = '#1d2f5a';
+    x.fillRect(57, 1589, 156, 50);
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = 2;
+    x.setLineDash([6, 4]);
+    x.strokeRect(61, 1593, 148, 42);
+    x.setLineDash([]);
+    x.fillStyle = '#ffffff';
+    x.font = '600 24px "Nunito", sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText('#PhotoDay', 135, 1614);
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = 'photostrip-denim.png';
+    return true;
+  }
+
+  // ----- Frame denim berkualitas: tata letak desain awal, rendering lebih realistis -----
+  const DENIM4 = { W: 560, H: 1680 };
+  const DENIM4_SLOTS = [
+    { cx: 280.5, cy: 228.5, w: 433, h: 301, rot: 0, pad: 30, notch: false },
+    { cx: 284.5, cy: 679, w: 383, h: 362, rot: -0.07, pad: 34, notch: true },
+    { cx: 284.5, cy: 1158, w: 441, h: 362, rot: 0, pad: 34, notch: true }
+  ];
+
+  // Generator acak dengan seed, supaya tekstur sama setiap kali frame digambar ulang
+  function seededRandom(seed) {
+    return function () {
+      seed |= 0;
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Kain denim: gradasi vertikal, pola twill diagonal, dan serat halus
+  function denimFabric(x, W, H) {
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#5a8ec4');
+    g.addColorStop(1, '#34679f');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+    const img = x.getImageData(0, 0, W, H);
+    const d = img.data;
+    const rnd = seededRandom(7);
+    for (let y = 0; y < H; y++) {
+      for (let xx = 0; xx < W; xx++) {
+        const i = (y * W + xx) * 4;
+        const twill = (xx + y) % 6 < 2 ? 7 : -4;
+        const noise = (rnd() - 0.5) * 16;
+        d[i] += twill + noise;
+        d[i + 1] += twill + noise;
+        d[i + 2] += twill + noise * 0.6;
+      }
+    }
+    x.putImageData(img, 0, 0);
+  }
+
+  // Jahitan benang: garis putih putus-putus dengan bayangan tipis
+  function threadLine(x, x1, y1, x2, y2) {
+    x.save();
+    x.strokeStyle = 'rgba(10, 30, 60, 0.35)';
+    x.lineWidth = 3;
+    x.setLineDash([9, 6]);
+    x.beginPath(); x.moveTo(x1 + 1, y1 + 1); x.lineTo(x2 + 1, y2 + 1); x.stroke();
+    x.strokeStyle = '#f2efe6';
+    x.lineWidth = 2;
+    x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+    x.restore();
+  }
+
+  // Hati dengan kilau putih kecil
+  function glossHeart(x, cx, cy, s, color) {
+    heart(x, cx, cy, s, color);
+    x.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    x.beginPath();
+    x.ellipse(cx - s * 0.24, cy - s * 0.14, s * 0.13, s * 0.07, -0.5, 0, Math.PI * 2);
+    x.fill();
+  }
+
+  // Frame denim: kain, tiga panel, stiker, dan teks dengan tata letak desain awal
+  function renderDenimStrip4() {
+    const { W, H } = DENIM4;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W, H);
+    const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+
+    denimFabric(x, W, H);
+
+    // Jahitan vertikal di kiri dan kanan
+    threadLine(x, 34, 0, 34, H);
+    threadLine(x, 528, 0, 528, H);
+
+    // Tiga panel denim dengan bingkai foto putih
+    DENIM4_SLOTS.forEach((s, i) => {
+      x.save();
+      x.translate(s.cx, s.cy);
+      x.rotate(s.rot);
+      x.save();
+      x.shadowColor = 'rgba(8, 25, 55, 0.5)';
+      x.shadowBlur = 16;
+      x.shadowOffsetY = 6;
+      denimPanel2(x, { w: s.w, h: s.h, pad: s.pad, notch: s.notch });
+      x.restore();
+
+      x.save();
+      x.shadowColor = 'rgba(0, 0, 0, 0.25)';
+      x.shadowBlur = 6;
+      x.fillStyle = '#fbfaf6';
+      x.fillRect(-s.w / 2 - 6, -s.h / 2 - 6, s.w + 12, s.h + 12);
+      x.restore();
+
+      x.fillStyle = '#dfe9f3';
+      x.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+      const sh = items[i];
+      if (sh) {
+        x.save();
+        x.beginPath();
+        x.rect(-s.w / 2, -s.h / 2, s.w, s.h);
+        x.clip();
+        x.filter = filter;
+        const parts = sh.imgs.length;
+        sh.imgs.forEach((img, j) => {
+          drawCover(x, img, -s.w / 2 + (j * s.w) / parts, -s.h / 2, s.w / parts, s.h);
+        });
+        x.restore();
+      }
+      x.restore();
+    });
+
+    // Stiker dan permata, semuanya dengan bayangan yang sama
+    x.save();
+    x.shadowColor = 'rgba(8, 25, 55, 0.4)';
+    x.shadowBlur = 8;
+    x.shadowOffsetY = 3;
+    glossHeart(x, 192, 50, 26, '#e0344f');
+    sparkle(x, 470, 30, 42, '#ffd84a');
+    sparkle(x, 410, 20, 22, '#ffd84a');
+    sparkle(x, 385, 409, 14, '#5bc8e8');
+    gem2(x, 71, 458, 22, '#33c3d6', 'diamond');
+    gem2(x, 285, 457, 22, '#ff6fa3', 'diamond');
+    starburst(x, 480, 502, 60, 32, 12, '#ffffff');
+    starburst(x, 480, 502, 50, 26, 12, '#1d2f5a');
+    gem2(x, 43, 617, 18, '#e84a9c', 'square');
+    glossHeart(x, 78, 688, 26, '#ffb3cf');
+    glossHeart(x, 93, 840, 124, '#ffffff');
+    glossHeart(x, 93, 840, 106, '#ff8fc0');
+    glossHeart(x, 36, 870, 24, '#7cc46a');
+    gem2(x, 400, 888, 20, '#5cc96a', 'diamond');
+    gem2(x, 342, 958, 22, '#ff7eb3', 'round');
+    tag2(x, 501, 767, 62, 60, -0.07, '13');
+    tag2(x, 490, 873, 62, 54, 0.05, '01');
+    tag2(x, 511, 987, 74, 56, -0.04, '09');
+    x.restore();
+
+    // Pita pink bergaris kotak
+    gingham2(x, 57, 1008, 0.5);
+    gingham2(x, 50, 1121, -0.45);
+
+    // Hati besar di pojok kanan bawah
+    x.save();
+    x.shadowColor = 'rgba(8, 25, 55, 0.4)';
+    x.shadowBlur = 8;
+    x.shadowOffsetY = 3;
+    glossHeart(x, 455, 1330, 90, '#ff9ccb');
+    heart(x, 455, 1330, 64, '#3f74ae');
+    x.restore();
+
+    // Teks utama dan kotak hashtag
+    stickerText2(x, 'Our Day', 280, 1330, 64);
+    stickerText2(x, 'Sweetheart!', 280, 1440, 86);
+    x.fillStyle = 'rgba(29, 47, 90, 0.92)';
+    x.fillRect(160, 1545, 240, 48);
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = 2;
+    x.setLineDash([6, 4]);
+    x.strokeRect(164, 1549, 232, 40);
+    x.setLineDash([]);
+    x.fillStyle = '#ffffff';
+    x.font = '600 24px "Nunito", sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText('#PhotoDay', 280, 1570);
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = 'photostrip-denim.png';
+    return true;
+  }
+
+  // ----- Frame denim resolusi tinggi (2×): tata letak sama, detail lebih halus -----
+  const DENIM5_SCALE = 2;
+
+  // Bayangan yang ikut skala resolusi, supaya ukurannya sama dengan desain logis
+  function fx(x, color, blur, offY) {
+    x.shadowColor = color;
+    x.shadowBlur = blur * DENIM5_SCALE;
+    x.shadowOffsetX = 0;
+    x.shadowOffsetY = (offY || 0) * DENIM5_SCALE;
+  }
+
+  function noFx(x) {
+    x.shadowColor = 'rgba(0,0,0,0)';
+    x.shadowBlur = 0;
+    x.shadowOffsetY = 0;
+  }
+
+  // Kain denim pada resolusi penuh: gradasi, twill, benang lungsin, dan serat
+  function denimFabric5(x, W, H, S) {
+    const g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#5d92c8');
+    g.addColorStop(0.5, '#447ab2');
+    g.addColorStop(1, '#2f5f96');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+    const img = x.getImageData(0, 0, W, H);
+    const d = img.data;
+    const rnd = seededRandom(11);
+    for (let y = 0; y < H; y++) {
+      for (let xx = 0; xx < W; xx++) {
+        const i = (y * W + xx) * 4;
+        const twill = (xx + y) % (8 * S) < 3 * S ? 7 : -3;
+        const warp = 3 * Math.sin(xx / (4 * S));
+        const noise = (rnd() - 0.5) * 12;
+        const v = twill + warp + noise;
+        d[i] += v;
+        d[i + 1] += v;
+        d[i + 2] += v * 0.7;
+      }
+    }
+    x.putImageData(img, 0, 0);
+  }
+
+  // Teks pink dengan gradasi, garis putih, dan garis navy
+  function stickerText5(x, text, cx, cy, size) {
+    x.save();
+    x.font = `italic 700 ${size}px "Playfair Display", Georgia, serif`;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.lineJoin = 'round';
+    fx(x, 'rgba(8, 25, 55, 0.45)', 10, 4);
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = size * 0.2;
+    x.strokeText(text, cx, cy);
+    noFx(x);
+    x.strokeStyle = '#1d2f5a';
+    x.lineWidth = size * 0.08;
+    x.strokeText(text, cx, cy);
+    const g = x.createLinearGradient(0, cy - size * 0.5, 0, cy + size * 0.5);
+    g.addColorStop(0, '#ffd3ea');
+    g.addColorStop(1, '#ff7fb6');
+    x.fillStyle = g;
+    x.fillText(text, cx, cy);
+    x.restore();
+  }
+
+  function renderDenimStrip5() {
+    const { W, H } = DENIM4;
+    const S = DENIM5_SCALE;
+    const items = shots.slice(0, 3);
+    const c = makeCanvas(W * S, H * S);
+    const x = c.getContext('2d');
+    const filter = FILTERS[state.filter].f;
+
+    denimFabric5(x, W * S, H * S, S);
+    x.scale(S, S);
+
+    // Jahitan vertikal di kiri dan kanan
+    threadLine(x, 34, 0, 34, H);
+    threadLine(x, 528, 0, 528, H);
+
+    // Tiga panel denim dengan bingkai foto putih
+    DENIM4_SLOTS.forEach((s, i) => {
+      x.save();
+      x.translate(s.cx, s.cy);
+      x.rotate(s.rot);
+
+      fx(x, 'rgba(8, 25, 55, 0.5)', 16, 6);
+      denimPanel2(x, { w: s.w, h: s.h, pad: s.pad, notch: s.notch });
+      noFx(x);
+
+      // Cahaya tipis di tepi atas panel
+      x.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+      x.lineWidth = 1.5;
+      x.beginPath();
+      x.moveTo(-s.w / 2 - s.pad + 4, -s.h / 2 - s.pad + 2);
+      x.lineTo(s.w / 2 + s.pad - 4, -s.h / 2 - s.pad + 2);
+      x.stroke();
+
+      fx(x, 'rgba(0, 0, 0, 0.28)', 6, 2);
+      x.fillStyle = '#fbfaf6';
+      x.fillRect(-s.w / 2 - 6, -s.h / 2 - 6, s.w + 12, s.h + 12);
+      noFx(x);
+
+      x.fillStyle = '#dfe9f3';
+      x.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+      const sh = items[i];
+      if (sh) {
+        x.save();
+        x.beginPath();
+        x.rect(-s.w / 2, -s.h / 2, s.w, s.h);
+        x.clip();
+        x.filter = filter;
+        const parts = sh.imgs.length;
+        sh.imgs.forEach((img, j) => {
+          drawCover(x, img, -s.w / 2 + (j * s.w) / parts, -s.h / 2, s.w / parts, s.h);
+        });
+        x.restore();
+      }
+      x.restore();
+    });
+
+    // Stiker dan permata
+    x.save();
+    fx(x, 'rgba(8, 25, 55, 0.4)', 8, 3);
+    glossHeart(x, 192, 50, 26, '#e0344f');
+    sparkle(x, 470, 30, 42, '#ffd84a');
+    sparkle(x, 410, 20, 22, '#ffd84a');
+    sparkle(x, 385, 409, 14, '#5bc8e8');
+    gem2(x, 71, 458, 22, '#33c3d6', 'diamond');
+    gem2(x, 285, 457, 22, '#ff6fa3', 'diamond');
+    starburst(x, 480, 502, 60, 32, 12, '#ffffff');
+    starburst(x, 480, 502, 50, 26, 12, '#1d2f5a');
+    gem2(x, 43, 617, 18, '#e84a9c', 'square');
+    glossHeart(x, 78, 688, 26, '#ffb3cf');
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.arc(52, 840, 42, 0, Math.PI * 2); x.fill();
+    noFx(x);
+    const mint = x.createRadialGradient(44, 830, 4, 52, 840, 37);
+    mint.addColorStop(0, '#e4fbef');
+    mint.addColorStop(1, '#7fd6b7');
+    x.fillStyle = mint;
+    x.beginPath(); x.arc(52, 840, 37, 0, Math.PI * 2); x.fill();
+    fx(x, 'rgba(8, 25, 55, 0.3)', 4, 2);
+    sparkle(x, 52, 840, 22, '#ffffff');
+    glossHeart(x, 36, 870, 24, '#7cc46a');
+    gem2(x, 400, 888, 20, '#5cc96a', 'diamond');
+    gem2(x, 342, 958, 22, '#ff7eb3', 'round');
+    tag2(x, 501, 767, 62, 60, -0.07, '13');
+    tag2(x, 490, 873, 62, 54, 0.05, '01');
+    tag2(x, 511, 987, 74, 56, -0.04, '09');
+    x.restore();
+
+    // Satu pita pink bergaris kotak di sisi kiri, tidak bertumpuk dengan stiker lain
+    x.save();
+    fx(x, 'rgba(8, 25, 55, 0.35)', 6, 3);
+    gingham2(x, 46, 1056, 0.45);
+    x.restore();
+
+    // Stiker bintang bulat di pojok kanan bawah
+    x.save();
+    fx(x, 'rgba(8, 25, 55, 0.4)', 10, 4);
+    x.fillStyle = '#ffffff';
+    x.beginPath(); x.arc(455, 1330, 50, 0, Math.PI * 2); x.fill();
+    noFx(x);
+    const badge = x.createRadialGradient(445, 1318, 4, 455, 1330, 44);
+    badge.addColorStop(0, '#ffd3ea');
+    badge.addColorStop(1, '#ff7fb6');
+    x.fillStyle = badge;
+    x.beginPath(); x.arc(455, 1330, 44, 0, Math.PI * 2); x.fill();
+    fx(x, 'rgba(8, 25, 55, 0.3)', 4, 2);
+    starburst(x, 455, 1332, 28, 12, 5, '#ffffff');
+    x.restore();
+
+    // Teks utama dan kotak hashtag
+    stickerText5(x, 'Our Day', 280, 1330, 64);
+    stickerText5(x, 'Sweetheart!', 280, 1440, 86);
+    x.save();
+    fx(x, 'rgba(8, 25, 55, 0.4)', 8, 3);
+    x.fillStyle = 'rgba(29, 47, 90, 0.95)';
+    x.fillRect(160, 1545, 240, 48);
+    noFx(x);
+    x.strokeStyle = '#ffffff';
+    x.lineWidth = 2;
+    x.setLineDash([6, 4]);
+    x.strokeRect(164, 1549, 232, 40);
+    x.setLineDash([]);
+    x.fillStyle = '#ffffff';
+    x.font = '600 24px "Nunito", sans-serif';
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillText('#PhotoDay', 280, 1570);
+    x.restore();
+
+    const url = c.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = 'photostrip-denim.png';
+    return true;
+  }
+
+  // Menghasilkan photostrip atau grid sesuai layout yang dipilih
+  function renderStrip() {
+    if (state.frame === 'tiket') return renderTiketStrip();
+    if (state.frame === 'pos') return renderPosStrip();
+    if (state.frame === 'denim') return renderDenimStrip5();
+    const L = LAYOUTS[state.layout];
+    const N = L.shots;
+    if (shots.length < N) return false;
+
+    const items = shots.slice(0, N);
+    const k = items[0].imgs.length;
+    const cw = k * CELL_W + (k - 1) * INNER;
+    const frame = state.frame, filter = state.filter;
+    let out;
+
+    if (L.kind === 'strip') {
+      const W = cw + P * 2;
+      const H = HDR + N * (CELL_H + P) + FTR;
+      out = makeCanvas(W, H);
+      const x = out.getContext('2d');
+      drawBackdrop(x, W, H, frame);
+      drawHeader(x, W, frame);
+      items.forEach((s, i) => drawCell(x, s, P, HDR + i * (CELL_H + P), frame, filter));
+      drawFooter(x, W, H, frame);
+    } else {
+      const W = cw * 2 + P * 3;
+      const H = HDR + 2 * (CELL_H + P) + FTR;
+      const grid = makeCanvas(W, H);
+      const x = grid.getContext('2d');
+      drawBackdrop(x, W, H, frame);
+      drawHeader(x, W, frame);
+      items.forEach((s, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        drawCell(x, s, P + col * (cw + P), HDR + row * (CELL_H + P), frame, filter);
+      });
+      drawFooter(x, W, H, frame);
+
+      if (L.kind === 'print') {
+        // Kertas cetak 4×6 (1200×1800) dengan grid di tengah
+        out = makeCanvas(1200, 1800);
+        const sx = out.getContext('2d');
+        sx.fillStyle = '#fdf0f3';
+        sx.fillRect(0, 0, 1200, 1800);
+        const scale = 1080 / W;
+        const dh = H * scale;
+        sx.drawImage(grid, 60, (1800 - dh) / 2, 1080, dh);
+      } else {
+        out = grid;
+      }
+    }
+
+    const url = out.toDataURL('image/png');
+    $('resultImg').src = url;
+    $('dl').href = url;
+    $('dl').download = `photostrip-${state.layout}-${frame}.png`;
+    return true;
   }
 
   $('btnAgain').addEventListener('click', () => {
     $('resultPanel').classList.add('hidden');
     $('sessionPanel').classList.remove('hidden');
-    setSessionStatus(isHost ? 'Siap untuk sesi berikutnya.' : 'Menunggu host memulai sesi.');
-    $('btnStart').disabled = !isHost || !conn || !conn.open;
+    setSessionStatus(solo ? 'Pilih layout dan filter, lalu upload foto atau pakai foto contoh.'
+      : (isHost ? 'Siap untuk sesi berikutnya.' : 'Menunggu host memulai sesi.'));
+    $('btnStart').disabled = solo || !isHost || !conn || !conn.open;
+    buildChips();
   });
 
-  buildFramePickers();
+  buildChips();
 
-  // Isi kode otomatis jika dibuka dari link undangan
   const roomParam = new URLSearchParams(location.search).get('room');
   if (roomParam) $('codeInput').value = roomParam.toUpperCase();
 })();
